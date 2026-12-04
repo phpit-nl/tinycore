@@ -1,0 +1,114 @@
+
+.resourceform input.upload-file-input
+{
+	height: 1px;
+	left: 15px;
+	outline: none;
+	overflow: hidden;
+    position: absolute;
+	top: 30px;
+	width: 1px;
+    z-index: -1;
+}
+
+.resourceform .upload-file-selected .checkbox-column .input
+{
+	padding-top: 4px;
+	max-height: 30px;
+}
+
+.resourceform .upload-file-selected .checkbox-column label.label,
+.resourceform .upload-file-selected .checkbox-column label.text
+{
+	display: block;
+	line-height: 30px;
+	padding: 0px;
+}
+
+
+.resourceform .upload-file-selected[data-upload-message]::after
+{
+	content: attr(data-upload-message);
+	display: inline;
+	font-style: italic;
+	padding-left: 20px;
+}
+
+.resourceform .upload-file-button
+{
+	background-color: #DDDDDD;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 30px;
+	margin: 0px 10px 0px 0px !important;
+    padding: 0px 8px 0px 8px;
+	text-align: center;
+}
+
+.resourceform .upload-file-button::after
+{
+	content: '\f07c';
+	display: inline-block;
+	font-family: 'Font Awesome 6 Solid';
+	font-weight: 900;
+	font-style: normal;
+	font-variant: normal;
+	line-height: 1;
+	text-rendering: auto;
+
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+.resourceform .upload-file-area
+{
+	border: #888888 dashed 1px;
+	border-radius: 4px;
+	color: #888888;
+	height: 202px;
+	width: 100%;
+}
+
+.resourceform .upload-file-area:hover,
+.resourceform .upload-file-area.autoupload-is-dragover
+{
+	border-color: #222222;
+	color: #222222;
+}
+
+.resourceform .upload-file-area::before
+{
+	content: '\f07c';
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-weight: 900;
+	font-size: 60px;
+	font-style: normal;
+	font-variant: normal;
+	height: 115px;
+	line-height: 60px;
+	padding: 55px 0px 0px 0px;
+	text-align: center;
+	text-rendering: auto;
+	width: 100%;
+
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+.resourceform .upload-file-area::after
+{
+	content: attr(data-autoupload-status);
+	display: block;
+	padding: 2px;
+	text-align: center;
+	width:100%;
+}
+
+.resourceform.autoupload-is-uploading .upload-file-button,
+.resourceform.autoupload-is-uploading .upload-file-area
+{
+	cursor: wait;
+}

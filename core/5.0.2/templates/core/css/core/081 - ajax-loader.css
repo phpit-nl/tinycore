@@ -1,0 +1,15 @@
+
+body .ajax-loader
+{
+     /* background-color: rgba(0, 0, 0, 0.5); */
+    background-image: url('../data/template/ajax-loader.gif');
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    left: 0px;
+    pointer-events: none;
+    position: fixed;
+    top: 0px;
+    width: 100%;
+    z-index: 1000;
+}

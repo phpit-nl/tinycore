@@ -1,0 +1,278 @@
+
+.ratio-1x1 > *,
+.ratio-1x2 > *,
+.ratio-1x3 > *,
+.ratio-1x4 > *,
+.ratio-1x5 > *,
+.ratio-2x1 > *,
+.ratio-2x2 > *,
+.ratio-2x3 > *,
+.ratio-2x4 > *,
+.ratio-2x5 > *,
+.ratio-3x1 > *,
+.ratio-3x2 > *,
+.ratio-3x3 > *,
+.ratio-3x4 > *,
+.ratio-3x5 > *,
+.ratio-4x1 > *,
+.ratio-4x2 > *,
+.ratio-4x3 > *,
+.ratio-4x4 > *,
+.ratio-4x5 > *,
+.ratio-5x1 > *,
+.ratio-5x2 > *,
+.ratio-5x3 > *,
+.ratio-5x4 > *,
+.ratio-5x5 > *,
+.ratio-16x9 > *
+{
+	display: block;
+	height: 100%;
+	left: 0;
+	position: absolute;
+	top: 0;
+	width: 100%;
+}
+
+
+body .ratio-1x1 { height: auto; overflow: hidden; padding-bottom: 100%; }
+body .ratio-1x2 { height: auto; overflow: hidden; padding-bottom: 200%; }
+body .ratio-1x3 { height: auto; overflow: hidden; padding-bottom: 300%; }
+body .ratio-1x4 { height: auto; overflow: hidden; padding-bottom: 400%; }
+body .ratio-1x5 { height: auto; overflow: hidden; padding-bottom: 500%; }
+
+body .ratio-2x1 { height: auto; overflow: hidden; padding-bottom: 50%; }
+body .ratio-2x2 { height: auto; overflow: hidden; padding-bottom: 100%; }
+body .ratio-2x3 { height: auto; overflow: hidden; padding-bottom: 150%; }
+body .ratio-2x4 { height: auto; overflow: hidden; padding-bottom: 200%; }
+body .ratio-2x5 { height: auto; overflow: hidden; padding-bottom: 250%; }
+
+body .ratio-3x1 { height: auto; overflow: hidden; padding-bottom: 33.333%; }
+body .ratio-3x2 { height: auto; overflow: hidden; padding-bottom: 66.666%; }
+body .ratio-3x3 { height: auto; overflow: hidden; padding-bottom: 100%; }
+body .ratio-3x4 { height: auto; overflow: hidden; padding-bottom: 133%; }
+body .ratio-3x5 { height: auto; overflow: hidden; padding-bottom: 166%; }
+
+body .ratio-4x1 { height: auto; overflow: hidden; padding-bottom: 25%; }
+body .ratio-4x2 { height: auto; overflow: hidden; padding-bottom: 50%; }
+body .ratio-4x3 { height: auto; overflow: hidden; padding-bottom: 75%; }
+body .ratio-4x4 { height: auto; overflow: hidden; padding-bottom: 100%; }
+body .ratio-4x5 { height: auto; overflow: hidden; padding-bottom: 125%; }
+
+body .ratio-5x1 { height: auto; overflow: hidden; padding-bottom: 20%; }
+body .ratio-5x2 { height: auto; overflow: hidden; padding-bottom: 40%; }
+body .ratio-5x3 { height: auto; overflow: hidden; padding-bottom: 60%; }
+body .ratio-5x4 { height: auto; overflow: hidden; padding-bottom: 80%; }
+body .ratio-5x5 { height: auto; overflow: hidden; padding-bottom: 100%; }
+
+body .ratio-16x9 { height: auto; overflow: hidden; padding-bottom: 56.250%; }
+
+@media (min-width: 300px)
+{
+	body .ratio-300-1x1 { padding-bottom: 100%; }
+	body .ratio-300-1x2 { padding-bottom: 200%; }
+	body .ratio-300-1x3 { padding-bottom: 300%; }
+	body .ratio-300-1x4 { padding-bottom: 400%; }
+	body .ratio-300-1x5 { padding-bottom: 500%; }
+
+	body .ratio-300-2x1 { padding-bottom: 50%; }
+	body .ratio-300-2x2 { padding-bottom: 100%; }
+	body .ratio-300-2x3 { padding-bottom: 150%; }
+	body .ratio-300-2x4 { padding-bottom: 200%; }
+	body .ratio-300-2x5 { padding-bottom: 250%; }
+
+	body .ratio-300-3x1 { padding-bottom: 33.333%; }
+	body .ratio-300-3x2 { padding-bottom: 66.666%; }
+	body .ratio-300-3x3 { padding-bottom: 100%; }
+	body .ratio-300-3x4 { padding-bottom: 133.333%; }
+	body .ratio-300-3x5 { padding-bottom: 166.666%; }
+
+	body .ratio-300-4x1 { padding-bottom: 25%; }
+	body .ratio-300-4x2 { padding-bottom: 50%; }
+	body .ratio-300-4x3 { padding-bottom: 75%; }
+	body .ratio-300-4x4 { padding-bottom: 100%; }
+	body .ratio-300-4x5 { padding-bottom: 125%; }
+
+	body .ratio-300-5x1 { padding-bottom: 20%; }
+	body .ratio-300-5x2 { padding-bottom: 40%; }
+	body .ratio-300-5x3 { padding-bottom: 60%; }
+	body .ratio-300-5x4 { padding-bottom: 80%; }
+	body .ratio-300-5x5 { padding-bottom: 100%; }
+
+	body .ratio-300-16x9 { padding-bottom: 56.250%; }
+}
+
+@media (min-width: 400px)
+{
+	body .ratio-400-1x1 { padding-bottom: 100%; }
+	body .ratio-400-1x2 { padding-bottom: 200%; }
+	body .ratio-400-1x3 { padding-bottom: 300%; }
+	body .ratio-400-1x4 { padding-bottom: 400%; }
+	body .ratio-400-1x5 { padding-bottom: 500%; }
+
+	body .ratio-400-2x1 { padding-bottom: 50%; }
+	body .ratio-400-2x2 { padding-bottom: 100%; }
+	body .ratio-400-2x3 { padding-bottom: 150%; }
+	body .ratio-400-2x4 { padding-bottom: 200%; }
+	body .ratio-400-2x5 { padding-bottom: 250%; }
+
+	body .ratio-400-3x1 { padding-bottom: 33.333%; }
+	body .ratio-400-3x2 { padding-bottom: 66.666%; }
+	body .ratio-400-3x3 { padding-bottom: 100%; }
+	body .ratio-400-3x4 { padding-bottom: 133.333%; }
+	body .ratio-400-3x5 { padding-bottom: 166.666%; }
+
+	body .ratio-400-4x1 { padding-bottom: 25%; }
+	body .ratio-400-4x2 { padding-bottom: 50%; }
+	body .ratio-400-4x3 { padding-bottom: 75%; }
+	body .ratio-400-4x4 { padding-bottom: 100%; }
+	body .ratio-400-4x5 { padding-bottom: 125%; }
+
+	body .ratio-400-5x1 { padding-bottom: 20%; }
+	body .ratio-400-5x2 { padding-bottom: 40%; }
+	body .ratio-400-5x3 { padding-bottom: 60%; }
+	body .ratio-400-5x4 { padding-bottom: 80%; }
+	body .ratio-400-5x5 { padding-bottom: 100%; }
+
+	body .ratio-400-16x9 { padding-bottom: 56.250%; }
+}
+
+@media (min-width: 600px)
+{
+	body .w600-ratio-1x1 { padding-bottom: 100%; }
+	body .w600-ratio-1x2 { padding-bottom: 200%; }
+	body .w600-ratio-1x3 { padding-bottom: 300%; }
+	body .w600-ratio-1x4 { padding-bottom: 400%; }
+	body .w600-ratio-1x5 { padding-bottom: 500%; }
+
+	body .w600-ratio-2x1 { padding-bottom: 50%; }
+	body .w600-ratio-2x2 { padding-bottom: 100%; }
+	body .w600-ratio-2x3 { padding-bottom: 150%; }
+	body .w600-ratio-2x4 { padding-bottom: 200%; }
+	body .w600-ratio-2x5 { padding-bottom: 250%; }
+
+	body .w600-ratio-3x1 { padding-bottom: 33.333%; }
+	body .w600-ratio-3x2 { padding-bottom: 66.666%; }
+	body .w600-ratio-3x3 { padding-bottom: 100%; }
+	body .w600-ratio-3x4 { padding-bottom: 133.333%; }
+	body .w600-ratio-3x5 { padding-bottom: 166.666%; }
+
+	body .w600-ratio-4x1 { padding-bottom: 25%; }
+	body .w600-ratio-4x2 { padding-bottom: 50%; }
+	body .w600-ratio-4x3 { padding-bottom: 75%; }
+	body .w600-ratio-4x4 { padding-bottom: 100%; }
+	body .w600-ratio-4x5 { padding-bottom: 125%; }
+
+	body .w600-ratio-5x1 { padding-bottom: 20%; }
+	body .w600-ratio-5x2 { padding-bottom: 40%; }
+	body .w600-ratio-5x3 { padding-bottom: 60%; }
+	body .w600-ratio-5x4 { padding-bottom: 80%; }
+	body .w600-ratio-5x5 { padding-bottom: 100%; }
+
+	body .w600-ratio-16x9 { padding-bottom: 56.250%; }
+}
+
+@media (min-width: 900px)
+{
+	body .w900-ratio-1x1 { padding-bottom: 100%; }
+	body .w900-ratio-1x2 { padding-bottom: 200%; }
+	body .w900-ratio-1x3 { padding-bottom: 300%; }
+	body .w900-ratio-1x4 { padding-bottom: 400%; }
+	body .w900-ratio-1x5 { padding-bottom: 500%; }
+
+	body .w900-ratio-2x1 { padding-bottom: 50%; }
+	body .w900-ratio-2x2 { padding-bottom: 100%; }
+	body .w900-ratio-2x3 { padding-bottom: 150%; }
+	body .w900-ratio-2x4 { padding-bottom: 200%; }
+	body .w900-ratio-2x5 { padding-bottom: 250%; }
+
+	body .w900-ratio-3x1 { padding-bottom: 33.333%; }
+	body .w900-ratio-3x2 { padding-bottom: 66.666%; }
+	body .w900-ratio-3x3 { padding-bottom: 100%; }
+	body .w900-ratio-3x4 { padding-bottom: 133.333%; }
+	body .w900-ratio-3x5 { padding-bottom: 166.666%; }
+
+	body .w900-ratio-4x1 { padding-bottom: 25%; }
+	body .w900-ratio-4x2 { padding-bottom: 50%; }
+	body .w900-ratio-4x3 { padding-bottom: 75%; }
+	body .w900-ratio-4x4 { padding-bottom: 100%; }
+	body .w900-ratio-4x5 { padding-bottom: 125%; }
+
+	body .w900-ratio-5x1 { padding-bottom: 20%; }
+	body .w900-ratio-5x2 { padding-bottom: 40%; }
+	body .w900-ratio-5x3 { padding-bottom: 60%; }
+	body .w900-ratio-5x4 { padding-bottom: 80%; }
+	body .w900-ratio-5x5 { padding-bottom: 100%; }
+
+	body .w900-ratio-16x9 { padding-bottom: 56.250%; }
+}
+
+@media (min-width: 1200px)
+{
+	body .w1200-ratio-1x1 { padding-bottom: 100%; }
+	body .w1200-ratio-1x2 { padding-bottom: 200%; }
+	body .w1200-ratio-1x3 { padding-bottom: 300%; }
+	body .w1200-ratio-1x4 { padding-bottom: 400%; }
+	body .w1200-ratio-1x5 { padding-bottom: 500%; }
+
+	body .w1200-ratio-2x1 { padding-bottom: 50%; }
+	body .w1200-ratio-2x2 { padding-bottom: 100%; }
+	body .w1200-ratio-2x3 { padding-bottom: 150%; }
+	body .w1200-ratio-2x4 { padding-bottom: 200%; }
+	body .w1200-ratio-2x5 { padding-bottom: 250%; }
+
+	body .w1200-ratio-3x1 { padding-bottom: 33.333%; }
+	body .w1200-ratio-3x2 { padding-bottom: 66.666%; }
+	body .w1200-ratio-3x3 { padding-bottom: 100%; }
+	body .w1200-ratio-3x4 { padding-bottom: 133.333%; }
+	body .w1200-ratio-3x5 { padding-bottom: 166.666%; }
+
+	body .w1200-ratio-4x1 { padding-bottom: 25%; }
+	body .w1200-ratio-4x2 { padding-bottom: 50%; }
+	body .w1200-ratio-4x3 { padding-bottom: 75%; }
+	body .w1200-ratio-4x4 { padding-bottom: 100%; }
+	body .w1200-ratio-4x5 { padding-bottom: 125%; }
+
+	body .w1200-ratio-5x1 { padding-bottom: 20%; }
+	body .w1200-ratio-5x2 { padding-bottom: 40%; }
+	body .w1200-ratio-5x3 { padding-bottom: 60%; }
+	body .w1200-ratio-5x4 { padding-bottom: 80%; }
+	body .w1200-ratio-5x5 { padding-bottom: 100%; }
+
+	body .w1200-ratio-16x9 { padding-bottom: 56.250%; }
+}
+
+@media (min-width: 1500px)
+{
+	body .w1500-ratio-1x1 { padding-bottom: 100%; }
+	body .w1500-ratio-1x2 { padding-bottom: 200%; }
+	body .w1500-ratio-1x3 { padding-bottom: 300%; }
+	body .w1500-ratio-1x4 { padding-bottom: 400%; }
+	body .w1500-ratio-1x5 { padding-bottom: 500%; }
+
+	body .w1500-ratio-2x1 { padding-bottom: 50%; }
+	body .w1500-ratio-2x2 { padding-bottom: 100%; }
+	body .w1500-ratio-2x3 { padding-bottom: 150%; }
+	body .w1500-ratio-2x4 { padding-bottom: 200%; }
+	body .w1500-ratio-2x5 { padding-bottom: 250%; }
+
+	body .w1500-ratio-3x1 { padding-bottom: 33.333%; }
+	body .w1500-ratio-3x2 { padding-bottom: 66.666%; }
+	body .w1500-ratio-3x3 { padding-bottom: 100%; }
+	body .w1500-ratio-3x4 { padding-bottom: 133.333%; }
+	body .w1500-ratio-3x5 { padding-bottom: 166.666%; }
+
+	body .w1500-ratio-4x1 { padding-bottom: 25%; }
+	body .w1500-ratio-4x2 { padding-bottom: 50%; }
+	body .w1500-ratio-4x3 { padding-bottom: 75%; }
+	body .w1500-ratio-4x4 { padding-bottom: 100%; }
+	body .w1500-ratio-4x5 { padding-bottom: 125%; }
+
+	body .w1500-ratio-5x1 { padding-bottom: 20%; }
+	body .w1500-ratio-5x2 { padding-bottom: 40%; }
+	body .w1500-ratio-5x3 { padding-bottom: 60%; }
+	body .w1500-ratio-5x4 { padding-bottom: 80%; }
+	body .w1500-ratio-5x5 { padding-bottom: 100%; }
+
+	body .w1500-ratio-16x9 { padding-bottom: 56.250%; }
+}

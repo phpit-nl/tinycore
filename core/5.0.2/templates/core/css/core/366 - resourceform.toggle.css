@@ -1,0 +1,54 @@
+
+.resourceform .resourcefield-toggle label
+{
+	height: 30px;
+	line-height: 30px;
+	margin-left: 0px !important;
+	padding-left: 30px;
+	width: 100%;
+}
+
+
+.resourceform .resourcefield-toggle label::before
+{
+	background-color: #C0C0C0;
+	border-radius: 50%;
+	content: '';
+	display: block;
+	height: 22px;
+	left: 2px;
+	line-height: 22px;
+	position: absolute;
+	top: 4px;
+	width: 22px;
+}
+
+.resourceform .resourcefield-toggle label[toggle="0"]::before
+{
+	background-color: var(--color-red);
+}
+
+.resourceform .resourcefield-toggle label[toggle="1"]::before
+{
+	background-color: var(--color-green);
+}
+
+.resourceform .resourcefield-toggle label[toggle="2"]::before
+{
+	background-color: var(--color-orange);
+}
+
+.resourceform .resourcefield-toggle label[toggle="3"]::before
+{
+	background-color: var(--color-yellow);
+}
+
+.resourceform .resourcefield-toggle label[toggle="4"]::before
+{
+	background-color: var(--color-blue);
+}
+
+.resourceform .resourcefield-toggle label[toggle="5"]::before
+{
+	background-color: var(--color-purple);
+}

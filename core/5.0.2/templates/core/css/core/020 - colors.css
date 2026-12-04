@@ -1,0 +1,594 @@
+
+body .background-action,
+body .background-action-hover:hover
+{
+	--background-color: var(--color-action) !important;
+}
+
+body .background-action-dark,
+body .background-action-dark-hover:hover
+{
+	--background-color: var(--color-action-dark) !important;
+}
+
+body .background-action-light,
+body .background-action-light-hover:hover
+{
+	--background-color: var(--color-action-light) !important;
+}
+
+body .background-black,
+body .background-black-hover:hover
+{
+	--background-color: var(--color-black) !important;
+}
+
+body .background-black-dark,
+body .background-black-dark-hover:hover
+{
+	--background-color: var(--color-black-dark) !important;
+}
+
+body .background-black-light,
+body .background-black-light-hover:hover
+{
+	--background-color: var(--color-black-light) !important;
+}
+
+body .background-blue,
+body .background-blue-hover:hover
+{
+	--background-color: var(--color-blue) !important;
+}
+
+body .background-blue-dark,
+body .background-blue-dark-hover:hover
+{
+	--background-color: var(--color-blue-dark) !important;
+}
+
+body .background-blue-light,
+body .background-blue-light-hover:hover
+{
+	--background-color: var(--color-blue-light) !important;
+}
+
+body .background-gray,
+body .background-gray-hover:hover
+{
+	--background-color: var(--color-gray) !important;
+}
+
+body .background-gray-dark,
+body .background-gray-dark-hover:hover
+{
+	--background-color: var(--color-gray-dark) !important;
+}
+
+body .background-gray-light,
+body .background-gray-light-hover:hover
+{
+	--background-color: var(--color-gray-light) !important;
+}
+
+body .background-green,
+body .background-green-hover:hover
+{
+	--background-color: var(--color-green) !important;
+}
+
+body .background-green-dark,
+body .background-green-dark-hover:hover
+{
+	--background-color: var(--color-green-dark) !important;
+}
+
+body .background-green-light,
+body .background-green-light-hover:hover
+{
+	--background-color: var(--color-green-light) !important;
+}
+
+body .background-inherit,
+body .background-inherit-hover:hover
+{
+	--background-color: inherit;
+}
+
+body .background-none,
+body .background-none-hover:hover
+{
+	--background-color: transparent;
+}
+
+body .background-orange,
+body .background-orange-hover:hover
+{
+	--background-color: var(--color-orange) !important;
+}
+
+body .background-orange-dark,
+body .background-orange-dark-hover:hover
+{
+	--background-color: var(--color-orange-dark) !important;
+}
+
+body .background-orange-light,
+body .background-orange-light-hover:hover
+{
+	--background-color: var(--color-orange-light) !important;
+}
+
+body .background-red,
+body .background-red-hover:hover
+{
+	--background-color: var(--color-red) !important;
+}
+
+body .background-red-dark,
+body .background-red-dark-hover:hover
+{
+	--background-color: var(--color-red-dark) !important;
+}
+
+body .background-red-light,
+body .background-red-light-hover:hover
+{
+	--background-color: var(--color-red-light) !important;
+}
+
+body .background-theme,
+body .background-theme-hover:hover
+{
+	--background-color: var(--color-theme) !important;
+}
+
+body .background-theme-dark,
+body .background-theme-dark-hover:hover
+{
+	--background-color: var(--color-theme-dark) !important;
+}
+
+body .background-theme-light,
+body .background-theme-light-hover:hover
+{
+	--background-color: var(--color-theme-light) !important;
+}
+
+body .background-theme2,
+body .background-theme2-hover:hover
+{
+	--background-color: var(--color-theme2) !important;
+}
+
+body .background-theme2-dark,
+body .background-theme2-dark-hover:hover
+{
+	--background-color: var(--color-theme2-dark) !important;
+}
+
+body .background-theme2-light,
+body .background-theme2-light-hover:hover
+{
+	--background-color: var(--color-theme2-light) !important;
+}
+
+body .background-theme3,
+body .background-theme3-hover:hover
+{
+	--background-color: var(--color-theme3) !important;
+}
+
+body .background-theme3-dark,
+body .background-theme3-dark-hover:hover
+{
+	--background-color: var(--color-theme3-dark) !important;
+}
+
+body .background-theme3-light,
+body .background-theme3-light-hover:hover
+{
+	--background-color: var(--color-theme3-light) !important;
+}
+
+body .background-transparent,
+body .background-transparent-hover:hover
+{
+	--background-color: transparent !important;
+}
+
+body .background-white,
+body .background-white-hover:hover
+{
+	--background-color: var(--color-white) !important;
+}
+
+body .background-white-dark,
+body .background-white-dark-hover:hover
+{
+	--background-color: var(--color-white-dark) !important;
+}
+
+body .background-white-light,
+body .background-white-light-hover:hover
+{
+	--background-color: var(--color-white-light) !important;
+}
+
+body .background-yellow,
+body .background-yellow-hover:hover
+{
+	--background-color: var(--color-yellow) !important;
+}
+
+body .background-yellow-dark,
+body .background-yellow-dark-hover:hover
+{
+	--background-color: var(--color-yellow-dark) !important;
+}
+
+body .background-yellow-light,
+body .background-yellow-light-hover:hover
+{
+	--background-color: var(--color-yellow-light) !important;
+}
+
+body .color-action,
+body .color-action-hover:hover
+{
+	--text-color: var(--color-action) !important;
+}
+
+body .color-black,
+body .color-black-hover:hover
+{
+	--text-color: var(--color-black) !important;
+}
+
+body .color-blue,
+body .color-blue-hover:hover
+{
+	--text-color: var(--color-blue) !important;
+}
+
+body .color-gray,
+body .color-gray-hover:hover
+{
+	--text-color: var(--color-gray) !important;
+}
+
+body .color-green,
+body .color-green-hover:hover
+{
+	--text-color: var(--color-green) !important;
+}
+
+body .color-inherit,
+body .color-inherit-hover:hover
+{
+	--text-color: inherit;
+}
+
+body .color-orange,
+body .color-orange-hover:hover
+{
+	--text-color: var(--color-orange) !important;
+}
+
+body .color-red,
+body .color-red-hover:hover
+{
+	--text-color: var(--color-red) !important;
+}
+
+body .color-theme,
+body .color-theme-hover:hover
+{
+	--text-color: var(--color-theme) !important;
+}
+
+body .color-theme-dark,
+body .color-theme-dark-hover:hover
+{
+	--text-color: var(--color-theme-dark) !important;
+}
+
+body .color-theme-light,
+body .color-theme-light-hover:hover
+{
+	--text-color: var(--color-theme-light) !important;
+}
+
+body .color-theme2,
+body .color-theme2-hover:hover
+{
+	--text-color: var(--color-theme2) !important;
+}
+
+body .color-theme2-dark,
+body .color-theme2-dark-hover:hover
+{
+	--text-color: var(--color-theme2-dark) !important;
+}
+
+body .color-theme2-light,
+body .color-theme2-light-hover:hover
+{
+	--text-color: var(--color-theme2-light) !important;
+}
+
+body .color-theme3,
+body .color-theme3-hover:hover
+{
+	--text-color: var(--color-theme3) !important;
+}
+
+body .color-theme3-dark,
+body .color-theme3-dark-hover:hover
+{
+	--text-color: var(--color-theme3-dark) !important;
+}
+
+body .color-theme3-light,
+body .color-theme3-light-hover:hover
+{
+	--text-color: var(--color-theme3-light) !important;
+}
+
+body .color-transparent,
+body .color-transparent-hover:hover
+{
+	--text-color: transparent;
+}
+
+body .color-white,
+body .color-white-hover:hover
+{
+	--text-color: var(--color-white) !important;
+}
+
+body .color-white-dark,
+body .color-white-dark-hover:hover
+{
+	--text-color: var(--color-white-dark) !important;
+}
+
+body .color-white-light,
+body .color-white-light-hover:hover
+{
+	--text-color: var(--color-white-light) !important;
+}
+
+body .color-yellow,
+body .color-yellow-hover:hover
+{
+	--text-color: var(--color-yellow) !important;
+}
+
+body .background-action,
+body .background-action-dark,
+body .background-action-light,
+body .background-black,
+body .background-black-dark,
+body .background-black-light,
+body .background-blue,
+body .background-blue-dark,
+body .background-blue-light,
+body .background-gray,
+body .background-gray-dark,
+body .background-gray-light,
+body .background-green,
+body .background-green-dark,
+body .background-green-light,
+body .background-inherit,
+body .background-none,
+body .background-orange,
+body .background-orange-dark,
+body .background-orange-light,
+body .background-red,
+body .background-red-dark,
+body .background-red-light,
+body .background-theme,
+body .background-theme-dark,
+body .background-theme-light,
+body .background-theme2,
+body .background-theme2-dark,
+body .background-theme2-light,
+body .background-theme3,
+body .background-theme3-dark,
+body .background-theme3-light,
+body .background-transparent,
+body .background-white,
+body .background-white-dark,
+body .background-white-light,
+body .background-yellow,
+body .background-yellow-dark,
+body .background-yellow-light,
+
+
+body tr.background-action td,
+body tr.background-action-dark td,
+body tr.background-action-light td,
+body tr.background-black td,
+body tr.background-black-dark td,
+body tr.background-black-light td,
+body tr.background-blue td,
+body tr.background-blue-dark td,
+body tr.background-blue-light td,
+body tr.background-gray td,
+body tr.background-gray-dark td,
+body tr.background-gray-light td,
+body tr.background-green td,
+body tr.background-green-dark td,
+body tr.background-green-light td,
+body tr.background-inherit td,
+body tr.background-none td,
+body tr.background-orange td,
+body tr.background-orange-dark td,
+body tr.background-orange-light td,
+body tr.background-red td,
+body tr.background-red-dark td,
+body tr.background-red-light td,
+body tr.background-theme td,
+body tr.background-theme-dark td,
+body tr.background-theme-light td,
+body tr.background-theme2 td,
+body tr.background-theme2-dark td,
+body tr.background-theme2-light td,
+body tr.background-theme3 td,
+body tr.background-theme3-dark td,
+body tr.background-theme3-light td,
+body tr.background-transparent td,
+body tr.background-white td,
+body tr.background-white-dark td,
+body tr.background-white-light td,
+body tr.background-yellow td,
+body tr.background-yellow-dark td,
+body tr.background-yellow-light td
+{
+	background-color: var(--background-color) !important;
+}
+
+body .background-action-hover:hover,
+body .background-action-dark-hover:hover,
+body .background-action-light-hover:hover,
+body .background-black-hover:hover,
+body .background-black-dark-hover:hover,
+body .background-black-light-hover:hover,
+body .background-blue-hover:hover,
+body .background-blue-dark-hover:hover,
+body .background-blue-light-hover:hover,
+body .background-gray-hover:hover,
+body .background-gray-dark-hover:hover,
+body .background-gray-light-hover:hover,
+body .background-green-hover:hover,
+body .background-green-dark-hover:hover,
+body .background-green-light-hover:hover,
+body .background-inherit-hover:hover,
+body .background-none-hover:hover,
+body .background-orange-hover:hover,
+body .background-orange-dark-hover:hover,
+body .background-orange-light-hover:hover,
+body .background-red-hover:hover,
+body .background-red-dark-hover:hover,
+body .background-red-light-hover:hover,
+body .background-theme-hover:hover,
+body .background-theme-dark-hover:hover,
+body .background-theme-light-hover:hover,
+body .background-theme2-hover:hover,
+body .background-theme2-dark-hover:hover,
+body .background-theme2-light-hover:hover,
+body .background-theme3-hover:hover,
+body .background-theme3-dark-hover:hover,
+body .background-theme3-light-hover:hover,
+body .background-transparent-hover:hover,
+body .background-white-hover:hover,
+body .background-white-dark-hover:hover,
+body .background-white-light-hover:hover,
+body .background-yellow-hover:hover,
+body .background-yellow-dark-hover:hover,
+body .background-yellow-light-hover:hover
+{
+	background-color: var(--background-color) !important;
+}
+
+body .color-action,
+body .color-action-dark,
+body .color-action-light,
+body .color-black,
+body .color-blue,
+body .color-gray,
+body .color-green,
+body .color-orange,
+body .color-red,
+body .color-theme,
+body .color-theme-dark,
+body .color-theme-light,
+body .color-theme2,
+body .color-theme2-dark,
+body .color-theme2-light,
+body .color-theme3,
+body .color-theme3-dark,
+body .color-theme3-light,
+body .color-transparent,
+body .color-white,
+body .color-white-dark,
+body .color-white-light,
+body .color-yellow,
+body .color-yellow-dark,
+body .color-yellow-light
+{
+	color: var(--text-color);
+}
+
+body .color-action-hover:hover,
+body .color-action-dark-hover:hover,
+body .color-action-light-hover:hover,
+body .color-black-hover:hover,
+body .color-blue-hover:hover,
+body .color-gray-hover:hover,
+body .color-green-hover:hover,
+body .color-orange-hover:hover,
+body .color-red-hover:hover,
+body .color-theme-hover:hover,
+body .color-theme-dark-hover:hover,
+body .color-theme-light-hover:hover,
+body .color-theme2-hover:hover,
+body .color-theme2-dark-hover:hover,
+body .color-theme2-light-hover:hover,
+body .color-theme3-hover:hover,
+body .color-theme3-dark-hover:hover,
+body .color-theme3-light-hover:hover,
+body .color-transparent-hover:hover,
+body .color-white-hover:hover,
+body .color-white-dark-hover:hover,
+body .color-white-light-hover:hover,
+body .color-yellow-hover:hover,
+body .color-yellow-dark-hover:hover,
+body .color-yellow-light-hover:hover
+{
+	color: var(--text-color) !important;
+	transition: color 0.15s ease-in-out;
+}
+
+body .background-status-0 { background-color: var(--color-status-0) !important; }
+body .background-status-0-dark { background-color: var(--color-status-0-dark) !important; }
+body .background-status-0-light { background-color: var(--color-status-0-light) !important; }
+body .background-status-1 { background-color: var(--color-status-1) !important; }
+body .background-status-1-dark { background-color: var(--color-status-1-dark) !important; }
+body .background-status-1-light { background-color: var(--color-status-1-light) !important; }
+body .background-status-2 { background-color: var(--color-status-2) !important; }
+body .background-status-2-dark { background-color: var(--color-status-2-dark) !important; }
+body .background-status-2-light { background-color: var(--color-status-2-light) !important; }
+body .background-status-3 { background-color: var(--color-status-3) !important; }
+body .background-status-3-dark { background-color: var(--color-status-3-dark) !important; }
+body .background-status-3-light { background-color: var(--color-status-3-light) !important; }
+body .background-status-4 { background-color: var(--color-status-4) !important; }
+body .background-status-4-dark { background-color: var(--color-status-4-dark) !important; }
+body .background-status-4-light { background-color: var(--color-status-4-light) !important; }
+body .background-status-5 { background-color: var(--color-status-5) !important; }
+body .background-status-5-dark { background-color: var(--color-status-5-dark) !important; }
+body .background-status-5-light { background-color: var(--color-status-5-light) !important; }
+body .background-status-6 { background-color: var(--color-status-6) !important; }
+body .background-status-6-dark { background-color: var(--color-status-6-dark) !important; }
+body .background-status-6-light { background-color: var(--color-status-6-light) !important; }
+body .background-status-7 { background-color: var(--color-status-7) !important; }
+body .background-status-7-dark { background-color: var(--color-status-7-dark) !important; }
+body .background-status-7-light { background-color: var(--color-status-7-light) !important; }
+body .background-status-8 { background-color: var(--color-status-8) !important; }
+body .background-status-8-dark { background-color: var(--color-status-8-dark) !important; }
+body .background-status-8-light { background-color: var(--color-status-8-light) !important; }
+body .background-status-9 { background-color: var(--color-status-9) !important; }
+body .background-status-9-dark { background-color: var(--color-status-9-dark) !important; }
+body .background-status-9-light { background-color: var(--color-status-9-light) !important; }
+
+body .color-status-0 { color: var(--color-status-0) !important; }
+body .color-status-1 { color: var(--color-status-1) !important; }
+body .color-status-2 { color: var(--color-status-2) !important; }
+body .color-status-3 { color: var(--color-status-3) !important; }
+body .color-status-4 { color: var(--color-status-4) !important; }
+body .color-status-5 { color: var(--color-status-5) !important; }
+body .color-status-6 { color: var(--color-status-6) !important; }
+body .color-status-7 { color: var(--color-status-7) !important; }
+body .color-status-8 { color: var(--color-status-8) !important; }
+body .color-status-9 { color: var(--color-status-9) !important; }

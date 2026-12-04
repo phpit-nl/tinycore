@@ -1,0 +1,157 @@
+
+body .web-print
+{
+	margin: 0px auto;
+	padding: var(--layout-spacing) 0px;
+	width: 720px;
+}
+
+.web-print .print-title
+{
+	font-size: 24px;
+	font-weight: bold;
+	line-height: 125%;
+	text-transform: uppercase;
+}
+
+.web-print .print-subtitle
+{
+	color: #AAAAAA;
+	font-style: italic;
+	font-weight: normal;
+	line-height: 125%;
+}
+
+.web-print .print-code,
+.web-print .print-content,
+.web-print .print-intro,
+.web-print .print-summary,
+.web-print .print-tags,
+.web-print .print-text
+{
+	line-height: 125%;
+}
+
+.web-print > * + *
+{
+	margin-top: 10px;
+}
+
+.web-print > .print-title + *,
+.web-print > .print-subtitle + *
+{
+	margin-top: 0px;
+}
+
+.web-print > .print-code
+{
+	background-color: #F0F0F0;
+	border: #AAAAAA solid 1px;
+	font-family: 'Courier New';
+	padding: 10px 10px 10px 10px;
+	overflow-x: scroll;
+	white-space: nowrap;
+}
+
+.web-print > .print-code > pre
+{
+	margin: 0px;
+	padding: 0px;
+}
+
+.web-print > .print-buttons
+{
+}
+
+.web-print > .print-buttons button
+{
+	display: inline-block;
+	margin-right: 5px;
+}
+
+.web-print > * + .print-title
+{
+	margin-top: var(--layout-spacing);
+}
+
+
+body .web-print + .web-print
+{
+	margin-top: var(--layout-spacing);
+}
+
+body .web-printer
+{
+	border: #AAAAAA solid 1px;
+	border-radius: 50%;
+	font-size: 24px;
+	height: 60px;
+	position: fixed;
+	right: var(--layout-spacing);
+	top: var(--layout-spacing);
+	width: 60px;
+	z-index: 10000;
+}
+
+body .web-printer + .web-printer
+{
+	bottom: var(--layout-spacing);
+	top: unset;
+}
+
+body .web-printer::before
+{
+	line-height: 56px;
+	width: 100%;
+}
+
+
+
+body.print
+{
+	background: #FFFFFF !important;
+	color: #000000;
+	margin-top: var(--layout-spacing);
+}
+
+body.print .page-break
+{
+	border-top: #AAAAAA dashed 2px;
+	margin: var(--layout-spacing) 0px 0px 0px;
+	page-break-before: always;
+	padding: var(--layout-spacing) 0px 0px 0px;
+}
+
+@media screen
+{
+	body.print .print-show
+	{
+		display: none !important;
+	}
+}
+
+@media print
+{
+	body.print
+	{
+		font-family: Verdana, Arial, Sans-Serif, Serif;
+		margin-top: 0px;
+	}
+
+	body.print .page-break
+	{
+		border-top: none;
+		visibility: none;
+	}
+
+	body.print .web-printer,
+	body.print .print-hide
+	{
+		display: none !important;
+	}
+
+	body.print .print-show
+	{
+		display: block !important;
+	}
+}

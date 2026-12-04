@@ -1,0 +1,7 @@
+
+.advanced-form label[for],
+.advanced-form input[type="checkbox"],
+.advanced-form input[type="radio"]
+{
+	cursor: pointer;
+}

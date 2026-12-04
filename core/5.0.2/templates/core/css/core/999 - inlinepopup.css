@@ -1,0 +1,65 @@
+
+body .web-inlinepopup
+{
+	align-items: center;
+	background-color: rgba(0, 0, 0, 0.5);
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	left: 0px;
+	padding: var(--layout-spacing);
+	position: fixed;
+	top: 0px;
+	width: 100%;
+	z-index: 500;
+}
+
+.web-inlinepopup .inlinepopup-content
+{
+	background-color: #FFFFFF;
+	border: solid 1px;
+	max-width: 600px;
+}
+
+.web-inlinepopup .inlinepopup-header
+{
+	background-color: #000000;
+	color: #FFFFFF;
+}
+
+.web-inlinepopup .inlinepopup-header .inlinepopup-title
+{
+	font-weight: bold;
+	line-height: 35px;
+	padding: 0px 0px 0px 10px;
+}
+
+.web-inlinepopup .inlinepopup-header .inlinepopup-close
+{
+	height: 35px;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	width: 35px;
+}
+
+.web-inlinepopup .inlinepopup-header .inlinepopup-close::before
+{
+	color: inherit;
+	content: '\f00d';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 35px;
+	left: 0px;
+	line-height: 35px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 35px;
+}

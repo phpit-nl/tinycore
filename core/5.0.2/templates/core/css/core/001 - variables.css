@@ -1,0 +1,155 @@
+:root
+{
+	--layout-max-width: 1200px;
+	--layout-spacing: 10px;
+
+	--header-fixed-height: 40px;
+	--header-inline-height: 40px;
+	--footer-inline-height: 100px;
+	--sidebar-left-width: 180px;
+	--sidebar-right-width: 180px;
+
+	--color-frame: #333333;
+	--color-frame-dark: #333333;
+	--color-frame-light: #333333;
+
+	--background-color: transparent;
+	--background-image: none;
+	--max-width: 100%;
+	--overlay-width: 100%;
+	--text-color: #000000;
+	--text-size: 14px;
+
+	--header-inline-zindex: 200;
+	--header-fixed-zindex: 500;
+	--main-inline-zindex: 100;
+	--body-inline-zindex: var(--main-inline-zindex);
+	--footer-inline-zindex: 200;
+	--footer-fixed-zindex: 300;
+	--panel-fixed-zindex: 400;
+	--popup-fixed-zindex: 800;
+	--dialog-zindex: 900;
+	--tooltip-zindex: 900;
+
+	--cell-width-8: calc((100% - (11 * var(--layout-spacing))) / 12);
+	--cell-width-10: calc((100% - (9 * var(--layout-spacing))) / 10);
+	--cell-width-12: calc((100% - (7 * var(--layout-spacing))) / 8);
+	--cell-width-16: calc((100% - (5 * var(--layout-spacing))) / 6);
+	--cell-width-20: calc((100% - (4 * var(--layout-spacing))) / 5);
+	--cell-width-25: calc((100% - (3 * var(--layout-spacing))) / 4);
+	--cell-width-33: calc((100% - (2 * var(--layout-spacing))) / 3);
+	--cell-width-50: calc((100% - (1 * var(--layout-spacing))) / 2);
+	--cell-width-66: calc((((100% - (2 * var(--layout-spacing))) / 3) * 2) + (1 * var(--layout-spacing)));
+	--cell-width-75: calc((((100% - (3 * var(--layout-spacing))) / 4) * 3) + (2 * var(--layout-spacing)));
+	--cell-width-100: 100%;
+
+	--color-action: #FF9C00;
+	--color-action-dark: #CC7A00;
+	--color-action-light: #FFD699;
+
+	--color-black: #000000;
+	--color-black-dark: #333333;
+	--color-black-light: #555555;
+
+	--color-gray: #B8B8B8;
+	--color-gray-dark: #989898;
+	--color-gray-light: #D8D8D8;
+
+	--color-theme: #CA5CDD;
+	--color-theme-dark: #8A00C2;
+	--color-theme-light: #E8BCF0;
+
+	--color-theme2: #FFFFFF;
+	--color-theme2-dark: #FFFFFF;
+	--color-theme2-light: #FFFFFF;
+
+	--color-theme3: #FFFFFF;
+	--color-theme3-dark: #FFFFFF;
+	--color-theme3-light: #FFFFFF;
+
+	--color-white: #FFFFFF;
+	--color-white-dark: #E0E0E0;
+	--color-white-light: #F0F0F0;
+
+	--color-purple: #804FB3;
+	--color-purple-dark: #552586;
+	--color-purple-light: #B589D6;
+
+	--color-blue: #3399FF;
+	--color-blue-dark: #004D99;
+	--color-blue-light: #99CCFF;
+
+	--color-green: #3DC23D;
+	--color-green-dark: #247524;
+	--color-green-light: #B1E7B1;
+
+	--color-yellow: #f2cb13;
+	--color-yellow-dark: #bfa00e;
+	--color-yellow-light: #ffe514;
+
+	--color-orange: #FF6633;
+	--color-orange-dark: #CC4422;
+	--color-orange-light: #FFCC99;
+
+	--color-red: #CC0000;
+	--color-red-dark: #800000;
+	--color-red-light: #FF6666;
+
+	--fa-family: 'Font Awesome 6 Solid';
+	--fb-family: 'Font Awesome 6 Brand';
+
+	--color-status-0: #FFB3B3;
+	--color-status-0-dark: #E64545;
+	--color-status-0-light: #FFE5E5;
+	--color-status-1: #B2F2BB;
+	--color-status-1-dark: #38B249;
+	--color-status-1-light: #DFFBE5;
+	--color-status-2: #FFD1A3;
+	--color-status-2-dark: #F08C00;
+	--color-status-2-light: #FFF0DC;
+	--color-status-3: #FFF3A3;
+	--color-status-3-dark: #F5C400;
+	--color-status-3-light: #FFFBD1;
+	--color-status-4: #A5D8FF;
+	--color-status-4-dark: #339AF0;
+	--color-status-4-light: #D6EEFF;
+	--color-status-5: #D0BFFF;
+	--color-status-5-dark: #7950F2;
+	--color-status-5-light: #E8DDFF;
+	--color-status-6: #EEBEFF;
+	--color-status-6-dark: #C225D9;
+	--color-status-6-light: #F8E1FF;
+	--color-status-7: #F0F0F0;
+	--color-status-7-dark: #C0C0C0;
+	--color-status-7-light: #F8F8F8;
+	--color-status-8: #E0E0E0;
+	--color-status-8-dark: #A0A0A0;
+	--color-status-8-light: #E8E8E8;
+	--color-status-9: #FFB3B3;
+	--color-status-9-dark: #E64545;
+	--color-status-9-light: #FFE5E5;
+}
+
+@media (min-width: 600px)
+{
+	:root
+	{
+		--layout-spacing: 20px;
+	}
+}
+
+@media (min-width: 900px)
+{
+	:root
+	{
+		--layout-spacing: 30px;
+	}
+}
+
+@media (min-width: 1200px)
+{
+	:root
+	{
+		--layout-spacing: 40px;
+	}
+}

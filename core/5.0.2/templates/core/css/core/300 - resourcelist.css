@@ -1,0 +1,764 @@
+
+@media (max-width: 1900px)
+{
+	body form.resourcelist
+	{
+		max-width: 100%;
+		overflow-x: auto;
+	}
+}
+
+body .resourcelist
+{
+	background-color: #FFFFFF;
+	display: block;
+	margin: 0px;
+	padding: 0px;
+	position: relative;
+	width: 100%;
+}
+
+
+.resourcelist .resourcelist-table
+{
+	border: #444444 solid 1px;
+	overflow-x: auto;
+}
+
+.resourcelist-table .table-header,
+.resourcelist-table .table-body,
+.resourcelist-table .table-footer,
+.resourcelist-table .table-search-inline
+{
+	overflow-x: hidden;
+}
+
+.resourcelist-table .table-column
+{
+	border-left: #DCDCDC solid 1px;
+	display: block;
+	float: left;
+	height: 38px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.resourcelist-table .table-column:first-child
+{
+	border-left: none;
+}
+
+.resourcelist-table > .table-header,
+.resourcelist-table > .table-header > .table-row,
+.resourcelist-table > .table-header > .table-row > .table-columns,
+.resourcelist-table > .table-header > .table-row > .table-columns > .table-column
+{
+	background-color: #444444;
+	color: #FFFFFF;
+}
+
+.resourcelist-table .table-body .table-row
+{
+	border-top: #DCDCDC solid 1px;
+	height: 38px;
+}
+
+.resourcelist-table .table-body .table-row:last-child
+{
+	border-bottom: #DCDCDC solid 1px;
+}
+
+.resourcelist-table .table-body .table-row:nth-child(even)
+{
+	background-color: #FFFFFF;
+}
+
+.resourcelist-table .table-body .table-row:nth-child(odd)
+{
+	background-color: #F0F0F0;
+}
+
+.resourcelist-table .table-body .table-row.row-selected
+{
+	background: var(--color-theme-light);
+}
+
+.resourcelist-table .table-body .table-row:hover
+{
+	background: var(--color-theme-light);
+}
+
+.resourcelist-table.resourcelist-scrollable > .table-body
+{
+	overflow-y: auto; 
+	padding-bottom: 50px;
+}
+
+.resourcelist.resourcelist-loading .table-body::before
+{
+	background-color: rgba(0, 0, 0, 0.5);
+	content: '';
+	display: fixed;
+	left: 0px;
+	height: 100%;
+	position: absolute;
+	top: 0px;
+	width: 100%;
+	z-index: 10;
+}
+
+.resourcelist-table .table-body .table-row .indent-0
+{
+	padding-left: 12px;
+}
+
+.resourcelist-table .table-body .table-row .indent-1
+{
+	padding-left: 15px;
+}
+
+.resourcelist-table .table-body .table-row .indent-2
+{
+	padding-left: 28px;
+}
+
+.resourcelist-table .table-body .table-row .indent-3
+{
+	padding-left: 41px;
+}
+
+.resourcelist-table .table-body .table-row .indent-4
+{
+	padding-left: 54px;
+}
+
+.resourcelist-table .table-body .table-row .indent-5
+{
+	padding-left: 67px;
+}
+
+.resourcelist-table .table-body .table-row .indent-1::before,
+.resourcelist-table .table-body .table-row .indent-2::before,
+.resourcelist-table .table-body .table-row .indent-3::before,
+.resourcelist-table .table-body .table-row .indent-4::before,
+.resourcelist-table .table-body .table-row .indent-5::before
+{
+	content: '↪ ';
+	display: inline;
+}
+
+
+.resourcelist-table .table-column .icon,
+.resourcelist-table .table-column .input,
+.resourcelist-table .table-column .label,
+.resourcelist-table .table-column .text
+{
+	height: 38px;
+}
+
+.resourcelist-table .table-column a,
+.resourcelist-table .table-column .a
+{
+	color: inherit;
+}
+
+.resourcelist-table .table-column .icon > a,
+.resourcelist-table .table-column .icon > div
+{
+	display: block;
+	height: 38px;
+	padding-left: 0;
+	width: 40px;
+}
+
+.resourcelist-table .table-row label,
+.resourcelist-table .table-row .label
+{
+	font-weight: bold;
+	line-height: 125%;
+	padding: 10px 6px 10px 12px;
+}
+
+.resourcelist-table .table-row .text
+{
+	line-height: 125%;
+	padding: 10px 6px 10px 12px;
+}
+
+.resourcelist-table .table-row .description
+{
+	color: #666666;
+	font-style: italic;
+}
+
+.resourcelist-table .table-row .small
+{
+	font-size: 10px;
+}
+
+.resourcelist-table .table-row .input
+{
+	line-height: 100%;
+	padding: 7px 0px 0px 7px;
+}
+
+.resourcelist-table .table-row .buttons,
+.resourcelist-table .table-buttons
+{
+	padding: 10px 6px 10px 12px;
+}
+
+.resourcelist-table .table-row .table-column .buttons
+{
+	padding: 6px 6px 0px 6px;
+}
+
+.resourcelist-table .table-row .buttons > button,
+.resourcelist-table .table-buttons > button,
+.resourcelist-table .table-row .text > button
+{
+	display: inline-block;
+}
+
+.resourcelist-table .table-row .buttons > button + button,
+.resourcelist-table .table-buttons > button + button,
+.resourcelist-table .table-row .text > button + button
+{
+	margin-left: 5px;
+}
+
+.resourcelist-table .radiobox-column .input,
+.resourcelist-table .checkbox-column .input
+{
+	padding: 4px 0px 0px 4px;
+}
+
+.resourcelist-table .table-body .checkbox-column input,
+.resourcelist-table .table-body .radiobox-column input
+{
+	appearance: none;
+}
+
+.resourcelist-table .table-body .radiobox-column input[type="radio"]
+{
+	border-radius: 50%;
+}
+
+.resourcelist-table .table-body .checkbox-column input:checked,
+.resourcelist-table .table-body .radiobox-column input:checked
+{
+	appearance: auto;
+}
+
+.resourcelist-table .table-body .record-status-0 input,
+.resourcelist-table .table-body .record-status-1 input,
+.resourcelist-table .table-body .record-status-2 input,
+.resourcelist-table .table-body .record-status-3 input,
+.resourcelist-table .table-body .record-status-4 input,
+.resourcelist-table .table-body .record-status-5 input,
+.resourcelist-table .table-body .record-status-6 input,
+.resourcelist-table .table-body .record-status-7 input,
+.resourcelist-table .table-body .record-status-8 input,
+.resourcelist-table .table-body .record-status-9 input
+{
+	background-color: var(--color-status-1-dark) !important;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.resourcelist-table .table-body[data-limit]::after
+{
+	clear: both;
+	color: #AAAAAA;
+	content: attr(data-limit);
+	display: block;
+	font-style: italic;
+	line-height: 40px;
+	padding: 0px 15px 0px 15px;
+	text-align: left;
+}
+
+.resourcelist-table .table-body[data-limit="0"]::after
+{
+	display: none;
+}
+
+.resourcelist-table .table-body .record-status-0 input
+{
+	background-color: var(--color-status-0-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-2 input
+{
+	background-color: var(--color-status-2-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-3 input
+{
+	background-color: var(--color-status-3-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-4 input
+{
+	background-color: var(--color-status-4-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-5 input
+{
+	background-color: var(--color-status-5-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-6 input
+{
+	background-color: var(--color-status-6-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-7 input
+{
+	background-color: var(--color-status-7-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-8 input
+{
+	background-color: var(--color-status-8-dark) !important;
+}
+
+.resourcelist-table .table-body .record-status-9 input
+{
+	background-color: var(--color-status-9-dark) !important;
+}
+
+.resourcelist-table > .table-footer
+{
+	background: #F0F0F0;
+	border-top: #444444 solid 1px;
+	overflow: hidden;
+}
+
+.resourcelist-table > .table-debug
+{
+	background: #F0F0F0;
+	display: none;
+	padding: 0px 6px 6px 6px;
+}
+
+
+.resourcelist-table > .table-debug .query
+{
+	background: #FFFFFF;
+	border: #444444 solid 1px;
+	font-size: 13px;
+	line-height: 16px;
+	padding: 17px 20px 17px 20px;
+}
+
+.resourcelist-debugging-toggled .resourcelist-table > .table-debug
+{
+	display: block;
+}
+
+
+.resourcelist-table .table-search-inline
+{
+	border-bottom: #444444 solid 2px;
+	height: 67px;
+}
+
+.resourcelist-table .table-search-inline,
+.resourcelist-table .table-search-inline .table-row,
+.resourcelist-table .table-search-inline .table-columns,
+.resourcelist-table .table-search-inline .table-column,
+.resourcelist .filter-checkboxes
+{
+	overflow: visible;
+}
+
+.resourcelist-table .table-search-inline .table-column
+{
+	height: 65px;
+}
+
+
+.resourcelist .table-search-inline .filter
+{
+	height: 65px;
+	padding: 3px;
+}
+
+.resourcelist .table-search-inline .filter-toggle > div
+{
+	display: none;
+}
+
+.resourcelist .table-search-inline .filter-toggled > div
+{
+	border: #444444 solid 1px;
+	background: #FFFFFF;
+	display: block;
+	height: auto;
+	left: 6px;
+	max-height: 182px;
+	padding: 3px;
+	position: absolute;
+	top: 40px;
+	width: 160px !important;
+	z-index: 10;
+}
+
+.resourcelist .table-search-inline .filter-toggled.filter-checkboxes .checkbox-options
+{
+	height: auto;
+	max-height: 182px;
+	width: 220px !important;
+}
+
+
+
+.resourcelist .filter input[type="date"],
+.resourcelist .filter input[type="number"],
+.resourcelist .filter input[type="text"],
+.resourcelist .filter select
+{
+	box-sizing: border-box;
+	display: block;
+	height: 28px;
+	line-height: 24px;
+	padding: 2px 5px 0px 5px;
+	width: 100%;
+}
+
+.resourcelist .checkbox-column input[type="checkbox"],
+.resourcelist .radiobox-column input[type="radio"]
+{
+	height: 22px;
+	width: 22px;
+}
+
+.resourcelist .radiobox-label
+
+
+.resourcelist .filter input + input,
+.resourcelist .filter select + select
+{
+	margin-top: 3px;
+}
+
+.resourcelist .filter-checkboxes
+{
+	padding: 3px;
+	position: relative;
+	width: 100%;
+}
+
+.resourcelist .filter-checkboxes .checkbox-options
+{
+	background: #FFFFFF;
+	border: #888888 solid 1px;
+	height: auto;
+	max-height: 112px;
+	min-height: 59px;
+	overflow-x: hidden;
+	overflow-y: scroll;
+	width: 100%;
+}
+
+.resourcelist .table-search-inline .filter-checkboxes .checkbox-options
+{
+	height: 59px;
+}
+
+.resourcelist .checkbox-options .checkbox-option
+{
+	cursor: pointer;
+	display: grid;
+	grid-template-columns: 26px auto;
+	height: 24px;
+	overflow: hidden;
+}
+
+.resourcelist .checkbox-options .checkbox-input
+{
+	padding: 3px 0px 0px 3px;
+}
+
+.resourcelist .checkbox-options .checkbox-input > input
+{
+	cursor: pointer;
+	font-size: 16px;
+	height: 18px;
+	margin: 0px;
+	padding: 0px;
+	width: 18px;
+}
+
+.resourcelist .checkbox-options .checkbox-label label,
+.resourcelist .checkbox-options .checkbox-text label
+{
+	font-size: 13px;
+	font-weight: normal;
+	line-height: 24px;
+	margin: 0px;
+	padding: 0px 40px 0px 0px;
+	white-space: nowrap;
+}
+
+.resourcelist .table-search-popup
+{
+	background: rgba(0, 0, 0, 0.5);
+	display: none;
+	position: absolute;
+	height: 100%;
+	left: 0px;
+	top: 0px;
+	width: 100%;
+	z-index: 100;
+}
+
+.resourcelist .table-search-popup .table-search-close
+{
+	display: block;
+	height: 40px;
+	position: absolute;
+	right: 12px;
+	top: 5px;
+	width: 40px;
+	z-index: 100;
+}
+
+.resourcelist .table-search-popup .table-search-close::before
+{
+	color: inherit;
+	content: '\f00d';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 40px;
+	left: 0px;
+	line-height: 40px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 40px;
+}
+
+.resourcelist .table-search-popup .filters
+{
+	background: #F0F0F0;
+	border: #444444 solid 2px;
+	cursor: auto;
+	height: 300px;
+	left: 50%;
+	max-width: 400px;
+	overflow: hidden;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 0px 20px 20px 20px;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: calc(100% - 20px);
+	z-index: 101;
+}
+
+.resourcelist .table-search-popup .filters .filter-label
+{
+	font-weight: bold;
+	margin: 20px 0px 3px 0px;
+}
+
+.resourcelist .table-search-popup .filters .filter-button
+{
+	font-weight: bold;
+	margin: 20px 0px 3px 0px;
+}
+
+.resourcelist .table-search-popup .filters .sort
+{
+	padding: 8px 0px 0px 0px;
+}
+
+.resourcelist .table-search-popup .filters .sort-data
+{
+	display: grid;
+	grid-template-columns: 20px 50px 20px 20px;
+}
+
+.resourcelist .table-search-popup .filters .sort-data .icon
+{
+	font-size: 18px;
+}
+
+.resourcelist .table-search-popup .filters .sort input
+{
+	cursor: pointer;
+	font-size: 24px;
+	line-height: 30px;
+}
+
+
+.resourcelist .table-button-add,
+.resourcelist .table-search-toggle
+{
+	background: #444444;
+	border-radius: 50%;
+	bottom: 70px;
+	color: #FFFFFF;
+	height: 60px;
+	position: absolute;
+	right: 30px;
+	width: 60px;
+}
+
+.resourcelist .table-button-add:hover,
+.resourcelist .table-search-toggle:hover
+{
+	background: var(--color-theme);
+}
+
+.resourcelist .table-search-toggle::before
+{
+	color: inherit;
+	content: '\f002';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 28px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 60px;
+	left: 0px;
+	line-height: 60px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 60px;
+}
+
+.resourcelist .table-button-add::before
+{
+	content: '+';
+	cursor: pointer;
+	display: block;
+	font-size: 48px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 60px;
+	left: 0px;
+	line-height: 60px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 60px;
+}
+
+.resourcelist .table-search-toggle + .table-button-add
+{
+	right: 105px;
+}
+
+
+
+.resourcelist .table-footer
+{
+	height: 40px;
+	padding: 6px;
+}
+
+.resourcelist .table-footer::after
+{
+	clear: both;
+	content: '';
+	display: block;
+	float: none;
+}
+
+.resourcelist .table-footer input,
+.resourcelist .table-footer select
+{
+	box-sizing: border-box;
+	display: block;
+	float: left;
+	height: 28px;
+	margin: 0px 6px 0px 0px;
+	padding: 0px 6px 0px 6px;
+	width: 160px;
+}
+
+.resourcelist .table-footer select
+{
+	min-width: 160px;
+	width: auto;
+}
+
+.resourcelist .table-footer button
+{
+	background-color: #444444;
+	border: none;
+	box-sizing: border-box;
+	color: #FFFFFF;
+	display: block;
+	float: left;
+	height: 28px;
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	width: 28px;
+}
+
+.resourcelist .table-footer button:hover
+{
+	background-color: var(--color-theme);
+}
+
+.resourcelist .table-footer * + select[name="pagination_index"]
+{
+	margin-left: 30px;
+}
+
+.resourcelist .resourcelist-bulkactions,
+.resourcelist .resourcelist-pagination,
+.resourcelist .resourcelist-debugging
+{
+	clear: none;
+	display: block;
+	float: left;
+	height: 28px;
+	margin-right: 50px;
+	width: auto;
+}
+
+.resourcelist .table-search-inline .filter-date input[type="date"]:first-child,
+.resourcelist .table-search-inline .filter-number input[type="text"]:first-child,
+.resourcelist .table-search-inline .filter-number input[type="number"]:first-child,
+.resourcelist .table-search-inline .filter-select select:first-child,
+.resourcelist .table-search-inline .filter-text input[type="text"]:first-child
+{
+	margin-bottom: 3px;
+}
+
+@media(min-width: 400px)
+{
+	.resourcelist .table-search-popup .filter-date input[type="date"],
+	.resourcelist .table-search-popup .filter-number input[type="number"],
+	.resourcelist .table-search-popup .filter-text input[type="text"]
+	{
+		display: inline-block;
+		width: calc((100% - 12px) / 2);
+	}
+	
+	.resourcelist .table-search-popup .filter-date input + input,
+	.resourcelist .table-search-popup .filter-number input + input,
+	.resourcelist .table-search-popup .filter-text input + input
+	{
+		margin-left: 10px;
+	}
+}

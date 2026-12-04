@@ -1,0 +1,56 @@
+body .web-contact::after
+{
+	clear: both;
+	content: '';
+	display: block;
+	float: none;
+}
+
+.web-contact .contact
+{
+	border-radius: 5px;
+	clear: none;
+	display: inline-block;
+	float: left;
+	height: 40px;
+	line-height: 40px;
+	margin-right: 5px;
+	overflow: hidden;
+	position: relative;
+	width: 40px;
+}
+
+.web-contact .contact::before
+{
+	color: inherit;
+	content: '\f001';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 40px;
+	left: 0px;
+	line-height: 40px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 40px;
+}
+
+.web-contact .contact-mail::before
+{
+	background-color: var(--color-black);
+	color: #FFFFFF;
+	content: '\f0e0';
+}
+
+.web-contact .contact-phone::before
+{
+	background-color: var(--color-black);
+	color: #FFFFFF;
+	content: '\f879';
+}

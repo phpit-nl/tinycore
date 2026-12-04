@@ -1,0 +1,119 @@
+
+body .align-left-top
+{
+    align-items: start;
+	display: flex;
+	flex-flow: column;
+    justify-content: start;
+}
+
+body .align-center-top
+{
+    align-items: center;
+	display: flex;
+	flex-flow: column;
+    justify-content: start;
+}
+
+body .align-right-top
+{
+    align-items: end;
+	display: flex;
+	flex-flow: column;
+    justify-content: start;
+}
+
+body .align-left-center
+{
+    align-items: start;
+	display: flex;
+	flex-flow: column;
+    justify-content: center;
+}
+
+body .align-center,
+body .align-center-center
+{
+    align-items: center;
+	display: flex;
+	flex-flow: column;
+    justify-content: center;
+}
+
+body .align-right-center
+{
+    align-items: end;
+	display: flex;
+	flex-flow: column;
+    justify-content: center;
+}
+
+body .align-left-bottom
+{
+    align-items: start;
+	display: flex;
+	flex-flow: column;
+    justify-content: end;
+}
+
+body .align-center-bottom
+{
+    align-items: center;
+	display: flex;
+	flex-flow: column;
+    justify-content: end;
+}
+
+body .align-right-bottom
+{
+    align-items: end;
+	display: flex;
+	flex-flow: column;
+    justify-content: end;
+}
+
+body .align-left-right .web-button
+{
+	margin: 0px;
+	width: 100%;
+}
+
+body .align-left-right > div + div,
+body .align-left-right .web-button + .web-button
+{
+	margin-top: 5px;
+}
+
+@media (min-width: 600px)
+{
+	body .align-left-right > div
+	{
+		clear: none;
+		float: left;
+		margin-bottom: 5px;
+		text-align: left;
+		width: auto;
+	}
+
+	body .align-left-right > div + div
+	{
+		float: right;
+		margin-left: 5px;
+		margin-top: 0px;
+		text-align: right;
+	}
+
+	body .align-left-right::after
+	{
+		clear: both;
+		content: '';
+		display: block;
+		float: none;
+	}
+
+	body .align-left-right > div + div,
+	body .align-left-right .web-button + .web-button
+	{
+		margin-top: 0px;
+	}
+}

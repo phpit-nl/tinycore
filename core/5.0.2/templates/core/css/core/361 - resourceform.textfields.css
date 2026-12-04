@@ -1,0 +1,189 @@
+
+.resourceform input[type="color"],
+.resourceform input[type="date"],
+.resourceform input[type="datetime-local"],
+.resourceform input[type="email"],
+.resourceform input[type="number"],
+.resourceform input[type="password"],
+.resourceform input[type="tel"],
+.resourceform input[type="text"],
+.resourceform input[type="time"],
+.resourceform input[type="url"]
+{
+	border: #888888 solid 1px;
+	border-radius: 4px;
+	box-sizing: border-box;
+	display: block;
+	font-family: inherit;
+	font-size: inherit;
+	height: 30px;
+	line-height: 28px;
+	outline: none;
+	padding: 5px 0px 4px 9px;
+	vertical-align: top;
+	width: 100%;
+}
+
+.resourceform .input input[type="color"]
+{
+	cursor: pointer;
+	padding: 0px 2px 0px 2px;
+	text-transform: uppercase;
+	width: 30px;
+}
+
+body .resourceform .colorpick-eyedropper-input-trigger
+{
+	display: none !important;
+}
+
+.resourceform .input input.textfield-country
+{
+	text-transform: uppercase;
+}
+
+.resourceform .input input[type="text"].textfield-color + .preview-color
+{
+	background-color: #FFFFFF;
+	border: #AAAAAA solid 1px;
+	border-radius: 4px;
+	cursor: pointer;
+	display: inline-block;
+	height: 30px;
+	margin-left: 4px;
+	position: absolute;
+	width: 30px;
+}
+
+.resourceform .input input[type="color"][data-value]::after
+{
+	content: attr(data-value);
+	display: block;
+	left: 44px;
+	position: absolute;
+	text-transform: uppercase;
+	top: 4px;
+}
+
+.resourceform .input .size-icon input[type="color"]
+{
+	box-sizing: border-box;
+	cursor: pointer;
+	display: block;
+	height: 30px;
+	padding: 0px 2px 0px 2px;
+	text-transform: uppercase;
+	width: 30px;
+}
+
+.resourceform input[disabled][type="color"],
+.resourceform input[disabled][type="date"],
+.resourceform input[disabled][type="datetime-local"],
+.resourceform input[disabled][type="email"],
+.resourceform input[disabled][type="number"],
+.resourceform input[disabled][type="password"],
+.resourceform input[disabled][type="tel"],
+.resourceform input[disabled][type="text"],
+.resourceform input[disabled][type="time"],
+.resourceform input[disabled][type="url"]
+{
+	background-color: #E8E8E8;
+}
+
+.resourceform .input button.textarea-translation,
+.resourceform .input button.textfield-password-random,
+.resourceform .input button.textfield-translation
+{
+	background-color: #CCCCCC;
+	border: none;
+	border-radius: 6px;
+	height: 30px;
+	line-height: 30px;
+}
+
+.resourceform .input button.textarea-translation::after,
+/* .resourceform .input button.textfield-password-random::after, */
+.resourceform .input button.textfield-translation::after
+{
+	content: '\f15d';
+	display: inline-block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 16px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	line-height: 30px;
+	text-align: center;
+	text-rendering: auto;
+	width: 100%;
+
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+.resourceform .input button.textarea-translation-source::after,
+.resourceform .input button.textfield-translation-source::after
+{
+	content: '\f0ac';
+}
+
+/* 
+.resourceform .input button.textfield-password-random::after
+{
+	content: '\f1ec';
+}
+ */
+
+
+.resourceform .input .textfield:focus
+{
+	border: #222222 solid 1px;
+	outline: none;
+}
+
+.resourceform .error .input .textfield
+{
+	/* background-color: #FFF0F0; */
+	color: #FF0000;
+}
+
+.resourceform .error .input .textfield:focus
+{
+	border: #FF0000 solid 1px;
+}
+
+.resourceform .warning .input .textfield
+{
+	/* background-color: #FFF0E0; */
+	color: #FF9966;
+}
+
+.resourceform .warning .input .textfield:focus
+{
+	border: #FF9966 solid 1px;
+}
+
+
+
+.resourceform .input .textfield.textfield-code,
+.resourceform .input .textfield.textfield-color,
+.resourceform .input .textfield.textfield-country,
+.resourceform .input .textfield.textfield-serial
+{
+	text-transform: uppercase;
+}
+
+.resourceform .input .textfield.textfield-email,
+.resourceform .input .textfield.textfield-hash,
+.resourceform .input .textfield.textfield-ip,
+.resourceform .input .textfield.textfield-ip4,
+.resourceform .input .textfield.textfield-ip6,
+.resourceform .input .textfield.textfield-slug
+{
+	text-transform: lowercase;
+}
+
+.resourceform .input .textfield::placeholder
+{
+	text-transform: none;
+}

@@ -1,0 +1,89 @@
+
+.resourceform input[type="range"]
+{
+	border: none !important;
+	cursor: pointer;
+	height: 25px;
+	outline: none;
+	vertical-align: middle;
+}
+
+.resourceform input[type="range"]:focus
+{
+}
+
+.resourceform .range-colors
+{
+	background-color: var(--color-green);
+	border-radius: 4px;
+	height: 30px;
+	left: 9px;
+	overflow: hidden;
+	position: absolute;
+	top: 0px;
+	width: calc(100% - 14px);
+}
+
+
+.resourceform .range-colors .orange-low,
+.resourceform .range-colors .orange-high,
+.resourceform .range-colors .red-low,
+.resourceform .range-colors .red-high,
+.resourceform .range-colors .yellow-low,
+.resourceform .range-colors .yellow-high
+{
+	height: 30px;
+	position: absolute;
+	top: 0px;
+	width: 0px;
+}
+
+.resourceform .range-colors .orange-low
+{
+	background-color: var(--color-orange);
+	left: 0px;
+}
+
+.resourceform .range-colors .orange-high
+{
+	background-color: var(--color-orange);
+	right: 0px;
+}
+
+.resourceform .range-colors .red-low
+{
+	background-color: var(--color-red);
+	left: 0px;
+}
+
+.resourceform .range-colors .red-high
+{
+	background-color: var(--color-red);
+	right: 0px;
+}
+
+.resourceform .range-colors .yellow-low
+{
+	background-color: var(--color-yellow);
+	left: 0px;
+}
+
+.resourceform .range-colors .yellow-high
+{
+	background-color: var(--color-yellow);
+	right: 0px;
+}
+
+.resourceform .range-preview
+{
+	max-height: 10px;
+	min-height: 0px;
+}
+
+.resourceform .range-preview .range-colors
+{
+	height: 10px;
+	left: 0px;
+	position: relative;
+	width: 100%;
+}

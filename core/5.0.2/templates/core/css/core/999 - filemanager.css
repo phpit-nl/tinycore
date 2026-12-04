@@ -1,0 +1,357 @@
+
+body .filemanager
+{
+}
+
+.filemanager .menu
+{
+	background-color: #FFFFFF;
+	border-bottom: #CCCCCC solid 1px;
+	height: 41px;
+}
+
+.filemanager .menu .icon
+{
+	cursor: pointer;
+	display: inline-block;
+	height: 40px;
+	margin: 0px;
+	padding: 0px;
+	width: 40px;
+}
+
+.filemanager .menu .path
+{
+	background-color: pink;
+	height: 30px;
+	left: 5px;
+	position: absolute;
+	top: 5px;
+	width: 200px;
+}
+
+.filemanager .menu .path > select
+{
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+.filemanager .menu .nav
+{
+	height: 40px;
+	left: 210px;
+	position: absolute;
+	top: 0px;
+	width: 200px;
+}
+
+.filemanager .menu .search
+{
+	height: 40px;
+	left: 415px;
+	padding: 4px 0px 4px 0px;
+	position: absolute;
+	top: 0px;
+	width: 200px;
+}
+
+.filemanager .menu .search input
+{
+	border: #888888 solid 1px;
+	box-sizing: border-box;
+	display: inline-block;
+	height: 32px;
+	line-height: 30px;
+	padding: 0px 35px 0px 7px;
+	width: 100%;
+}
+
+.filemanager .menu .search button
+{
+	background: #FFFFFF;
+	border: none;
+	color: #000000;
+	display: inline-block;
+	height: 30px;
+	line-height: 28px;
+	position: absolute;
+	right: 1px;
+	top: 5px;
+	z-index: 10;
+}
+
+.filemanager .menu .source
+{
+	font-family: Courier, "Courier New";
+	height: 40px;
+	left: 620px;
+	line-height: 40px;
+	padding: 0px 10px 0px 0px;
+	position: absolute;
+	text-align: right;
+	top: 0px;
+	width: calc(100% - 620px);
+}
+
+@media (min-width: 500px)
+{
+	body .filemanager > .media
+	{
+		display: grid;
+		grid-template-columns: calc(100% - 300px) 300px;
+	}
+}
+
+
+.filemanager > .media .tiles
+{
+	padding: 10px 0px 0px 10px;
+}
+
+.filemanager > .media .tiles::after
+{
+	clear: both;
+	content: '';
+	display: block;
+	float: none;
+}
+.filemanager > .media .tile
+{
+	background-color: #FFFFFF;
+	background-position: center 30px;
+	background-repeat: no-repeat;
+	background-size: 60px 60px;
+	border: #CCCCCC solid 1px;
+	border-radius: 5px;
+	clear: none;
+	cursor: pointer;
+	display: block;
+	float: left;
+	height: 150px;
+	margin: 0px 10px 10px 0px;
+	overflow: hidden;
+	width: 150px;
+}
+
+.filemanager > .media .tile-folder
+{
+	background-image: url('../images/filemanager/folder.png');
+}
+
+.filemanager > .media .tile-file
+{
+}
+
+.filemanager > .media .tile-image
+{
+	background-image: none;
+}
+
+.filemanager > .media .label
+{
+	background: #F0F0F0;
+	border-radius: 5px;
+	bottom: 5px;
+	height: 24px;
+	left: 5px;
+	line-height: 24px;
+	overflow: hidden;
+	padding: 0px 5px 0px 5px;
+	position: absolute;
+	right: 5px;
+	text-align: center;
+	width: calc(100% - 10px);
+	white-space: nowrap;
+}
+
+.filemanager > .media .select-icon
+{
+	background: #FFFFFF;
+	border: #333333 solid 1px;
+	border-radius: 50%;
+	height: 32px;
+	position: absolute;
+	right: 5px;
+	top: 5px;
+	width: 32px;
+	z-index: 10;
+}
+
+.filemanager > .media .select-icon::before
+{
+	color: inherit;
+	content: '\f56f';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 16px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 30px;
+	left: 0px;
+	line-height: 30px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 30px;
+}
+
+
+.filemanager .media .preview
+{
+	min-height: 100px;
+	padding: 8px 10px 10px 10px;
+	width: 300px;
+}
+
+.filemanager .media .preview .image
+{
+	background-color: #FFFFFF;
+	border: #CCCCCC solid 1px;
+	border-radius: 5px;
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: 90px 90px;
+}
+
+.filemanager .media .preview .text
+{
+	margin-top: 10px;
+}
+
+.filemanager .media .preview .icon
+{
+	display: inline-block;
+	height: 40px;
+	padding: 0px;
+	width: 40px;
+}
+
+
+
+.filemanager > .media .extension
+{
+	background-image: url('../images/filemanager/unknown.png');
+}
+
+.filemanager > .media .extension-gif,
+.filemanager > .media .extension-jpg,
+.filemanager > .media .extension-jpeg,
+.filemanager > .media .extension-png,
+.filemanager > .media .extension-svg,
+.filemanager > .media .extension-webp
+{
+	background-image: none;
+}
+
+.filemanager > .media .extension-odp,
+.filemanager > .media .extension-ppt,
+.filemanager > .media .extension-pptx
+{
+	background-image: url('../images/filemanager/ppt.png');
+}
+
+.filemanager > .media .extension-ods,
+.filemanager > .media .extension-csv,
+.filemanager > .media .extension-xls,
+.filemanager > .media .extension-xlsx
+{
+	background-image: url('../images/filemanager/xls.png');
+}
+
+.filemanager > .media .extension-odt,
+.filemanager > .media .extension-doc,
+.filemanager > .media .extension-docx,
+.filemanager > .media .extension-rtf,
+.filemanager > .media .extension-txt
+{
+	background-image: url('../images/filemanager/doc.png');
+}
+
+
+.filemanager > .media .extension-pdf
+{
+	background-image: url('../images/filemanager/pdf.png');
+}
+
+.filemanager > .media .extension-rar,
+.filemanager > .media .extension-zip
+{
+	background-image: url('../images/filemanager/zip.png');
+}
+
+.filemanager .system-messages
+{
+	background: rgba(0, 0, 0, 0.8);
+	height: 100vh;
+	left: 0px;
+	overflow-y: auto;
+	position: absolute;
+	top: 0px;
+	width: 100%;
+	z-index: 1000;
+}
+
+
+.filemanager .system-messages .system-messages-close
+{
+	height: 40px;
+	padding: 10px 0px 0px 0px;
+	text-align: right;
+	width: 100%;
+}
+
+.filemanager .filemanager-upload
+{
+	background: rgba(0, 0, 0, 0.6);
+	display: none;
+	height: calc(100vh - 40px);
+	left: 0px;
+	padding: var(--grid-default-spacing);
+	position: fixed;
+	top: 40px;
+	width: 100%;
+	z-index: 500;
+}
+
+.filemanager .filemanager-upload .close
+{
+	height: 40px;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	width: 40px;
+}
+
+.filemanager .filemanager-upload .close::before
+{
+	color: inherit;
+	content: '\f00d';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 40px;
+	left: 0px;
+	line-height: 40px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 40px;
+}
+
+.filemanager .filemanager-upload .title
+{
+	font-size: 150%;
+	font-weight: bold;
+	padding: 10px 0px 10px 10px;
+	line-height: 20px;
+	text-transform: uppercase;
+}

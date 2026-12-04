@@ -1,0 +1,105 @@
+
+body .web-overlay
+{
+	--overlay-width: 300px;
+	height: 100%;
+	left: 0px;
+	min-height: 100vh;
+	position: fixed;
+	top: 0px;
+	width: 100%;
+	z-index: 1000;
+}
+
+body .web-overlay > .overlay-content
+{
+	background: #FFFFFF;
+	border: #555555 solid 1px;
+	box-sizing: border-box;
+	cursor: auto;
+	display: block;
+	height: auto;
+	max-height: calc(100vh - var(--layout-spacing) - var(--layout-spacing));
+	min-height: 100px;
+	left: 50%;
+	overflow-y: auto;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: calc(100% - var(--layout-spacing) - var(--layout-spacing));
+	z-index: 2;
+}
+
+body .web-overlay > .overlay-close
+{
+	color: #FFFFFF;
+	font-size: 48px;
+	height: 100px;
+	line-height: 100px;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	width: 100px;
+	z-index: 10;
+}
+
+body .web-overlay > .overlay-close:before
+{
+	width: 100%;
+}
+
+.overlay-black-20::before,.hover-overlay-black-20:hover::before{background-color:rgba(0, 0, 0, 0.20);}
+.overlay-black-25::before,.hover-overlay-black-25:hover::before{background-color:rgba(0, 0, 0, 0.25);}
+.overlay-black-40::before,.hover-overlay-black-40:hover::before{background-color:rgba(0, 0, 0, 0.40);}
+.overlay-black-50::before,.hover-overlay-black-50:hover::before{background-color:rgba(0, 0, 0, 0.50);}
+.overlay-black-60::before,.hover-overlay-black-60:hover::before{background-color:rgba(0, 0, 0, 0.60);}
+.overlay-black-75::before,.hover-overlay-black-75:hover::before{background-color:rgba(0, 0, 0, 0.75);}
+.overlay-black-80::before,.hover-overlay-black-80:hover::before{background-color:rgba(0, 0, 0, 0.80);}
+
+.overlay-black-20::before,.hover-overlay-black-20:hover::before,
+.overlay-black-25::before,.hover-overlay-black-25:hover::before,
+.overlay-black-40::before,.hover-overlay-black-40:hover::before,
+.overlay-black-50::before,.hover-overlay-black-50:hover::before,
+.overlay-black-60::before,.hover-overlay-black-60:hover::before,
+.overlay-black-75::before,.hover-overlay-black-75:hover::before,
+.overlay-black-80::before,.hover-overlay-black-80:hover::before
+{
+    content: '';
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.5s;
+    width: 100%;
+    z-index: 1;
+}
+
+.overlay-white-20::before,.hover-overlay-white-20:hover::before{background-color:rgba(255, 255, 255, 0.20);}
+.overlay-white-25::before,.hover-overlay-white-25:hover::before{background-color:rgba(255, 255, 255, 0.25);}
+.overlay-white-40::before,.hover-overlay-white-40:hover::before{background-color:rgba(255, 255, 255, 0.40);}
+.overlay-white-50::before,.hover-overlay-white-50:hover::before{background-color:rgba(255, 255, 255, 0.50);}
+.overlay-white-60::before,.hover-overlay-white-60:hover::before{background-color:rgba(255, 255, 255, 0.60);}
+.overlay-white-75::before,.hover-overlay-white-75:hover::before{background-color:rgba(255, 255, 255, 0.75);}
+.overlay-white-80::before,.hover-overlay-white-80:hover::before{background-color:rgba(255, 255, 255, 0.80);}
+
+.overlay-white-20::before,.hover-overlay-white-20:hover::before,
+.overlay-white-25::before,.hover-overlay-white-25:hover::before,
+.overlay-white-40::before,.hover-overlay-white-40:hover::before,
+.overlay-white-50::before,.hover-overlay-white-50:hover::before,
+.overlay-white-60::before,.hover-overlay-white-60:hover::before,
+.overlay-white-75::before,.hover-overlay-white-75:hover::before,
+.overlay-white-80::before,.hover-overlay-white-80:hover::before
+{
+    content: '';
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.5s;
+    width: 100%;
+    z-index: 1;
+}

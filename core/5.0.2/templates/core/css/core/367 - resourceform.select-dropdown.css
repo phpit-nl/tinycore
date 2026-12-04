@@ -1,0 +1,120 @@
+
+body .web-dropdown
+{
+	background-color: #FFFFFF;
+	border: #888888 solid 1px;
+	border-radius: 4px;
+	left: 0px;
+	overflow: hidden;
+	position: absolute;
+	top: 0px;
+	width: 100%;
+	z-index: 10;
+}
+
+body .web-dropdown .dropdown-search
+{
+	background-color: #E0E0E0;
+	border-bottom: #888888 solid 1px;
+	padding: 5px;
+}
+
+body .web-dropdown .dropdown-options
+{
+	max-height: 235px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+body .web-dropdown .dropdown-option
+{
+	border-top: #888888 solid 1px;
+	cursor: pointer;
+	line-height: 20px;
+	padding: 5px 10px 5px 10px;
+}
+
+body .web-dropdown .dropdown-option:first-child
+{
+	border-top: none;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.indent-1::before,
+body .web-dropdown .dropdown-options .dropdown-option.indent-2::before,
+body .web-dropdown .dropdown-options .dropdown-option.indent-3::before,
+body .web-dropdown .dropdown-options .dropdown-option.indent-4::before,
+body .web-dropdown .dropdown-options .dropdown-option.indent-5::before
+{
+	color: inherit;
+	content: '\f148';
+	cursor: pointer;
+	display: inline-block;
+	font-family: var(--fa-family);
+	font-size: inherit;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	line-height: inherit;
+	margin-right: 10px;
+	transform: rotate(90deg);
+	text-rendering: auto;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.indent-1
+{
+	padding-left: 20px;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.indent-2
+{
+	padding-left: 50px;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.indent-3
+{
+	padding-left: 80px;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.indent-4
+{
+	padding-left: 110px;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.indent-5
+{
+	padding-left: 140px;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option:focus,
+body .web-dropdown .dropdown-options .dropdown-option:hover
+{
+	background-color: #F0F0F0;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.dropdown-disabled
+{
+	background-color: #FFFFFF;
+	cursor: not-allowed;
+}
+
+body .web-dropdown .dropdown-options .dropdown-option.dropdown-selected
+{
+	background-color: #F0F0F0;
+}
+
+body select.select-dropdown[multiple] option
+{
+	background: red;
+	border: green solid 1px;
+	/* display: none; */
+	float: left;
+	margin-right: 5px;
+	width: auto;
+}
+
+body select.select-dropdown[multiple] option:selected
+{
+	background: green;
+	border: red solid 1px;
+	display: initial;
+}

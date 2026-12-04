@@ -1,0 +1,194 @@
+
+body
+{
+    --tooltip-zindex: 100;
+}
+
+body .web-tooltip
+{
+    display: inline;
+    position: relative;
+    z-index: var(--tooltip-zindex);
+}
+
+.web-tooltip .tooltip-container
+{
+    background-color: #FFFFFF;
+    border: #DCDCDC solid 1px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+    display: block;
+    height: auto;
+    left: 0px;
+    max-height: 80vh;
+    max-width: 300px;
+    min-height: 32px;
+    min-width: 300px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: absolute;
+    top: 0px;
+    width: auto;
+    z-index: var(--tooltip-zindex);
+}
+
+.web-tooltip .tooltip-container .tooltip-buttons
+{
+    background-color: #F0F0F0;
+    border-top: #DCDCDC solid 1px;
+    line-height: 100%;
+    padding: 10px 10px 10px 10px;
+    text-align: right;
+}
+
+.web-tooltip .tooltip-container .tooltip-content
+{
+    line-height: 150%;
+    min-height: 30px;
+    padding: 5px 10px 5px 10px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu
+{
+    background-color: var(--color-frame);
+    color: #FFFFFF;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 100%;
+    min-height: 30px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul
+{
+    list-style-type: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li
+{
+	display: block;
+    line-height: 100%;
+	padding-left: 0px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-0 > a,
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-0 > div
+{
+	padding-left: 30px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-1 > a,
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-1 > div
+{
+	padding-left: 55px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-2 > a,
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-2 > div
+{
+	padding-left: 80px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-1 a[fas30]::before,
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-1 div[fas30]::before
+{
+	left: 25px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-2 a[fas30]::before,
+.web-tooltip .tooltip-container .tooltip-menu ul li.indent-2 div[fas30]::before
+{
+	left: 50px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.seperator
+{
+	border-top: #FFFFFF solid 1px;
+	margin: 5px 8px 5px 8px;
+	width: calc(100% - 16px);
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.spacer
+{
+	margin-top: 20px;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li.spacer:last-child,
+.web-tooltip .tooltip-container .tooltip-menu ul li.seperator:last-child
+{
+	display: none;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li > a,
+.web-tooltip .tooltip-container .tooltip-menu ul li > div
+{
+	box-sizing: border-box;
+	display: block;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 20px;
+	width: 100%;
+}
+
+.web-tooltip .tooltip-container .tooltip-menu ul li > a:hover,
+.web-tooltip .tooltip-container .tooltip-menu ul li > div:hover
+{
+	background: rgba(0, 0, 0, 0.33);
+}
+
+.web-tooltip .tooltip-container .tooltip-menu a
+{
+    color: #FFFFFF;
+    display: block;
+    padding: 5px 10px 5px 10px;
+    text-decoration: none;
+}
+
+.web-tooltip .tooltip-container .tooltip-title
+{
+    background-color: #F0F0F0;
+    color: var(--text-color);
+    line-height: 125%;
+    padding: 8px 30px 7px 10px;
+    font-weight: bold;
+}
+
+.web-tooltip .tooltip-border-top
+{
+    border-top: #444444 solid 1px;
+}
+
+.web-tooltip .tooltip-close
+{
+    color: var(--text-color);
+    display: none;
+    height: 30px;
+    position: absolute;
+    right: 0px;
+    top: 2px;
+    width: 30px;
+}
+
+.web-tooltip .tooltip-close::after
+{
+    color: inherit;
+    content: '';
+    display: block;
+    font-family: 'Font Awesome 6 Solid';
+    font-weight: 900;
+    height: 100%;
+    line-height: 30px;
+    position: absolute;
+    right: 0px;
+    text-align: center;
+    top: 0px;
+    width: 30px;
+}
+
+.web-tooltip .web-button
+{
+    background-color: #444444;
+}

@@ -1,0 +1,84 @@
+html, body
+{
+	margin: 0;
+	padding: 0;
+}
+
+body
+{
+	min-height: 100vh;
+	min-width: 320px;
+	overflow-x: hidden;
+	overflow-y: scroll;
+	width: 100%;
+}
+
+aside, button, div, footer, header, main, menu, nav, section, *::before, *::after
+{
+	box-sizing: border-box;
+	display: block;
+	margin: 0;
+	padding: 0;
+	position: relative;
+}
+
+aside, div, footer, header, main, menu, nav, section
+{
+	width: 100%;
+}
+
+body .ellipsis,
+body .nowrap
+{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body .hidden
+{
+	display: none;
+}
+
+body .overflow-hidden
+{
+	overflow: hidden;
+}
+
+body .overflow-scroll,
+body .overflow-x-scroll
+{
+	overflow-x: auto;
+}
+
+body .overflow-scroll,
+body .overflow-y-scroll
+{
+	overflow-y: auto;
+}
+
+body .show-hidden .hidden
+{
+	display: block;
+}
+
+a, button, input, select, textarea
+{
+	box-sizing: border-box;
+	color: inherit;
+	outline: none;
+	text-decoration: none;
+}
+
+p a, p .a, .p a, .p .a
+{
+	color: var(--color-theme);
+	display: inline;
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+a, .a, button, .button, input[type="button"]:not([disabled]), input[type="checkbox"]:not([disabled]), input[type="radio"]:not([disabled]), input[type="reset"]:not([disabled]), input[type="submit"]:not([disabled]), label, select:not([disabled]), [onclick], [data-dialog], [dialog]
+{
+	cursor: pointer;
+}
