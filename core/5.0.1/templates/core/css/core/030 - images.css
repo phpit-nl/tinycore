@@ -1,0 +1,201 @@
+
+body p > img
+{
+	float: left;
+	max-width: 300px;
+	margin: 0px 15px 15px 0px;
+	vertical-align: top;
+}
+
+body p > img[align="right"]
+{
+	float: right;
+	margin: 0px 0px 15px 15px;
+}
+
+body .background-image
+{
+	background-image: var(--background-image);
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: auto;
+	height: 100%;
+	min-height: 20px;
+	min-width: 20px;
+	width: 100%;
+}
+
+body .background-image-cover
+{
+	background-size: cover;
+}
+
+body .background-image-contain
+{
+	background-size: contain;
+}
+
+body .background-image-stretch
+{
+	background-position: left top;
+	background-size: 100% 100%;
+}
+
+body .background-image-cover.background-image-left-top,
+body .background-image-contain.background-image-left-top
+{
+	background-position: left top;
+}
+
+body .background-image-cover.background-image-left-center,
+body .background-image-contain.background-image-left-center
+{
+	background-position: left center;
+}
+
+body .background-image-cover.background-image-left-right,
+body .background-image-contain.background-image-left-right
+{
+	background-position: left right;
+}
+
+body .background-image-cover.background-image-center-top,
+body .background-image-contain.background-image-center-top
+{
+	background-position: center top;
+}
+
+body .background-image-cover.background-image-center-center,
+body .background-image-contain.background-image-center-center
+{
+	background-position: center center;
+}
+
+body .background-image-cover.background-image-center-right,
+body .background-image-contain.background-image-center-right
+{
+	background-position: center right;
+}
+
+body .background-image-cover.background-image-right-top,
+body .background-image-contain.background-image-right-top
+{
+	background-position: right top;
+}
+
+body .background-image-cover.background-image-right-center,
+body .background-image-contain.background-image-right-center
+{
+	background-position: right center;
+}
+
+body .background-image-cover.background-image-right-right,
+body .background-image-contain.background-image-right-right
+{
+	background-position: right right;
+}
+
+
+
+body .image
+{
+	overflow: hidden;
+}
+
+body .image > a,
+body .background-image > a
+{
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+@media (min-width: 400px)
+{
+	body .background-image > img,
+	body .background-image > a > img
+	{
+		display: none;
+	}
+}
+
+
+body .image .image-content,
+body .background-image .image-content
+{
+	padding: var(--layout-spacing);
+	z-index: 10;
+}
+
+
+body .background-image-grayscale
+{
+	filter: grayscale(80%);
+}
+
+body .background-image-grayscale:hover
+{
+	filter: grayscale(0%);
+	transition: all .5s;
+}
+
+body .background-image-mirror:hover
+{
+	filter: FlipH;
+	transform: scaleX(-1);
+	transition: all .5s;
+}
+
+body .background-image-zoom:hover
+{
+	transform: scale(1.2);
+	transition: all .5s;
+}
+
+@media (min-width: 300px)
+{
+	body .w300-background-image
+	{
+		background-image: var(--w300-background-image);
+	}
+}
+
+@media (min-width: 400px)
+{
+	body .w400-background-image
+	{
+		background-image: var(--w400-background-image);
+	}
+}
+
+@media (min-width: 600px)
+{
+	body .w600-background-image
+	{
+		background-image: var(--w600-background-image);
+	}
+}
+
+@media (min-width: 900px)
+{
+	body .w900-background-image
+	{
+		background-image: var(--w900-background-image);
+	}
+}
+
+@media (min-width: 1200px)
+{
+	body .w1200-background-image
+	{
+		background-image: var(--w1200-background-image);
+	}
+}
+
+@media (min-width: 1500px)
+{
+	body .w1500-background-image
+	{
+		background-image: var(--w1500-background-image);
+	}
+}

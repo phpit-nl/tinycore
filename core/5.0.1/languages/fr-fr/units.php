@@ -1,0 +1,67 @@
+<?php
+
+	return array(
+
+		'CONTENTS:cc' => 'cc',
+		'CONTENTS:µm3' => 'µm³',
+		'CONTENTS:mm3' => 'mm³',
+		'CONTENTS:cm3' => 'cm³',
+		'CONTENTS:dm3' => 'dm³',
+		'CONTENTS:m3' => 'm³',
+		'CONTENTS:dam3' => 'dam³',
+		'CONTENTS:hm3' => 'hm³',
+		'CONTENTS:km3' => 'km³',
+
+		'DATE:day' => 'd',
+		'DATE:week' => 'w',
+		'DATE:month' => 'm',
+		'DATE:year' => 'j',
+		'DATE:days' => 'd',
+		'DATE:weeks' => 'w',
+		'DATE:months' => 'm',
+		'DATE:years' => 'j',
+
+		'DISTANCE:µm' => 'µm',
+		'DISTANCE:mm' => 'mm',
+		'DISTANCE:cm' => 'cm',
+		'DISTANCE:dm' => 'dm',
+		'DISTANCE:m' => 'm',
+		'DISTANCE:dam' => 'dam',
+		'DISTANCE:hm' => 'hm',
+		'DISTANCE:km' => 'km',
+
+		'SURFACE:µm2' => 'µm²',
+		'SURFACE:mm2' => 'mm²',
+		'SURFACE:cm2' => 'cm²',
+		'SURFACE:dm2' => 'dm²',
+		'SURFACE:m2' => 'm²',
+		'SURFACE:dam2' => 'dam²',
+		'SURFACE:hm2' => 'hm²',
+		'SURFACE:km2' => 'km²',
+
+		'TIME:µs' => 'µs',
+		'TIME:ms' => 'ms',
+		'TIME:s' => 's',
+		'TIME:m' => 'm',
+		'TIME:h' => 'u',
+		'TIME:second' => 's',
+		'TIME:minute' => 'm',
+		'TIME:hour' => 'u',
+		'TIME:seconds' => 's',
+		'TIME:minutes' => 'm',
+		'TIME:hours' => 'u',
+
+		'VOLUME:µl' => 'µl',
+		'VOLUME:ml' => 'ml',
+		'VOLUME:cl' => 'cl',
+		'VOLUME:dl' => 'dl',
+		'VOLUME:l' => 'l',
+
+		'WEIGHT:µg' => 'µg',
+		'WEIGHT:mg' => 'mg',
+		'WEIGHT:gr' => 'gr',
+		'WEIGHT:ounce' => 'oz',
+		'WEIGHT:pound' => 'lb',
+		'WEIGHT:kg' => 'kg',
+	);
+

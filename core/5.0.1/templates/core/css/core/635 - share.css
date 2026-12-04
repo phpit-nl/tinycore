@@ -1,0 +1,95 @@
+body .web-share::after
+{
+	clear: both;
+	content: '';
+	display: block;
+	float: none;
+}
+
+.web-share .share
+{
+	border-radius: 5px;
+	clear: none;
+	display: inline-block;
+	float: left;
+	height: 40px;
+	line-height: 40px;
+	margin-right: 5px;
+	overflow: hidden;
+	position: relative;
+	width: 40px;
+}
+
+.web-share .share::before
+{
+	color: inherit;
+	content: '\f001';
+	cursor: pointer;
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	height: 40px;
+	left: 0px;
+	line-height: 40px;
+	position: absolute;
+	text-align: center;
+	text-rendering: auto;
+	top: 0px;
+	width: 40px;
+}
+
+.web-share .share-contact::before
+{
+	background-color: #E34133;
+	color: #FFFFFF;
+	content: '\f879';
+}
+
+.web-share .share-facebook::before
+{
+	background-color: #166FE5;
+	color: #FFFFFF;
+	content: '\f39e';
+	font-family: 'FAB';
+}
+
+.web-share .share-mail::before
+{
+	background-color: #E34133;
+	color: #FFFFFF;
+	content: '\f0e0';
+}
+
+.web-share .share-phone::before
+{
+	background-color: #E34133;
+	color: #FFFFFF;
+	content: '\f879';
+}
+
+.web-share .share-tumblr::before
+{
+	background-color: #1C3562;
+	color: #FFFFFF;
+	content: '\f173';
+	font-family: 'FAB';
+}
+
+.web-share .share-twitter::before
+{
+	background-color: #1D9BF0;
+	color: #FFFFFF;
+	content: '\f099';
+	font-family: 'FAB';
+}
+
+.web-share .share-whatsapp::before
+{
+	background-color: #00A884;
+	color: #FFFFFF;
+	content: '\f232';
+	font-family: 'FAB';
+}

@@ -1,0 +1,237 @@
+
+table.web-table
+{
+	--row-color: #FFFFFF;
+	background-color: #FFFFFF;
+}
+
+table.web-table td
+{
+	background-color: var(--row-color);
+	padding: 2px 6px 2px 6px;
+}
+
+table.web-table tr:nth-child(odd) td
+{
+	--row-color: #F0F0F0;
+}
+
+table.web-table tr:nth-child(even) td
+{
+	--row-color: #E0E0E0;
+}
+
+table.web-table tr:first-child td
+{
+	--row-color: #C0C0C0;
+}
+
+table.web-table tr.even td,
+table.web-table tr td.even
+{
+	--row-color: #E0E0E0;
+}
+
+table.web-table tr.head td,
+table.web-table tr td.head
+{
+	--row-color: #C0C0C0;
+}
+
+table.web-table tr.odd td,
+table.web-table tr td.odd
+{
+	--row-color: #F0F0F0;
+}
+
+
+
+table.web-table tr.none td,
+table.web-table tr td.none
+{
+	--row-color: transparent;
+}
+
+table.web-table tr.row-error:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-error,
+table.web-table tr.row-red:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-red
+{
+	--row-color: #f0e0e0;
+}
+
+table.web-table tr.row-error:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-error,
+table.web-table tr.row-red:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-red
+{
+	--row-color: #f0d0d0;
+}
+
+table.web-table tr.row-warning:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-warning,
+table.web-table tr.row-orange:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-orange
+{
+	--row-color: #f0e0d0;
+}
+
+table.web-table tr.row-warning:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-warning,
+table.web-table tr.row-orange:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-orange
+{
+	--row-color: #f0d0c0;
+}
+
+table.web-table tr.row-yellow:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-yellow
+{
+	--row-color: #f0f0d0;
+}
+
+table.web-table tr.row-yellow:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-yellow
+{
+	--row-color: #f0f0b0;
+}
+
+table.web-table tr.row-success:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-success,
+table.web-table tr.row-green:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-green
+{
+	--row-color: #e0f0e0;
+}
+
+table.web-table tr.row-success:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-success,
+table.web-table tr.row-green:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-green
+{
+	--row-color: #d0f0d0;
+}
+
+table.web-table tr.row-notice:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-notice,
+table.web-table tr.row-blue:nth-child(odd) td,
+table.web-table tr:nth-child(odd) td.row-blue
+{
+	--row-color: #e0e0f0;
+}
+
+table.web-table tr.row-notice:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-notice,
+table.web-table tr.row-blue:nth-child(even) td,
+table.web-table tr:nth-child(even) td.row-blue
+{
+	--row-color: #d0d0f0;
+}
+
+
+
+table.web-table tr td.indent-1::before
+{
+	content: ' ';
+	display: inline-block;
+	width: 20px;
+}
+
+table.web-table tr td.indent-2::before
+{
+	content: ' ';
+	display: inline-block;
+	width: 40px;
+}
+
+table.web-table tr td.indent-3::before
+{
+	content: ' ';
+	display: inline-block;
+	width: 60px;
+}
+
+table.web-table td em
+{
+	color: var(--color-red);
+	font-style: normal;
+}
+
+table.web-table td > .buttons
+{
+	padding-top: 3px;
+}
+
+table.web-table td > .content,
+table.web-table td > .input
+{
+	padding: 3px 0px 3px 0px;
+}
+
+table.web-table td > .icon
+{
+	padding: 0px 0px 0px 0px;
+}
+
+table.web-table td > .icon[fas-icon]::before
+{
+	height: 30px;
+	line-height: 30px;
+	top: 3px;
+	width: 30px;
+}
+
+table.web-table td > .label,
+table.web-table td > .label-total
+{
+	font-weight: bold;
+}
+
+table.web-table td > .label,
+table.web-table td > .label-total,
+table.web-table td > .text,
+table.web-table td > .text-total
+{
+	padding: 9px 0px 9px 3px;
+}
+
+table.web-table td > .input input[type="email"],
+table.web-table td > .input input[type="number"],
+table.web-table td > .input input[type="password"],
+table.web-table td > .input input[type="search"],
+table.web-table td > .input input[type="tel"],
+table.web-table td > .input input[type="text"],
+table.web-table td > .input input[type="url"]
+{
+	width: 100%;
+}
+
+
+table.web-table tr:first-child > td > .label,
+table.web-table tr:first-child > td > .label-total,
+table.web-table tr:first-child > td > .text,
+table.web-table tr:first-child > td > .text-total
+{
+	padding-top: 4px;
+}
+
+
+table.web-table tr > td > .label-total,
+table.web-table tr > td > .text-total
+{
+	padding-left: 10px;
+	padding-right: 10px;
+}
+
+table.web-table tr > td > .icon
+{
+	display: block;
+	height: 30px;
+	width: 30px;
+}
+
+table.web-table tr:first-child > td > .icon[fas-icon]::before
+{
+	height: 24px;
+	line-height: 24px;
+}

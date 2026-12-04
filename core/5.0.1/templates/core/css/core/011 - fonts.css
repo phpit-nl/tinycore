@@ -1,0 +1,412 @@
+
+body
+{
+	--text-size: 14px;
+	font-family: Arial;
+	font-size: 14px;
+	line-height: 100%;
+}
+
+body.text-size-10 { --text-size: 10px; font-size: 10px; }
+body.text-size-11 { --text-size: 11px; font-size: 11px; }
+body.text-size-12 { --text-size: 12px; font-size: 12px; }
+body.text-size-13 { --text-size: 13px; font-size: 13px; }
+body.text-size-14 { --text-size: 14px; font-size: 14px; }
+body.text-size-15 { --text-size: 15px; font-size: 15px; }
+body.text-size-16 { --text-size: 16px; font-size: 16px; }
+body.text-size-17 { --text-size: 17px; font-size: 17px; }
+body.text-size-18 { --text-size: 18px; font-size: 18px; }
+body.text-size-19 { --text-size: 19px; font-size: 19px; }
+body.text-size-20 { --text-size: 20px; font-size: 20px; }
+body.text-size-22 { --text-size: 22px; font-size: 22px; }
+body.text-size-24 { --text-size: 24px; font-size: 24px; }
+
+h1, h2, h3, h4, h5, h6
+{
+	font-family: inherit;
+	font-size: inherit;
+	font-style: normal;
+	font-weight: normal;
+	line-height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+p
+{
+	font-family: inherit;
+	font-size: 100%;
+	font-style: normal;
+	font-weight: normal;
+	line-height: 150%;
+	margin: 20px 0 0 0;
+	padding: 0;
+}
+
+h1:first-child, h2:first-child, h3:first-child, h4:first-child, h5:first-child, h6:first-child, p:first-child
+{
+	margin-top: 0;
+}
+
+h1:last-child, h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, p:last-child
+{
+	margin-bottom: 0;
+}
+
+li, td
+{
+	color: inherit;
+	font-family: inherit;
+	font-size: 100%;
+	font-style: normal;
+	font-weight: normal;
+	line-height: 150%;
+}
+
+small
+{
+	font-size: 80%;
+}
+
+body .text-size-10
+{
+	--text-size: 10px;
+	font-size: var(--text-size);
+}
+
+body .text-size-11
+{
+	--text-size: 11px;
+	font-size: var(--text-size);
+}
+
+body .text-size-12
+{
+	--text-size: 12px;
+	font-size: var(--text-size);
+}
+
+body .text-size-13
+{
+	--text-size: 13px;
+	font-size: var(--text-size);
+}
+
+body .text-size-14
+{
+	--text-size: 14px;
+	font-size: var(--text-size);
+}
+
+body .text-size-15
+{
+	--text-size: 15px;
+	font-size: var(--text-size);
+}
+
+body .text-size-16
+{
+	--text-size: 16px;
+	font-size: var(--text-size);
+}
+
+body .text-size-17
+{
+	--text-size: 17px;
+	font-size: var(--text-size);
+}
+
+body .text-size-18
+{
+	--text-size: 18px;
+	font-size: var(--text-size);
+}
+
+body .text-size-19
+{
+	--text-size: 19px;
+	font-size: var(--text-size);
+}
+
+body .text-size-20
+{
+	--text-size: 20px;
+	font-size: var(--text-size);
+}
+
+body .text-size-24
+{
+	--text-size: 24px;
+	font-size: var(--text-size);
+}
+
+body .text-size-28
+{
+	--text-size: 28px;
+	font-size: var(--text-size);
+}
+
+body .text-size-32
+{
+	--text-size: 32px;
+	font-size: var(--text-size);
+}
+
+body .text-size-36
+{
+	--text-size: 36px;
+	font-size: var(--text-size);
+}
+
+body .text-size-40
+{
+	--text-size: 40px;
+	font-size: var(--text-size);
+}
+
+body .text-size-80
+{
+	font-size: 80% !important;
+	line-height: 150% !important;
+}
+
+body .text-size-100
+{
+	font-size: 100% !important;
+	line-height: 150% !important;
+}
+
+body .text-size-125
+{
+	font-size: 125% !important;
+	line-height: 125% !important;
+}
+
+body .text-size-150
+{
+	font-size: 150% !important;
+	line-height: 110% !important;
+}
+
+body .text-size-175
+{
+	font-size: 175% !important;
+	line-height: 110% !important;
+}
+
+body .text-size-200
+{
+	font-size: 200% !important;
+	line-height: 110% !important;
+}
+
+body .text-size-250
+{
+	font-size: 250% !important;
+	line-height: 110% !important;
+}
+
+body .text-size-300
+{
+	font-size: 300% !important;
+	line-height: 110% !important;
+}
+
+body .text-align-center,
+body .text-center
+{
+	text-align: center !important;
+}
+
+body .text-align-justify,
+body .text-justify
+{
+	text-align: justify !important;
+}
+
+body .text-align-left,
+body .text-left
+{
+	text-align: left !important;
+}
+
+body .text-align-right,
+body .text-right
+{
+	text-align: right !important;
+}
+
+body .text-bold,
+body .text-bold li,
+body .text-bold td,
+body .text-weight-bold
+{
+	font-weight: bold !important;
+}
+
+body .text-code
+{
+	font-family: "Courier New", Courier !important;
+}
+
+body .text-italic,
+body .text-style-italic
+{
+	font-style: italic !important;
+}
+
+body .line-height-20
+{
+	line-height: 20px !important;
+}
+
+body .line-height-30
+{
+	line-height: 30px !important;
+}
+
+body .line-height-40
+{
+	line-height: 40px !important;
+}
+
+body .line-height-50
+{
+	line-height: 50px !important;
+}
+
+body .line-height-60
+{
+	line-height: 60px !important;
+}
+
+body .line-height-75
+{
+	line-height: 75% !important;
+}
+
+body .line-height-80
+{
+	line-height: 80% !important;
+}
+
+body .line-height-85
+{
+	line-height: 85% !important;
+}
+
+body .line-height-90
+{
+	line-height: 90% !important;
+}
+
+body .line-height-95
+{
+	line-height: 95% !important;
+}
+
+body .line-height-100
+{
+	line-height: 100% !important;
+}
+
+body .line-height-110
+{
+	line-height: 110% !important;
+}
+
+body .line-height-125
+{
+	line-height: 125% !important;
+}
+
+body .line-height-150
+{
+	line-height: 150% !important;
+}
+
+body .text-lines-1
+{
+	line-height: 20px;
+	height: 20px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+body .text-lines-2
+{
+	line-height: 20px;
+	height: 40px;
+	overflow: hidden;
+}
+
+body .text-lines-3
+{
+	line-height: 20px;
+	height: 60px;
+	overflow: hidden;
+}
+
+body .text-lines-4
+{
+	line-height: 20px;
+	height: 80px;
+	overflow: hidden;
+}
+
+body .text-lines-5
+{
+	line-height: 20px;
+	height: 100px;
+	overflow: hidden;
+}
+
+body .text-lowercase
+{
+	text-transform: lowercase;
+}
+
+body .text-wrap
+{
+	overflow-wrap: break-word;
+	white-space: normal;
+	word-break: break-all;
+}
+
+body .text-nowrap
+{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body .text-strike
+{
+	text-decoration: line-through !important;
+}
+
+body .text-style-normal
+{
+	font-style: normal !important;
+}
+
+body .text-underline
+{
+	text-decoration: underline !important;
+}
+
+body .text-uppercase
+{
+	text-transform: uppercase;
+}
+
+body input::placeholder,
+body textarea::placeholder
+{
+	font-style: italic;
+}
+
+body .text-weight-normal
+{
+	font-weight: normal !important;
+}

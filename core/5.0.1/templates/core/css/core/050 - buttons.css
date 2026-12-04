@@ -1,0 +1,326 @@
+.web-button
+{
+	--background-color: var(--color-gray-dark);
+	--button-height: 40px;
+	--button-padding: 15px;
+	--text-color: var(--color-white);
+
+	background-color: var(--background-color);
+	border: none;
+	border-radius: 6px;
+	box-sizing: border-box;
+	color: var(--text-color);
+	cursor: pointer;
+	display: inline-block;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: bold;
+	height: var(--button-height);
+	line-height: var(--button-height);
+	padding: 0px var(--button-padding) 0px var(--button-padding);
+	position: relative;
+	text-align: center;
+	width: auto;
+}
+
+.web-button:hover::after
+{
+	background-color: rgba(255, 255, 255, 0.15);
+	content: '';
+	display: block;
+	height: var(--button-height);
+	left: 0px;
+	position: absolute;
+	top: 0px;
+	width: 100%;
+}
+
+.web-button.button-size-20
+{
+	--button-height: 20px;
+	--button-padding: 6px;
+}
+
+.web-button.button-size-30
+{
+	--button-height: 30px;
+	--button-padding: 10px;
+}
+
+.web-button.button-size-40
+{
+	--button-height: 40px;
+	--button-padding: 15px;
+}
+
+.web-button.button-size-50
+{
+	--button-height: 50px;
+	--button-padding: 15px;
+}
+
+.web-button.button-size-60
+{
+	--button-height: 60px;
+	--button-padding: 15px;
+}
+
+.web-button.background-none
+{
+	--button-padding: 0px;
+}
+
+.web-button.button-block
+{
+	display: block;
+	overflow: hidden;
+	width: 100%;
+}
+
+.web-button + .web-button
+{
+	margin: 0px 0px 0px 5px;
+}
+
+.web-button + .button-block,
+.web-button.button-block + .web-button
+{
+	margin: 5px 0px 0px 0px;
+}
+
+.web-button.button-apple
+{
+	background-color: #313131;
+	color: #FFFFFF;
+}
+
+.web-button.button-facebook
+{
+	background-color: #1877F2;
+	color: #FFFFFF;
+}
+
+.web-button.button-google
+{
+	background-color: #FABB05;
+	color: #FFFFFF;
+}
+
+.web-button.button-icon
+{
+	height: var(--button-height);
+	overflow: hidden;
+	padding-left: 0px;
+	width: var(--button-height);
+}
+
+.web-button.button-icon-left
+{
+	padding-left: calc(var(--button-padding) + var(--button-height));
+	padding-right: var(--button-padding);
+}
+
+.web-button.button-icon-left::before
+{
+	background-color: rgba(0, 0, 0, 0.1);
+	left: 0px;
+	right: unset;
+	height: var(--button-height);
+	width: var(--button-height);
+}
+
+.web-button.button-icon-right
+{
+	padding-left: var(--button-padding);
+	padding-right: calc(var(--button-padding) + var(--button-height));
+}
+
+.web-button.button-icon-right::before
+{
+	background-color: rgba(0, 0, 0, 0.1);
+	left: unset;
+	right: 0px;
+	height: var(--button-height);
+	width: var(--button-height);
+}
+
+.web-button.button-inverted
+{
+	background-color: var(--text-color);
+	border: 1px solid var(--background-color);
+	color: var(--background-color);
+	line-height: calc(var(--button-height) - 2px);
+	padding: 0px calc(var(--button-padding) - 1px) 0px calc(var(--button-padding) - 1px);
+}
+
+.web-button.button-link
+{
+	background-color: transparent;
+	color: inherit;
+	font-weight: normal;
+	padding: 0px 0px 0px;
+	text-decoration: underline;
+}
+
+.web-button.button-block.button-link
+{
+	line-height: var(--button-height);
+}
+
+body .buttons-align-left
+{
+	padding: 5px 0px 0px 0px;
+	text-align: left !important;
+}
+
+body .buttons-align-center
+{
+	padding: 5px 0px 0px 0px;
+	text-align: center !important;
+}
+
+body .buttons-align-right
+{
+	padding: 5px 0px 0px 0px;
+	text-align: right !important;
+}
+
+body .buttons-align-left > button,
+body .buttons-align-center > button,
+body .buttons-align-right > button
+{
+	margin: 0px 0px 5px 0px !important;
+	width: 100%;
+}
+
+
+
+
+
+
+body .web-button.button-multiple
+{
+	--button-width: 160px;
+	border: none;
+	border-radius: 6px;
+	box-sizing: border-box;
+	color: var(--text-color);
+	cursor: auto;
+	display: inline-block;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: bold;
+	line-height: var(--button-height);
+	padding: 0px 0px 0px 0px;
+	position: relative;
+	text-align: center;
+	width: var(--button-width);
+}
+
+.web-button.web-button.button-multiple:hover::after
+{
+	display: none;
+}
+
+.web-button.button-multiple .toggle-container
+{
+	display: block;
+	height: var(--button-height);
+	left: 0px;
+	overflow: hidden;
+	position: absolute;
+	top: 0px;
+	width: 100%;
+	z-index: 10;
+}
+
+.web-button.button-multiple.toggled .toggle-container
+{
+	height: auto;
+}
+
+.web-button.button-multiple .toggle-container > .web-button
+{
+	display: block;
+	margin: 0px 0px 0px 0px !important;
+	text-align: left;
+	white-space: nowrap;
+	width: 100%;
+	z-index: 11;
+}
+
+.web-button.button-multiple.web-button.toggled .toggle-container > .web-button
+{
+	border-radius: 0px;
+}
+
+
+.web-button.button-multiple.web-button.toggled .toggle-container > .web-button + .web-button
+{
+	border-top: rgba(255, 255, 255, 0.5) solid 1px;
+}
+.web-button.button-multiple.web-button.toggled .toggle-container > .web-button:first-child
+{
+	border-top-left-radius: 6px;
+	border-top-right-radius: 6px;
+}
+
+.web-button.button-multiple.web-button.toggled .toggle-container > .web-button:last-child
+{
+	border-bottom-left-radius: 6px;
+	border-bottom-right-radius: 6px;
+}
+
+.web-button.button-multiple.web-toggle .toggle-button
+{
+	border-left: rgba(255, 255, 255, 0.5) solid 1px;
+	color: var(--text-color);
+	height: var(--button-height);
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	width: 30px;
+	z-index: 12;
+}
+
+.web-button.button-multiple.web-toggle .toggle-button::after
+{
+	color: inherit;
+	content: '';
+	display: block;
+	font-family: 'Font Awesome 6 Solid';
+	font-weight: 900;
+	height: 100%;
+	line-height: var(--button-height);
+	position: absolute;
+	right: 0px;
+	text-align: center;
+	top: 0px;
+	width: 30px;
+}
+
+@media (min-width: 600px)
+{
+	body .buttons-align-left > button
+	{
+		margin: 0px 5px 5px 0px !important;
+		width: auto;
+	}
+
+	body .buttons-align-center > button
+	{
+		margin: 0px 0px 5px 0px !important;
+		width: auto;
+	}
+
+	body .buttons-align-center > button + button
+	{
+		margin: 0px 0px 5px 5px !important;
+	}
+
+	body .buttons-align-right > button
+	{
+		margin: 0px 0px 5px 5px !important;
+		width: auto;
+	}
+}

@@ -1,0 +1,183 @@
+
+body.manual-controller ul.class-list,
+body.manual-controller ul.function-list
+{
+	font-size: 120%;
+}
+
+body.manual-controller ul.class-list a,
+body.manual-controller ul.function-list a
+{
+	color: #222222;
+	text-decoration: none;
+}
+
+body.manual-controller h1
+{
+	color: #222222;
+	font-size: 40px;
+	font-weight: bold;
+}
+
+body.manual-controller h2
+{
+	color: #793862;
+	border-bottom: #793862 solid 1px;
+	font-size: 28px;
+	font-weight: bold;
+	margin-bottom: 10px;
+	margin-top: 50px;
+	padding: 0px 0px 10px 0px;
+	position: relative;
+}
+
+body.manual-controller h2 button
+{
+	background-color: transparent;
+	border: none;
+	font-size: 14px;
+	height: 30px;
+	margin: 0px 8px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	width: 30px;
+}
+
+body.manual-controller h2 button:hover
+{
+	background-color: transparent;
+	color: #666666;
+}
+
+body.manual-controller h2 button::after
+{
+	content: '\f044';
+	display: inline-block;
+	font-family: 'Font Awesome 5 Free';
+	font-weight: 900;
+	font-size: 24px;
+	font-style: normal;
+	font-variant: normal;
+	height: 15px;
+	left: 0px;
+	line-height: 30px;
+	position: absolute;
+	text-rendering: auto;
+	top: -4px;
+	width: 15px;
+
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+body.manual-controller .function-list li
+{
+	position: relative;
+}
+
+body.manual-controller li button
+{
+	background-color: transparent;
+	border: none;
+	font-size: 14px;
+	height: 30px;
+	left: -23px;
+	margin: 0px 8px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	position: absolute;
+	top: 0px;
+	width: 30px;
+}
+
+body.manual-controller li button:hover
+{
+	background-color: transparent;
+	color: #666666;
+}
+
+body.manual-controller li button::after
+{
+	content: '\f044';
+	display: inline-block;
+	font-family: 'Font Awesome 5 Free';
+	font-weight: 900;
+	font-size: 16px;
+	font-style: normal;
+	font-variant: normal;
+	height: 15px;
+	left: 0px;
+	line-height: 30px;
+	position: absolute;
+	text-rendering: auto;
+	top: -4px;
+	width: 15px;
+
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+body.manual-controller .manual-class
+{
+	color: #793862;
+	font-weight: bold;
+}
+
+body.manual-controller .manual-colons
+{
+	padding: 0px 3px 0px 3px;
+}
+
+body.manual-controller .manual-comment
+{
+	color: #669933;
+	font-weight: bold;
+}
+
+body.manual-controller .manual-function
+{
+	color: #336699;
+	font-weight: bold;
+}
+
+body.manual-controller .manual-parenthesis
+{
+	padding: 0px 3px 0px 3px;
+}
+
+body.manual-controller .manual-parenthesis + .manual-parenthesis
+{
+	padding: 0px 3px 0px 0px;
+}
+
+body.manual-controller .manual-params
+{
+	color: #FF8C00;
+	font-weight: bold;
+}
+
+body.manual-controller .manual-variable
+{
+	color: #FF8C00;
+	font-weight: bold;
+}
+
+body.manual-controller .manual-value
+{
+	color: #CC3333;
+	font-weight: bold;
+}
+
+body.manual-controller .manual-type
+{
+	color: #793862;
+	font-weight: bold;
+}
+
+body.manual-controller .formbuilder input.textfield,
+body.manual-controller .formbuilder textarea.textarea
+{
+	max-width: 800px;
+	width: 100%;
+}

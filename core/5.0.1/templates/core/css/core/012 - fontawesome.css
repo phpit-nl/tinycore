@@ -1,0 +1,179 @@
+
+.fab,
+.far,
+.fas,
+[fab-icon],
+[far-icon],
+[fas-icon]
+{
+	position: relative;
+}
+
+.fab::before,
+.far::before,
+.fas::before,
+[fab-icon]::before,
+[far-icon]::before,
+[fas-icon]::before
+{
+	content: '\f001';
+	color: inherit;
+	cursor: pointer;
+	display: inline-block;
+	font-family: 'Font Awesome 6 Solid';
+	font-size: inherit;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 900;
+	line-height: inherit;
+	text-align: center;
+	text-rendering: auto;
+}
+
+button[fab-icon]::before,
+button[far-icon]::before,
+button[fas-icon]::before,
+div[fab-icon]::before,
+div[far-icon]::before,
+div[fas-icon]::before,
+div > a[fab-icon]::before,
+div > a[far-icon]::before,
+div > a[fas-icon]::before,
+li > a[fab-icon]::before,
+li > a[far-icon]::before,
+li > a[fas-icon]::before
+{
+	display: block;
+	left: 0px;
+	position: absolute;
+	top: 0px;
+}
+
+li.indent-1 > a[fab-icon]::before,
+li.indent-1 > a[far-icon]::before,
+li.indent-1 > a[fas-icon]::before
+{
+	left: 25px;
+}
+
+
+.fab::before
+{
+	font-family: 'Font Awesome 6 Brands';
+	font-weight: 400;
+}
+
+.far::before
+{
+	font-family: 'Font Awesome 6 Regular';
+	font-weight: 400;
+}
+
+.fas::before
+{
+	font-family: 'Font Awesome 6 Solid';
+	font-weight: 900;
+}
+
+[fab-icon]::before
+{
+	content: attr(fab-icon);
+	font-family: 'Font Awesome 6 Brands';
+	font-weight: 400;
+}
+
+[far-icon]::before
+{
+	content: attr(far-icon);
+	font-family: 'Font Awesome 6 Regular';
+	font-weight: 400;
+}
+
+[fas-icon]::before
+{
+	content: attr(fas-icon);
+	font-family: 'Font Awesome 6 Solid';
+	font-weight: 900;
+}
+
+[fa-size="20"]
+{
+	line-height: 20px;
+	min-height: 20px;
+	min-width: 20px;
+}
+
+[fa-size="20"]::before
+{
+	font-size: 12px;
+	height: 20px;
+	line-height: 20px;
+	width: 20px;
+}
+
+[fa-size="20"] > :first-child
+{
+	margin-left: 20px;
+}
+
+[fa-size="30"]
+{
+	line-height: 30px;
+	min-height: 30px;
+	min-width: 30px;
+}
+
+[fa-size="30"]::before
+{
+	font-size: 15px;
+	height: 30px;
+	line-height: 30px;
+	width: 30px;
+}
+
+[fa-size="30"] > :first-child
+{
+	margin-left: 30px;
+}
+
+[fa-size="40"]
+{
+	line-height: 40px;
+	min-height: 40px;
+	min-width: 40px;
+}
+
+[fa-size="40"]::before
+{
+	font-size: 18px;
+	height: 40px;
+	line-height: 40px;
+	width: 40px;
+}
+
+[fa-size="40"] > :first-child
+{
+	margin-left: 40px;
+}
+
+
+div[fa-size="20"],
+li > a[fa-size="20"],
+div > a[fa-size="20"]
+{
+	padding-left: 20px;
+}
+
+div[fa-size="30"],
+li > a[fa-size="30"],
+div > a[fa-size="30"]
+{
+	padding-left: 30px;
+}
+
+div[fa-size="40"],
+li > a[fa-size="40"],
+div > a[fa-size="40"]
+{
+	padding-left: 40px;
+}

@@ -1,0 +1,122 @@
+
+body .web-dialog
+{
+    background-color: rgba(0, 0, 0, 0.25);
+    display: grid;
+    height: 100vh;
+    left: 0;
+    padding: 50px var(--layout-spacing);
+    place-items: start center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: var(--dialog-zindex);
+}
+
+.web-dialog .dialog-container
+{
+    background-color: #FFFFFF;
+    border: #DCDCDC solid 1px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+    height: auto;
+    max-height: 80vh;
+    min-height: 40px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    width: 100%;
+}
+
+.web-dialog .dialog-container .dialog-buttons
+{
+    background-color: #F0F0F0;
+    border-top: #DCDCDC solid 1px;
+    line-height: 100%;
+    padding: 10px 10px 10px 10px;
+    text-align: right;
+}
+
+.web-dialog .dialog-container .dialog-content
+{
+    line-height: 150%;
+    min-height: 100px;
+    padding: 5px 10px 5px 10px;
+}
+
+.web-dialog .dialog-container .dialog-title
+{
+    background-color: var(--color-frame);
+    line-height: 125%;
+    padding: 8px 30px 7px 10px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.web-dialog .dialog-border-top
+{
+    border-top: var(--color-frame) solid 1px;
+}
+
+.web-dialog .dialog-close
+{
+    color: #FFFFFF;
+    height: 30px;
+    position: absolute;
+    right: 0px;
+    top: 2px;
+    width: 30px;
+}
+
+.web-dialog .web-button
+{
+    background-color: var(--color-frame);
+}
+
+.web-dialog.dialog-type-error .dialog-container,
+.web-dialog.dialog-type-error .dialog-border-top
+{
+    border-color: var(--color-red);
+}
+
+.web-dialog.dialog-type-notice .dialog-container,
+.web-dialog.dialog-type-notice .dialog-border-top
+{
+    border-color: var(--color-blue);
+}
+
+.web-dialog.dialog-type-success .dialog-container,
+.web-dialog.dialog-type-success .dialog-border-top
+{
+    border-color: var(--color-green);
+}
+
+.web-dialog.dialog-type-warning .dialog-container,
+.web-dialog.dialog-type-warning .dialog-border-top
+{
+    border-color: var(--color-orange);
+}
+
+.web-dialog.dialog-type-error .dialog-title,
+.web-dialog.dialog-type-error .web-button
+{
+    background-color: var(--color-red);
+}
+
+.web-dialog.dialog-type-notice .dialog-title,
+.web-dialog.dialog-type-notice .web-button
+{
+    background-color: var(--color-blue);
+}
+
+.web-dialog.dialog-type-success .dialog-title,
+.web-dialog.dialog-type-success .web-button
+{
+    background-color: var(--color-green);
+}
+
+.web-dialog.dialog-type-warning .dialog-title,
+.web-dialog.dialog-type-warning .web-button
+{
+    background-color: var(--color-orange);
+}

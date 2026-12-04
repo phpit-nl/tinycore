@@ -1,0 +1,28 @@
+
+.resourceform .input .textarea
+{
+	border: #AAAAAA solid 1px;
+	border-radius: 4px;
+	box-sizing: border-box;
+	display: block;
+	font-family: inherit;
+	font-size: inherit;
+	height: 78px;
+	padding: 7px 7px 7px 9px;
+	resize: vertical;
+	width: 100%;
+}
+
+
+.resourceform .input .textarea[disabled]
+{
+	background-color: #DDDDDD;
+}
+
+.resourceform .input .textarea:focus
+{
+	border: #AAAAAA solid 1px;
+	box-shadow: 0 0 0 1px #222222;
+	outline: none;
+	/* outline: #CCCCCC auto 1px; */
+}

@@ -1,0 +1,176 @@
+
+body .bulkuploader
+{
+	font-family: Arial, sans-serif;
+	font-size: 100%;
+/*
+	max-width: 680px;
+*/
+	text-align: center;
+	width: 100%;
+}
+
+.bulkuploader .bulkuploader-form
+{
+	background-color: #F0F0F0;
+	border-radius: 8px;
+	position: relative;
+	padding: 100px 20px;
+}
+
+.bulkuploader .bulkuploader-form.has-advanced-upload
+{
+	outline: 2px dashed #B0B0B0;
+	outline-offset: -10px;
+
+	-webkit-transition: outline-offset .15s ease-in-out, background-color .15s linear;
+	transition: outline-offset .15s ease-in-out, background-color .15s linear;
+}
+
+.bulkuploader .bulkuploader-form.is-dragover
+{
+	background-color: #FFFFFF;
+	outline-color: #B0B0B0;
+	outline-offset: -20px;
+}
+
+.bulkuploader .bulkuploader-form-dragndrop,
+.bulkuploader .bulkuploader-form-icon
+{
+	display: none;
+}
+
+.bulkuploader .bulkuploader-form.has-advanced-upload .bulkuploader-form-dragndrop
+{
+	display: inline;
+}
+
+.bulkuploader .bulkuploader-form.has-advanced-upload .bulkuploader-form-icon
+{
+	display: block;
+	fill: var(--color-theme);
+	height: 80px;
+	margin-bottom: 40px;
+	width: 100%;
+}
+
+.bulkuploader .bulkuploader-form.is-uploading .bulkuploader-form-input,
+.bulkuploader .bulkuploader-form.is-uploading .bulkuploader-form-success,
+.bulkuploader .bulkuploader-form.is-success .bulkuploader-form-input,
+.bulkuploader .bulkuploader-form.is-error .bulkuploader-form-input
+{
+	visibility: hidden;
+}
+
+.bulkuploader .bulkuploader-form-uploading,
+.bulkuploader .bulkuploader-form-success,
+.bulkuploader .bulkuploader-form-error
+{
+	display: none;
+}
+
+.bulkuploader .bulkuploader-form.is-uploading .bulkuploader-form-uploading,
+.bulkuploader .bulkuploader-form.is-success .bulkuploader-form-success,
+.bulkuploader .bulkuploader-form.is-error .bulkuploader-form-error
+{
+	display: block;
+	-webkit-transform: translateY( -50% );
+	transform: translateY( -50% );
+}
+
+.bulkuploader .bulkuploader-form-uploading
+{
+	font-style: italic;
+}
+
+.bulkuploader .bulkuploader-form-success
+{
+	-webkit-animation: appear-from-inside .25s ease-in-out;
+	animation: appear-from-inside .25s ease-in-out;
+}
+
+@-webkit-keyframes appear-from-inside
+{
+	from	{ -webkit-transform: translateY( -50% ) scale( 0 ); }
+	75%		{ -webkit-transform: translateY( -50% ) scale( 1.1 ); }
+	to		{ -webkit-transform: translateY( -50% ) scale( 1 ); }
+}
+
+@keyframes appear-from-inside
+{
+	from	{ transform: translateY( -50% ) scale( 0 ); }
+	75%		{ transform: translateY( -50% ) scale( 1.1 ); }
+	to		{ transform: translateY( -50% ) scale( 1 ); }
+}
+
+.bulkuploader .bulkuploader-form-restart
+{
+	font-weight: 700;
+}
+
+.bulkuploader .bulkuploader-form-restart:focus,
+.bulkuploader .bulkuploader-form-restart:hover
+{
+	color: inherit;
+}
+
+.bulkuploader .bulkuploader-form-file
+{
+	width: 0.1px;
+	height: 0.1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
+}
+
+.bulkuploader .bulkuploader-form-file + label
+{
+	max-width: 80%;
+	cursor: pointer;
+	display: inline-block;
+	overflow: hidden;
+}
+
+.bulkuploader .bulkuploader-form-file + label:hover strong,
+.bulkuploader .bulkuploader-form-file:focus + label strong,
+.bulkuploader .bulkuploader-form-file.has-focus + label strong
+{
+	color: inherit;
+}
+
+.bulkuploader .bulkuploader-form-file:focus + label,
+.bulkuploader .bulkuploader-form-file.has-focus + label
+{
+	outline: 1px dotted #000;
+	outline: -webkit-focus-ring-color auto 5px;
+}
+
+.bulkuploader .bulkuploader-form-button
+{
+	font-weight: 700;
+	color: #e5edf1;
+	background-color: #F0F0F0;
+	display: none;
+	padding: 8px 16px;
+	margin: 40px auto 0;
+}
+
+.bulkuploader .bulkuploader-form-button:hover,
+.bulkuploader .bulkuploader-form-button:focus
+{
+	background-color: #F0F0F0;
+}
+
+.bulkuploader .bulkuploader-form-dragndrop,
+.bulkuploader .bulkuploader-form-uploading,
+.bulkuploader .bulkuploader-form-success,
+.bulkuploader .bulkuploader-form-error
+{
+	display: none;
+}
+
+.bulkuploader .bulkuploader-form a
+{
+	color: inherit;
+}

@@ -1,0 +1,218 @@
+
+body .border-radius
+{
+	border-radius: var(--layout-spacing) !important;
+}
+
+body .border-radius-0
+{
+	border-radius: none !important;
+}
+
+body .border-radius-5
+{
+	border-radius: 5px !important;
+}
+
+body .border-radius-10
+{
+	border-radius: 10px !important;
+}
+
+body .border-radius-20
+{
+	border-radius: 20px !important;
+}
+
+body .border-radius-30
+{
+	border-radius: 30px !important;
+}
+
+body .border-radius-40
+{
+	border-radius: 40px !important;
+}
+
+body .border-radius-50
+{
+	border-radius: 50% !important;
+}
+
+body .border-underline
+{
+	border-bottom: var(--text-color) solid 1px;
+	margin-bottom: 5px;
+}
+
+body .border-underline-2
+{
+	border-bottom: var(--text-color) solid 2px;
+	margin-bottom: 5px;
+}
+
+body .border-underline-3
+{
+	border-bottom: var(--text-color) solid 3px;
+	margin-bottom: 5px;
+}
+
+
+body .border-none { border: none; }
+
+
+
+body .border-action { border: var(--color-action) solid 1px; }
+body .border-action-dark { border: var(--color-action-dark) solid 1px; }
+body .border-action-light { border: var(--color-action-light) solid 1px; }
+
+body .border-black { border: var(--color-black) solid 1px; }
+body .border-black-dark { border: var(--color-black-dark) solid 1px; }
+body .border-black-light { border: var(--color-black-light) solid 1px; }
+
+body .border-blue { border: var(--color-blue) solid 1px; }
+body .border-blue-dark { border: var(--color-blue-dark) solid 1px; }
+body .border-blue-light { border: var(--color-blue-light) solid 1px; }
+
+body .border-gray { border: var(--color-gray) solid 1px; }
+body .border-gray-dark { border: var(--color-gray-dark) solid 1px; }
+body .border-gray-light { border: var(--color-gray-light) solid 1px; }
+
+body .border-green { border: var(--color-green) solid 1px; }
+body .border-green-dark { border: var(--color-green-dark) solid 1px; }
+body .border-green-light { border: var(--color-green-light) solid 1px; }
+
+body .border-orange { border: var(--color-orange) solid 1px; }
+body .border-orange-dark { border: var(--color-orange-dark) solid 1px; }
+body .border-orange-light { border: var(--color-orange-light) solid 1px; }
+
+body .border-red { border: var(--color-red) solid 1px; }
+body .border-red-dark { border: var(--color-red-dark) solid 1px; }
+body .border-red-light { border: var(--color-red-light) solid 1px; }
+
+body .border-text { border: var(--text-color) solid 1px; }
+
+body .border-theme { border: var(--color-theme) solid 1px; }
+body .border-theme-dark { border: var(--color-theme-dark) solid 1px; }
+body .border-theme-light { border: var(--color-theme-light) solid 1px; }
+
+body .border-theme2 { border: var(--color-theme2) solid 1px; }
+body .border-theme2-dark { border: var(--color-theme2-dark) solid 1px; }
+body .border-theme2-light { border: var(--color-theme2-light) solid 1px; }
+
+body .border-theme3 { border: var(--color-theme3) solid 1px; }
+body .border-theme3-dark { border: var(--color-theme3-dark) solid 1px; }
+body .border-theme3-light { border: var(--color-theme3-light) solid 1px; }
+
+body .border-white { border: var(--color-white) solid 1px; }
+body .border-white-dark { border: var(--color-white-dark) solid 1px; }
+body .border-white-light { border: var(--color-white-light) solid 1px; }
+
+body .border-yellow { border: var(--color-yellow) solid 1px; }
+body .border-yellow-dark { border: var(--color-yellow-dark) solid 1px; }
+body .border-yellow-light { border: var(--color-yellow-light) solid 1px; }
+
+
+
+
+body .border-action-2 { border: var(--color-action) solid 2px; }
+body .border-action-dark-2 { border: var(--color-action-dark) solid 2px; }
+body .border-action-light-2 { border: var(--color-action-light) solid 2px; }
+
+body .border-black-2 { border: var(--color-black) solid 2px; }
+body .border-black-dark-2 { border: var(--color-black-dark) solid 2px; }
+body .border-black-light-2 { border: var(--color-black-light) solid 2px; }
+
+body .border-blue-2 { border: var(--color-blue) solid 2px; }
+body .border-blue-dark-2 { border: var(--color-blue-dark) solid 2px; }
+body .border-blue-light-2 { border: var(--color-blue-light) solid 2px; }
+
+body .border-gray-2 { border: var(--color-gray) solid 2px; }
+body .border-gray-dark-2 { border: var(--color-gray-dark) solid 2px; }
+body .border-gray-light-2 { border: var(--color-gray-light) solid 2px; }
+
+body .border-green-2 { border: var(--color-green) solid 2px; }
+body .border-green-dark-2 { border: var(--color-green-dark) solid 2px; }
+body .border-green-light-2 { border: var(--color-green-light) solid 2px; }
+
+body .border-orange-2 { border: var(--color-orange) solid 2px; }
+body .border-orange-dark-2 { border: var(--color-orange-dark) solid 2px; }
+body .border-orange-light-2 { border: var(--color-orange-light) solid 2px; }
+
+body .border-red-2 { border: var(--color-red) solid 2px; }
+body .border-red-dark-2 { border: var(--color-red-dark) solid 2px; }
+body .border-red-light-2 { border: var(--color-red-light) solid 2px; }
+
+body .border-text-2 { border: var(--text-color) solid 2px; }
+
+body .border-theme-2 { border: var(--color-theme) solid 2px; }
+body .border-theme-dark-2 { border: var(--color-theme-dark) solid 2px; }
+body .border-theme-light-2 { border: var(--color-theme-light) solid 2px; }
+
+body .border-theme2-2 { border: var(--color-theme2) solid 2px; }
+body .border-theme2-dark-2 { border: var(--color-theme2-dark) solid 2px; }
+body .border-theme2-light-2 { border: var(--color-theme2-light) solid 2px; }
+
+body .border-theme3-2 { border: var(--color-theme3) solid 2px; }
+body .border-theme3-dark-2 { border: var(--color-theme3-dark) solid 2px; }
+body .border-theme3-light-2 { border: var(--color-theme3-light) solid 2px; }
+
+body .border-white-2 { border: var(--color-white) solid 2px; }
+body .border-white-dark-2 { border: var(--color-white-dark) solid 2px; }
+body .border-white-light-2 { border: var(--color-white-light) solid 2px; }
+
+body .border-yellow-2 { border: var(--color-yellow) solid 2px; }
+body .border-yellow-dark-2 { border: var(--color-yellow-dark) solid 2px; }
+body .border-yellow-light-2 { border: var(--color-yellow-light) solid 2px; }
+
+
+
+body .border-action-3 { border: var(--color-action) solid 3px; }
+body .border-action-dark-3 { border: var(--color-action-dark) solid 3px; }
+body .border-action-light-3 { border: var(--color-action-light) solid 3px; }
+
+body .border-black-3 { border: var(--color-black) solid 3px; }
+body .border-black-dark-3 { border: var(--color-black-dark) solid 3px; }
+body .border-black-light-3 { border: var(--color-black-light) solid 3px; }
+
+body .border-blue-3 { border: var(--color-blue) solid 3px; }
+body .border-blue-dark-3 { border: var(--color-blue-dark) solid 3px; }
+body .border-blue-light-3 { border: var(--color-blue-light) solid 3px; }
+
+body .border-gray-3 { border: var(--color-gray) solid 3px; }
+body .border-gray-dark-3 { border: var(--color-gray-dark) solid 3px; }
+body .border-gray-light-3 { border: var(--color-gray-light) solid 3px; }
+
+body .border-green-3 { border: var(--color-green) solid 3px; }
+body .border-green-dark-3 { border: var(--color-green-dark) solid 3px; }
+body .border-green-light-3 { border: var(--color-green-light) solid 3px; }
+
+body .border-orange-3 { border: var(--color-orange) solid 3px; }
+body .border-orange-dark-3 { border: var(--color-orange-dark) solid 3px; }
+body .border-orange-light-3 { border: var(--color-orange-light) solid 3px; }
+
+body .border-red-3 { border: var(--color-red) solid 3px; }
+body .border-red-dark-3 { border: var(--color-red-dark) solid 3px; }
+body .border-red-light-3 { border: var(--color-red-light) solid 3px; }
+
+body .border-text-3 { border: var(--text-color) solid 3px; }
+
+body .border-theme-3 { border: var(--color-theme) solid 3px; }
+body .border-theme-dark-3 { border: var(--color-theme-dark) solid 3px; }
+body .border-theme-light-3 { border: var(--color-theme-light) solid 3px; }
+
+body .border-theme2-3 { border: var(--color-theme2) solid 3px; }
+body .border-theme2-dark-3 { border: var(--color-theme2-dark) solid 3px; }
+body .border-theme2-light-3 { border: var(--color-theme2-light) solid 3px; }
+
+body .border-theme3-3 { border: var(--color-theme3) solid 3px; }
+body .border-theme3-dark-3 { border: var(--color-theme3-dark) solid 3px; }
+body .border-theme3-light-3 { border: var(--color-theme3-light) solid 3px; }
+
+body .border-white-3 { border: var(--color-white) solid 3px; }
+body .border-white-dark-3 { border: var(--color-white-dark) solid 3px; }
+body .border-white-light-3 { border: var(--color-white-light) solid 3px; }
+
+body .border-yellow-3 { border: var(--color-yellow) solid 3px; }
+body .border-yellow-dark-3 { border: var(--color-yellow-dark) solid 3px; }
+body .border-yellow-light-3 { border: var(--color-yellow-light) solid 3px; }

@@ -1,0 +1,51 @@
+
+body .user-messages
+{
+	padding: var(--layout-spacing) var(--layout-spacing) 0 var(--layout-spacing);
+	padding: var(--layout-spacing) 0 0 0;
+}
+
+.user-messages .user-message
+{
+	background-color: var(--color-gray-light);
+	border-left: var(--color-gray) solid 4px;
+    margin: 15px 0px;
+    padding: 10px 15px;
+}
+
+.user-messages .user-message + .user-message
+{
+	margin-top: 10px;
+}
+
+.user-messages .user-message > code
+{
+	display: block;
+	font-size: 75%;
+	font-weight: normal;
+	margin-top: 5px;
+}
+
+.user-messages .user-message-error
+{
+	background-color: var(--color-red-light);
+	border-left: var(--color-red) solid 4px;
+}
+
+.user-messages .user-message-notice
+{
+	background-color: var(--color-blue-light);
+	border-left: var(--color-blue) solid 4px;
+}
+
+.user-messages .user-message-success
+{
+	background-color: var(--color-green-light);
+	border-left: var(--color-green) solid 4px;
+}
+
+.user-messages .user-message-warning
+{
+	background-color: var(--color-orange-light);
+	border-left: var(--color-orange) solid 4px;
+}

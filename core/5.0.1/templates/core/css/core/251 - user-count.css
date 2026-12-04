@@ -1,0 +1,112 @@
+
+body [blue-count]::after
+{
+	background: var(--color-blue);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: attr(blue-count);
+	font-size: 11px;
+	height: 20px;
+	line-height: 20px;
+	min-width: 20px;
+	position: absolute;
+	right: 3px;
+	text-align: center;
+	top: 3px;
+	z-index: 20;
+}
+
+body [data-count]::after
+{
+	background: var(--color-theme);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: attr(data-count);
+	font-size: 11px;
+	height: 20px;
+	line-height: 20px;
+	min-width: 20px;
+	position: absolute;
+	right: 3px;
+	text-align: center;
+	top: 3px;
+	z-index: 20;
+}
+
+body [green-count]::after
+{
+	background: var(--color-green);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: attr(green-count);
+	font-size: 11px;
+	height: 20px;
+	line-height: 20px;
+	min-width: 20px;
+	position: absolute;
+	right: 3px;
+	text-align: center;
+	top: 3px;
+	z-index: 20;
+}
+
+body [orange-count]::after
+{
+	background: var(--color-orange);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: attr(orange-count);
+	font-size: 11px;
+	height: 20px;
+	line-height: 20px;
+	min-width: 20px;
+	position: absolute;
+	right: 3px;
+	text-align: center;
+	top: 3px;
+	z-index: 20;
+}
+
+body [red-count]::after
+{
+	background: var(--color-red);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: attr(red-count);
+	font-size: 11px;
+	height: 20px;
+	line-height: 20px;
+	min-width: 20px;
+	position: absolute;
+	right: 3px;
+	text-align: center;
+	top: 3px;
+	z-index: 20;
+}
+
+body [yellow-count]::after
+{
+	background: var(--color-yellow);
+	border-radius: 50%;
+	color: #000000;
+	content: attr(yellow-count);
+	font-size: 11px;
+	height: 20px;
+	line-height: 20px;
+	min-width: 20px;
+	position: absolute;
+	right: 3px;
+	text-align: center;
+	top: 3px;
+	z-index: 20;
+}
+
+body [blue-count="0"]::after,
+body [data-count="0"]::after,
+body [green-count="0"]::after,
+body [orange-count="0"]::after,
+body [red-count="0"]::after,
+body [yellow-count="0"]::after
+{
+	display: none;
+}

@@ -1,0 +1,76 @@
+
+body .layout-debug
+{
+	margin: var(--layout-spacing) 0px var(--layout-spacing) 0px;
+}
+
+body .dev-info
+{
+	background-color: #F4F4F4;
+	color: #000000;
+	display: none;
+	padding: var(--layout-spacing) 0px 0px 0px;
+}
+
+body .dev-info > div
+{
+	background-color: #FFFFFF;
+	border: #CCCCCC solid 1px;
+	padding: 20px 20px 20px 20px;
+}
+
+body .dev-info .dev-logger
+{
+	font-family: "Courier New";
+	max-height: 400px;
+	overflow-y: auto;
+}
+
+body .dev-color-scheme .color
+{
+	clear: none;
+	display: block;
+	float: left;
+	margin-bottom: var(--layout-spacing);
+	width: 250px;
+}
+
+body .dev-color-scheme::after,
+body .dev-color-scheme .color::after
+{
+	clear: both;
+	content: '';
+	display: block;
+	float: none;
+}
+
+body .dev-color-scheme .color .icon
+{
+	border: #222222 solid 1px;
+	clear: none;
+	display: block;
+	float: left;
+	height: 40px;
+	margin-top: 3px;
+	width: 40px;
+}
+
+body .dev-color-scheme .color .label
+{
+	clear: none;
+	display: block;
+	float: left;
+	height: 40px;
+	line-height: 40px;
+	margin-top: 3px;
+	padding: 0px 10px 0px 10px;
+	width: 200px;
+}
+
+@media (min-width: 900px)
+{
+	body .dev-info
+	{
+		display: block;
+	}
+}

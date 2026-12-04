@@ -1,0 +1,179 @@
+
+.recordform .checkbox-search
+{
+	margin-bottom: 3px;
+}
+
+.resourceform .input .checkbox-input,
+.resourceform .input .radiobox-input
+{
+	display: none;
+}
+
+.resourceform .checkbox-column label,
+.resourceform .radiobox-column label
+{
+	display: inline-block;
+}
+
+.resourceform .checkbox-columns .label,
+.resourceform .checkbox-columns .text,
+.resourceform .radiobox-columns .label,
+.resourceform .radiobox-columns .text
+{
+	padding: 5px 8px 3px 0px;
+}
+
+.resourceform .checkbox-columns .input,
+.resourceform .radiobox-columns .input
+{
+	padding: 4px 0px 0px 2px;
+}
+
+.resourceform .input .checkbox-input + label.checkbox-label,
+.resourceform .input .radiobox-input + label.radiobox-label
+{
+	background-color: #FFFFFF;
+	border: #888888 solid 1px;
+	border-radius: 4px;
+	box-sizing: border-box;
+	cursor: pointer;
+	height: 22px;
+	line-height: 20px;
+	margin: 0px 0px 0px 0px !important;
+	padding: 1px 0px 0px 0px !important;
+	text-align: center;
+	width: 22px;
+}
+
+.resourceform .input .radiobox-input + label.radiobox-label
+{
+	border-radius: 50% !important;
+}
+
+.resourceform .input .checkbox-input[disabled] + label.checkbox-label,
+.resourceform .input .radiobox-input[disabled] + label.radiobox-label
+{
+	background-color: #E8E8E8;
+}
+
+.resourceform .input .checkbox-input + label.checkbox-label::after,
+.resourceform .input .radiobox-input + label.radiobox-label::after
+{
+	content: '';
+	display: inline-block;
+	font-family: 'Font Awesome 6 Solid';
+	font-weight: 900;
+	font-style: normal;
+	font-variant: normal;
+	text-align: center;
+	text-rendering: auto;
+	width: 100%;
+
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+}
+
+.resourceform .input .checkbox-input:checked + label.checkbox-label::after,
+.resourceform .input .radiobox-input:checked + label.radiobox-label::after
+{
+	content: '\f00c';
+}
+
+.resourceform .resourcefield-checkboxes-vertical.checkboxes-vertical-scroll,
+.resourceform .resourcefield-radioboxes-vertical.radioboxes-vertical-scroll
+{
+	background: #FFFFFF;
+	border: 1px solid #888888;
+	border-radius: 4px;
+	max-height: 172px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 5px;
+}
+
+.resourceform .resourcefield-checkbox .checkbox-columns,
+.resourceform .resourcefield-checkboxes-vertical .checkbox-columns,
+.resourceform .resourcefield-radioboxes-vertical .radiobox-columns
+{
+	display: grid;
+	grid-template-columns: 30px auto;
+}
+
+.resourceform .resourcefield-checkboxes-horizontal .checkbox-columns,
+.resourceform .resourcefield-radioboxes-horizontal .radiobox-columns
+{
+	display: grid;
+	grid-template-columns: 30px auto 10px 30px auto 10px 30px auto 10px 30px auto 10px 30px auto 10px 30px auto 20px;
+}
+
+
+.resourceform .checkbox-row.indent-1,
+.resourceform .checkbox-row.layer-1
+{
+	margin-left: 28px;
+}
+
+.resourceform .checkbox-row.indent-2,
+.resourceform .checkbox-row.layer-2
+{
+	margin-left: 56px;
+}
+
+.resourceform .checkbox-row.indent-3,
+.resourceform .checkbox-row.layer-3
+{
+	margin-left: 84px;
+}
+
+.resourceform .checkbox-row.indent-4,
+.resourceform .checkbox-row.layer-4
+{
+	margin-left: 112px;
+}
+
+.resourceform .input-checkbox-custom,
+.resourceform .input-radio-custom
+{
+	display: grid;
+	grid-template-columns: 30px auto;
+}
+
+
+body input.checkbox-switch,
+body input.checkbox-switch-blue,
+body input.checkbox-switch-gray,
+body input.checkbox-switch-red,
+body input.checkbox-switch-white
+{
+	appearance: none;
+	background: #FFFFFF;
+	background-image: url('../images/switch-white.png');
+	border-radius: 13px;
+	height: 26px;
+	width: 50px;
+}
+
+body input.checkbox-switch-blue
+{
+	background-image: url('../images/switch-blue.png');
+}
+
+body input.checkbox-switch-gray
+{
+	background-image: url('../images/switch-gray.png');
+}
+
+body input.checkbox-switch-red
+{
+	background-image: url('../images/switch-red.png');
+}
+
+body input.checkbox-switch:checked,
+body input.checkbox-switch-blue:checked,
+body input.checkbox-switch-gray:checked,
+body input.checkbox-switch-red:checked,
+body input.checkbox-switch-white:checked
+{
+	background-image: url('../images/switch-green.png');
+}
