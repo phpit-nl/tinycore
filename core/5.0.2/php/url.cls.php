@@ -6,7 +6,7 @@
 		protected static $aMetaUrls = [];
 		protected static $aRealUrls = [];
 
-		public static function addLanguage($sUrl, $sLanguageCode = false)
+		public static function addLanguage(string $sUrl, string|false $sLanguageCode = false)
 		{
 			if($sLanguageCode === false)
 			{
@@ -25,7 +25,7 @@
 			return $sUrl;
 		}
 
-		public static function addRedirect($sUrl, $sFormName = null)
+		public static function addRedirect(string $sUrl, ?string $sFormName = null)
 		{
 			if($sRedirectUrl = clsUrl::getRedirect(null, $sFormName))
 			{
@@ -38,7 +38,7 @@
 			return $sUrl;
 		}
 
-		public static function addTimestamp($sUrl, $bAdd = true, $bAddDaily = false)
+		public static function addTimestamp(string $sUrl, bool $bAdd = true, bool $bAddDaily = false)
 		{
 			if($bAdd)
 			{
@@ -70,17 +70,17 @@
 			return $sUrl;
 		}
 
-		public static function decode($sUrl)
+		public static function decode(string $sUrl)
 		{
 			return urldecode(str_replace(array('%20', '%40'), array(' ', '@'), $sUrl));
 		}
 
-		public static function encode($sUrl)
+		public static function encode(string $sUrl)
 		{
 			return str_replace(array('+', '@'), array('%20', '%40'), urlencode($sUrl));
 		}
 
-		public static function fixGoogleMapsLink($sUrl)
+		public static function fixGoogleMapsLink(string $sUrl)
 		{
 			if(strpos($sUrl, 'maps.google.') !== false)
 			{
@@ -106,7 +106,7 @@
 			return $sUrl;
 		}
 
-		public static function fixInputLink($sUrl)
+		public static function fixInputLink(string $sUrl)
 		{
 			// Remove \, ./ and ../
 			$sUrl = str_replace('\\', '', $sUrl);
@@ -154,7 +154,7 @@
 			return $sUrl;
 		}
 
-		public static function fixVimeoLink($sUrl)
+		public static function fixVimeoLink(string $sUrl)
 		{
 			if(strpos($sUrl, 'vimeo.') !== false)
 			{
@@ -181,7 +181,7 @@
 			return $sUrl;
 		}
 
-		public static function fixYoutubeLink($sUrl, $bForceEmbed = false)
+		public static function fixYoutubeLink(string $sUrl, bool $bForceEmbed = false)
 		{
 			$a = parse_url($sUrl);
 			$q = [];
@@ -244,7 +244,7 @@
 			return $sUrl;
 		}
 
-		public static function format($sUrl, $xParams = [])
+		public static function format(array|string|null $sUrl, $xParams = [])
 		{
 			$sFormattedUrl = '';
 
@@ -296,7 +296,7 @@
 			return $sFormattedUrl;
 		}
 
-		public static function getAbsolutePath($sUrl)
+		public static function getAbsolutePath(?string $sUrl)
 		{
 			if(empty($sUrl))
 			{
@@ -496,7 +496,7 @@
 			return false;
 		}
 
-		public static function getAnchor($sUrl, $sLabel, $sTitle = false, $sClass = false)
+		public static function getAnchor(string $sUrl, string $sLabel, string|false $sTitle = false, string|false $sClass = false)
 		{
 			$sIcon = '';
 			$sHref = '';
@@ -542,7 +542,7 @@
 			return '<a' . ($sClass ? ' class="' . $sClass . '"' : '') . ($sIcon ? ' ' . $sIcon : '') . ' href="' . clsString::escapeHtml($sHref) . '"' . ($sOnclick ? ' onclick="' . clsString::escapeHtml($sOnclick) . '"' : '') . ($sRel ? ' rel="' . clsString::escapeHtml($sRel) . '"' : '') . ($sTarget ? ' target="' . $sTarget . '"' : '') . ($sTitle ? ' title="' . clsString::escapeHtml($sTitle) . '"' : '') . '>' . ($sLabel ? clsString::escapeHtml($sLabel) : '') . '</a>';
 		}
 
-		public static function getBasePath($sUrl, $bLeadingSlash = true)
+		public static function getBasePath(string $sUrl, bool $bLeadingSlash = true)
 		{
 			$aUrl = parse_url($sUrl);
 			$sBasePath = clsString::setLeftSlash(empty($aUrl['path']) ? '' : $aUrl['path'], $bLeadingSlash);
@@ -564,7 +564,7 @@
 			return $sBasePath;
 		}
 
-		public static function getBaseUrl($sUrl)
+		public static function getBaseUrl(string $sUrl)
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -578,7 +578,7 @@
 			return $sBaseUrl;
 		}
 
-		public static function getDomain($sUrl, $sDefault = '')
+		public static function getDomain(string $sUrl, string $sDefault = '')
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -595,7 +595,7 @@
 			return $sDefault;
 		}
 
-		public static function getDomainAndTld($sUrl, $sDefault = '')
+		public static function getDomainAndTld(string $sUrl, string $sDefault = '')
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -619,7 +619,7 @@
 			return $sDefault;
 		}
 
-		public static function getExtension($sUrl, $bStrict = false)
+		public static function getExtension(string $sUrl, bool $bStrict = false)
 		{
 			if(strpos($sUrl, '://') === false)
 			{
@@ -659,7 +659,7 @@
 			return null;
 		}
 
-		public static function getHost($sUrl, $sDefault = '', $bRemoveWWW = false)
+		public static function getHost(string $sUrl, string $sDefault = '', bool $bRemoveWWW = false)
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -678,7 +678,7 @@
 			return $sDefault;
 		}
 
-		public static function getIp($sUrl)
+		public static function getIp(string $sUrl)
 		{
 			if(clsSyntax::isUrl($sUrl))
 			{
@@ -698,7 +698,7 @@
 			return null;
 		}
 
-		public static function getLanguage($sUrl)
+		public static function getLanguage(string $sUrl)
 		{
 			if($iOffset = strpos($sUrl, 'core[language]='))
 			{
@@ -741,12 +741,12 @@
 			clsDebug::quit('LOCAL_PATH is not defined.', __FILE__, __LINE__);
 		}
 
-		public static function getParam($sUrl, $sParamName)
+		public static function getParam(string $sUrl, string $sParamName)
 		{
 			return clsHttpQuery::getValue($sUrl, $sParamName);
 		}
 
-		public static function getParams($sUrl)
+		public static function getParams(string $sUrl)
 		{
 			$aParams = [];
 
@@ -760,7 +760,7 @@
 			return $aParams;
 		}
 
-		public static function getPath($sUrl, $bLeadingSlash = true)
+		public static function getPath(string $sUrl, bool $bLeadingSlash = true)
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -772,7 +772,7 @@
 			return ($bLeadingSlash ? '/' : '');
 		}
 
-		public static function getRedirect($sFallbackUrl = null, $sFormName = null)
+		public static function getRedirect(?string $sFallbackUrl = null, ?string $sFormName = null)
 		{
 			if($sFormName && clsPost::isForm($sFormName))
 			{
@@ -790,7 +790,7 @@
 			return $sFallbackUrl;
 		}
 
-		public static function getReferer($sFallbackUrl = null)
+		public static function getReferer(?string $sFallbackUrl = null)
 		{
 			if(empty($_SERVER['HTTP_REFERER']) || ($_SERVER['HTTP_REFERER'] == SELF_URL))
 			{
@@ -820,7 +820,7 @@
 			clsDebug::quit('ROOT_URL is not defined.', __FILE__, __LINE__);
 		}
 
-		public static function getScheme($sUrl, $sDefault = false)
+		public static function getScheme(string $sUrl, string|false $sDefault = false)
 		{
 			if($sUrl && ($iPos = strpos($sUrl, '://')))
 			{
@@ -945,7 +945,7 @@
 			return $sSelfUrl;
 		}
 
-		public static function getSubdomain($sUrl, $sDefault = '')
+		public static function getSubdomain(string $sUrl, string $sDefault = '')
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -975,7 +975,7 @@
 			clsDebug::quit('TEMP_PATH is not defined.', __FILE__, __LINE__);
 		}
 
-		public static function getTld($sUrl, $sDefault = 'nl')
+		public static function getTld(string $sUrl, string $sDefault = 'nl')
 		{
 			$aUrl = parse_url($sUrl);
 
@@ -994,7 +994,7 @@
 			return $sDefault;
 		}
 
-		public static function getViewPath($sUrl, $bUseDefault = false)
+		public static function getViewPath(string $sUrl, bool $bUseDefault = false)
 		{
 			// Strip ROOT_URL
 			if(clsString::startsWith($sUrl, ROOT_URL))
@@ -1037,7 +1037,7 @@
 			return $sViewPath;
 		}
 
-		public static function isBackend($sUrl = SELF_URL, $sFolder = 'admin')
+		public static function isBackend(string $sUrl = SELF_URL, string $sFolder = 'admin')
 		{
 			if(strpos($sUrl, ROOT_URL . '/' . $sFolder . '/') === 0)
 			{
@@ -1067,7 +1067,7 @@
 			return false;
 		}
 
-		public static function isHost($sUrl, $sHost)
+		public static function isHost(string $sUrl, string $sHost)
 		{
 			if(strpos($sUrl, '://') === false)
 			{
@@ -1082,28 +1082,28 @@
 			return (strcasecmp(self::getHost($sUrl, '', true), self::getHost($sHost, '', true)) === 0);
 		}
 
-		public static function isFile($sUrl)
+		public static function isFile(string $sUrl)
 		{
 			$sFilePath = self::getAbsolutePath($sUrl);
 			return !empty($sFilePath);
 		}
 
-		public static function isHttp($sUrl)
+		public static function isHttp(string $sUrl)
 		{
 			return (strcasecmp('http://', substr($sUrl, 0, 7)) === 0);
 		}
 
-		public static function isHttps($sUrl)
+		public static function isHttps(string $sUrl)
 		{
 			return (strcasecmp('https://', substr($sUrl, 0, 8)) === 0);
 		}
 
-		public static function isLocalhost($sUrl)
+		public static function isLocalhost(string $sUrl)
 		{
 			return strpos($sUrl, '://localhost') !== false;
 		}
 
-		public static function isScript($sUrl)
+		public static function isScript(string $sUrl)
 		{
 			if(defined('ROOT_URL') && clsString::startsWith($sUrl, ROOT_URL . '/api/'))
 			{
@@ -1126,7 +1126,7 @@
 			return false;
 		}
 
-		public static function isTargetBlank($sUrl)
+		public static function isTargetBlank(string $sUrl)
 		{
 			if(defined('ROOT_URL'))
 			{
@@ -1175,7 +1175,7 @@
 			return false;
 		}
 
-		public static function redirect($sUrl, $bPermanentRedirect = false)
+		public static function redirect(string $sUrl, bool $bPermanentRedirect = false)
 		{
 			if(headers_sent() || ob_get_length())
 			{
@@ -1194,12 +1194,12 @@
 			exit;
 		}
 
-		public static function removeParam($sUrl, $sParamName)
+		public static function removeParam(string $sUrl, string $sParamName)
 		{
 			return clsHttpQuery::removeKey($sUrl, $sParamName);
 		}
 
-		public static function removeScheme($sUrl = false, $sDefault = false)
+		public static function removeScheme(string|false|null $sUrl = false, string|false $sDefault = false)
 		{
 			if(!empty($sUrl) && is_string($sUrl))
 			{
@@ -1220,17 +1220,17 @@
 			return $sUrl;
 		}
 
-		public static function setParam($sUrl, $sParamName, $sParamValue)
+		public static function setParam(string $sUrl, string $sParamName, string $sParamValue)
 		{
 			return clsHttpQuery::setKey($sUrl, $sParamName, $sParamValue);
 		}
 
-		public static function setParams($sUrl, $aParams = [])
+		public static function setParams(string $sUrl, array $aParams = [])
 		{
 			return clsHttpQuery::setKeys($sUrl, $aParams);
 		}
 
-		public static function toHttp($sUrl)
+		public static function toHttp(string $sUrl)
 		{
 			if($iOffset = strpos($sUrl, '://'))
 			{
@@ -1240,7 +1240,7 @@
 			return $sUrl;
 		}
 
-		public static function toHttps($sUrl)
+		public static function toHttps(string $sUrl)
 		{
 			if($iOffset = strpos($sUrl, '://'))
 			{

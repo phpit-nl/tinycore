@@ -5,7 +5,7 @@
         protected $aItems = [];
         protected $aKeys = [];
 
-        public function addBreadcrumb($xBreadcrumb, $aParams = [])
+        public function addBreadcrumb($xBreadcrumb, array $aParams = [])
         {
             $sRootUrl = (empty($aParams['root_url']) ? VIEW_URL : $aParams['root_url']);
             $sUrl = (empty($aParams['url']) ? null : $aParams['url']);
@@ -90,7 +90,7 @@
             }
         }
 
-        public function addItem($sLabel, $sUrl = null)
+        public function addItem(mixed $sLabel, ?string $sUrl = null)
         {
             $aItem = [
                 'class' => null,
@@ -120,7 +120,7 @@
             }
         }
 
-        public function addResource($oResource, $aParams = [])
+        public function addResource(?object $oResource, array $aParams = [])
         {
             $sRootUrl = (empty($aParams['root_url']) ? VIEW_URL : $aParams['root_url']);
 			$sViewUrl = $sRootUrl . '/resource/view?core[resource]=' . $oResource::getResourceClass() . '&resource[id]=' . ($oResource?->getId() ?: 0);
@@ -151,14 +151,14 @@
             $this->addItem($aItem);
         }
 
-        public function addSeperator($aParams = [])
+        public function addSeperator(array $aParams = [])
         {
             $this->addItem([
                 'type' => 'separator',
             ], $aParams);
         }
 
-        public function addSpacer($aParams = [])
+        public function addSpacer(array $aParams = [])
         {
             $this->addItem([
                 'type' => 'spacer',
@@ -175,7 +175,7 @@
             return !empty($this->aItems);
         } 
 
-        public function setItems($aItems)
+        public function setItems(mixed $aItems)
         {
             if(is_string($aItems))
             {
@@ -207,7 +207,7 @@
             return $this->aItems;
         }
 
-        public function toHtml($aParams = [])
+        public function toHtml(array $aParams = [])
         {
             if($sSubmenu = $this->toUL($aParams))
             {
@@ -217,7 +217,7 @@
             return '';
         }
 
-        public function toLI($aParams = [])
+        public function toLI(array $aParams = [])
         {
             $aParams = array_merge([
                 'class' => '',
@@ -340,7 +340,7 @@
             return $sHtml;
         }
 
-        public function toUL($aParams = [])
+        public function toUL(array $aParams = [])
         {
             if($sSubmenu = $this->toLI($aParams))
             {

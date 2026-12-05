@@ -3,7 +3,7 @@
 	class clsRandom
 	{
 		// Create a random code with N digits.
-		public static function getCode($iLength = 64, $bUserFriendly = false, $bHex = false)
+		public static function getCode(int $iLength = 64, bool $bUserFriendly = false, bool $bHex = false)
 		{
 			if($bHex)
 			{
@@ -43,7 +43,7 @@
 			return '#' . (($r < 16) ? '0' : '') . dechex($r) . (($g < 16) ? '0' : '') . dechex($g) . (($b < 16) ? '0' : '') . dechex($b);
 		}
 
-		public static function getContent($sType = false, $sSyntax = false, $iCount = 1)
+		public static function getContent(string|false|null $sType = false, string|false $sSyntax = false, int $iCount = 1)
 		{
 			if(is_numeric($sSyntax))
 			{
@@ -145,13 +145,13 @@
 		}
 
 		// Create a random code with N digits.
-		public static function getHex($iLength = 64)
+		public static function getHex(int $iLength = 64)
 		{
 			return self::getCode($iLength, false, true);
 		}
 
 		// Create a random code with N digits.
-		public static function getInt($iLength = 64, $bUserFriendly = false)
+		public static function getInt(array|string|int $iLength = 64, bool $bUserFriendly = false)
 		{
 			if($bUserFriendly)
 			{
@@ -173,7 +173,7 @@
 		}
 
 		// Create a random code with N digits.
-		public static function getText($iLength = 64, $bUserFriendly = false)
+		public static function getText(array|string|int $iLength = 64, bool $bUserFriendly = false)
 		{
 			if($bUserFriendly)
 			{
@@ -195,7 +195,7 @@
 		}
 
 		// Create a random code with N digits.
-		public static function getUppercase($iLength = 64, $bUserFriendly = false)
+		public static function getUppercase(string|int $iLength = 64, bool $bUserFriendly = false)
 		{
 			if($bUserFriendly)
 			{
@@ -217,7 +217,7 @@
 		}
 
 		// Create a random code with N digits.
-		public static function getLowercase($iLength = 64, $bUserFriendly = false)
+		public static function getLowercase(array|string|int $iLength = 64, bool $bUserFriendly = false)
 		{
 			if($bUserFriendly)
 			{
@@ -238,7 +238,7 @@
 			return $sResult;
 		}
 
-		public static function getPassword($iLength)
+		public static function getPassword(int $iLength)
 		{
 			$aSpecialCharacters = array('~', '@', '!', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '+', '=');
 			$aNumericCharacters = array('2', '3', '4', '5', '6', '7', '9');
@@ -279,7 +279,7 @@
 
 
 		// Generate random serial key
-		public static function getSerial($iBlockCount, $iBlockLength, $bNumeric = false)
+		public static function getSerial(int $iBlockCount, int $iBlockLength, bool $bNumeric = false)
 		{
 			if($bNumeric)
 			{
@@ -312,7 +312,7 @@
 		// # = Random number
 		// ? = Random char
 		// * = Random number or char
-		public static function getFormat($sFormat)
+		public static function getFormat(string $sFormat)
 		{
 			$aFormat = clsString::splitToChars($sFormat);
 			$sResult = '';

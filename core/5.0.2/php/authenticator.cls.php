@@ -135,7 +135,7 @@ class clsAuthenticator
      * 
      * @return string Base32 encoded 160-bit secret
      */
-    public static function getRandomSecret($sPrefix = null): string
+    public static function getRandomSecret(?string $sPrefix = null): string
     {
         $sRandomBytes = random_bytes(20); // 20 bytes = 160-bit sufficient for common authenticator apps
 

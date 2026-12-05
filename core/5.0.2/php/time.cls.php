@@ -4,7 +4,7 @@
 
 	class clsTime extends clsTimestamp
 	{
-		public static function format($xTime, $sFormat = 'H:i:s')
+		public static function format($xTime, array|string $sFormat = 'H:i:s')
 		{
 			return parent::format(static::toArray($xTime), $sFormat);
 		}
@@ -13,7 +13,7 @@
 		// hh:ii
 		// hhiiss
 		// hhii
-		public static function toArray($xTime, $bLeadingZeros = false)
+		public static function toArray($xTime, bool $bLeadingZeros = false)
 		{
 			$y = 2000;
 			$m = 1;
@@ -150,7 +150,7 @@
 		}
 
 		// Convert Time to HH:II(:SS)
-		public static function toString($xTime, $bShowSeconds = false)
+		public static function toString($xTime, bool $bShowSeconds = false)
 		{
 			$sFormat = 'H:i' . ($xTime ? ':s' : '');
 			return static::format($xTime, $sFormat);

@@ -2967,7 +2967,7 @@
 			'pt-pt' => ['code' => 'pt-pt', 'label_en-us' => 'Portuguese', 'label_nl-nl' => 'Portugees'],
 		];
 
-		public static function filterByRole($aOptions, $sRole = null)
+		public static function filterByRole(array $aOptions, ?string $sRole = null)
 		{
 			$aFilteredOptions = [];
 
@@ -2994,7 +2994,7 @@
 			return $aFilteredOptions;
 		}
 
-		public static function getAncestor(&$aOptions, $iRecordId)
+		public static function getAncestor(array &$aOptions, int $iRecordId)
 		{
 			foreach($aOptions as $aOption)
 			{
@@ -3010,7 +3010,7 @@
 			return null;
 		}
 
-		public static function getAncestorId(&$aOptions, $iRecordId)
+		public static function getAncestorId(array &$aOptions, int $iRecordId)
 		{
 			foreach($aOptions as $aOption)
 			{
@@ -3026,7 +3026,7 @@
 			return null;
 		}
 
-		public static function getAncestorIds(&$aOptions, $iRecordId)
+		public static function getAncestorIds(array &$aOptions, int $iRecordId)
 		{
 			$aAncestorIds = [];
 
@@ -3044,7 +3044,7 @@
 			return $aAncestorIds;
 		}
 
-		public static function getAncestors(&$aOptions, $iRecordId)
+		public static function getAncestors(array &$aOptions, int $iRecordId)
 		{
 			$aAncestors = [];
 
@@ -3062,7 +3062,7 @@
 			return $aAncestors;
 		}
 
-		public static function getCityOptions($aColors, $aParams = [])
+		public static function getCityOptions(array $aColors, array $aParams = [])
 		{
 			$aOptions = [];
 
@@ -3083,7 +3083,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public static function getColorOptions($aColors, $aParams = [])
+		public static function getColorOptions(array $aColors, array $aParams = [])
 		{
 			$aOptions = [];
 
@@ -3118,7 +3118,7 @@
 			return $aOptions;
 		}
 
-		public static function getCountryByCode($sCountryCode)
+		public static function getCountryByCode(string $sCountryCode)
 		{
 			if(array_key_exists($sCountryCode, self::$aCountryNames))
 			{
@@ -3128,7 +3128,7 @@
 			return null;
 		}
 
-		public static function getCountryNameOptions($aCountryCodes = null, $sLanguageCode = 'en-us')
+		public static function getCountryNameOptions(?array $aCountryCodes = null, string $sLanguageCode = 'en-us')
 		{
 			if(!in_array($sLanguageCode, ['nl-nl']))
 			{
@@ -3158,7 +3158,7 @@
 			return $aOptions;
 		}
 
-		public static function getCountryPhoneOptions($aCountryCodes = null)
+		public static function getCountryPhoneOptions(?array $aCountryCodes = null)
 		{
 			$aOptions = [];
 
@@ -3184,7 +3184,7 @@
 			}
 		}
 
-		public static function getCurrencyNameOptions($aCurrencyCodes = null)
+		public static function getCurrencyNameOptions(?array $aCurrencyCodes = null)
 		{
 			if(is_array($aCurrencyCodes))
 			{
@@ -3207,7 +3207,7 @@
 			}
 		}
 
-		public static function getLabels($aOptions, $bSort = false, $bUnique = false)
+		public static function getLabels(array $aOptions, bool $bSort = false, bool $bUnique = false)
 		{
 			$aLabels = [];
 
@@ -3236,7 +3236,7 @@
 			return $aLabels;
 		}
 
-		public static function getLabelByValue($aOptions, $sValue, $bCaseSensitive = true)
+		public static function getLabelByValue(array $aOptions, string $sValue, bool $bCaseSensitive = true)
 		{
 			$sValue = strval($sValue);
 
@@ -3258,7 +3258,7 @@
 			return null;
 		}
 
-		public static function getLabelsByValues($aOptions, $aValues, $bCaseSensitive = true)
+		public static function getLabelsByValues(array $aOptions, array $aValues, bool $bCaseSensitive = true)
 		{
 			$aLabels = [];
 
@@ -3285,7 +3285,7 @@
 			return $aLabels;
 		}
 
-		public static function getLanguageNameOptions($aLanguageCodes = null, $sLanguageCode = 'en-us')
+		public static function getLanguageNameOptions(?array $aLanguageCodes = null, string $sLanguageCode = 'en-us')
 		{
 			if(!in_array($sLanguageCode, ['nl-nl']))
 			{
@@ -3320,7 +3320,7 @@
 			return static::$aLanguageNames;
 		}
 
-		public static function getOnOffOptions($bEmpty = false)
+		public static function getOnOffOptions(bool $bEmpty = false)
 		{
 			$aOptions = [];
 
@@ -3335,7 +3335,7 @@
 			return $aOptions;
 		}
 
-		public static function getOptionByLabel($aOptions, $sLabel, $bCaseSensitive = true)
+		public static function getOptionByLabel(array $aOptions, string $sLabel, bool $bCaseSensitive = true)
 		{
 			$sLabel = strval($sLabel);
 
@@ -3357,7 +3357,7 @@
 			return null;
 		}
 
-		public static function getOptionByValue($aOptions, $sValue, $bCaseSensitive = true)
+		public static function getOptionByValue(array $aOptions, string $sValue, bool $bCaseSensitive = true)
 		{
 			$sValue = strval($sValue);
 
@@ -3379,7 +3379,7 @@
 			return null;
 		}
 
-		public static function getOptionsByRecordParent($aOptions, $iRecordParent = 0)
+		public static function getOptionsByRecordParent(array $aOptions, int $iRecordParent = 0)
 		{
 			$aChildOptions = [];
 
@@ -3394,7 +3394,7 @@
 			return $aChildOptions;
 		}
 
-        public static function getRandomOption($aOptions)
+        public static function getRandomOption(?array $aOptions)
         {
             if(empty($aOptions))
             {
@@ -3404,7 +3404,7 @@
             return $aOptions[array_rand($aOptions)];
         }
 
-        public static function getRandomValue($aOptions)
+        public static function getRandomValue(?array $aOptions)
         {
             if(empty($aOptions))
             {
@@ -3414,7 +3414,7 @@
             return ($aOptions[array_rand($aOptions)]['value'] ?? null);
         }
 
-        public static function getSelectOptions($aOptions, $xSelected = null)
+        public static function getSelectOptions(array $aOptions, $xSelected = null)
 		{
 			$sHtml = '';
 			$sLastGroup = '';
@@ -3479,7 +3479,7 @@
 			return $sHtml;
 		}
 
-		public static function getTranslations($aOptions, $sLibrary = 'default')
+		public static function getTranslations(array|string $aOptions, string $sLibrary = 'default')
 		{
 			foreach($aOptions as $i => $aOption)
 			{
@@ -3492,7 +3492,7 @@
 			return $aOptions;
 		}
 
-		public static function getTreeOptions($aOptions, $iParentId = 0, $iLayer = 0, $sPrefix = '')
+		public static function getTreeOptions(array $aOptions, int $iParentId = 0, int $iLayer = 0, string $sPrefix = '')
 		{
 			$aTreeOptions = [];
 
@@ -3504,7 +3504,7 @@
 			return $aTreeOptions;
 		}
 
-		protected static function _getTreeOptions(&$aOptions, $iParentId = 0, $iLayer = 0, $sPrefix = '')
+		protected static function _getTreeOptions(array &$aOptions, int $iParentId = 0, int $iLayer = 0, string $sPrefix = '')
 		{
 			$aTreeOptions = [];
 
@@ -3534,7 +3534,7 @@
 			return $aTreeOptions;
 		}
 
-		public static function getUnitOptions($aUnits, $aParams = [])
+		public static function getUnitOptions(mixed $aUnits, array $aParams = [])
 		{
 			$aUnitTypes = [
 				'CONTENTS' => ['cc', 'µm3', 'mm3', 'cm3', 'm3', 'dam3', 'hm3', 'km3'],
@@ -3579,7 +3579,7 @@
 			return $aOptions;
 		}
 
-		public static function getValueByLabel($aOptions, $sLabel, $bCaseSensitive = true)
+		public static function getValueByLabel(array $aOptions, string $sLabel, bool $bCaseSensitive = true)
 		{
 			$sLabel = strval($sLabel);
 
@@ -3601,7 +3601,7 @@
 			return null;
 		}
 
-		public static function getValues($aOptions, $bSort = false, $bUnique = false)
+		public static function getValues(array $aOptions, bool $bSort = false, bool $bUnique = false)
 		{
 			$aValues = [];
 
@@ -3630,7 +3630,7 @@
 			return $aValues;
 		}
 
-		public static function getYesNoOptions($aParams = [])
+		public static function getYesNoOptions(array $aParams = [])
 		{
 			$aOptions = [];
 			$aOptions[] = ['label' => t('Yes'), 'value' => '1'];
@@ -3639,7 +3639,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public static function getYesMaybeNoOptions($aParams = [])
+		public static function getYesMaybeNoOptions(array $aParams = [])
 		{
 			$aOptions = [];
 			$aOptions[] = ['label' => t('Yes'), 'value' => '1'];
@@ -3649,7 +3649,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public static function isValue($aOptions, $aValues)
+		public static function isValue(array $aOptions, mixed $aValues)
 		{
 			if(!is_array($aValues))
 			{
@@ -3670,7 +3670,7 @@
 			return false;
 		}
 
-		public static function indentToLabel($aOptions, $sPrefix = '----')
+		public static function indentToLabel(array $aOptions, string $sPrefix = '----')
 		{
 			foreach($aOptions as $k => $v)
 			{
@@ -3683,7 +3683,7 @@
 			return $aOptions;
 		}
 
-		public static function sortByIndexLabel($aOptions, $bEmptyValue = null)
+		public static function sortByIndexLabel(array $aOptions, ?bool $bEmptyValue = null)
 		{
 			$aOption = null;
 
@@ -3702,7 +3702,7 @@
 			return $aOptions;
 		}
 
-		public static function sortByLabel($aOptions, $bEmptyValue = null)
+		public static function sortByLabel(array $aOptions, ?bool $bEmptyValue = null)
 		{
 			$aOption = null;
 
@@ -3721,7 +3721,7 @@
 			return $aOptions;
 		}
 
-		public static function sortByValue($aOptions, $bEmptyValue = null)
+		public static function sortByValue(array $aOptions, ?bool $bEmptyValue = null)
 		{
 			$aOption = null;
 
@@ -3740,7 +3740,7 @@
 			return $aOptions;
 		}
 
-		public static function toHtml($aOptions, $sValue = null)
+		public static function toHtml(array $aOptions, ?string $sValue = null)
 		{
 			$sHtml = '';
 			$sLastGroup = '';
@@ -3805,7 +3805,7 @@
 			return $sHtml;
 		}
 
-		public static function toAnchor($aOption)
+		public static function toAnchor(array $aOption)
 		{
 			$sActionIcon = (empty($aOption['option_icon']) ? '' : fa($aOption['option_icon'], 40));
 			$sActionClass = (empty($aOption['option_class']) ? '' : (' class="' . clsString::escapeHtml($aOption['option_class']) . '"'));
@@ -3874,7 +3874,7 @@
 			}
 		}
 
-		public static function toAnchorList($aOptions, $xActiveValue = null)
+		public static function toAnchorList(array $aOptions, $xActiveValue = null)
 		{
 			$sHtml = '<ul>';
 

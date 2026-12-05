@@ -31,7 +31,7 @@ class zForm extends oResource
 		}
 	}
 
-	public function deleteEntry($aFormData, $aParams = [])
+	public function deleteEntry(array $aFormData, array $aParams = [])
 	{
 		$oEntry = null;
 
@@ -134,7 +134,7 @@ class zForm extends oResource
 		}
 	}
 
-	public function fetchEntry($aFormData, $aParams = [])
+	public function fetchEntry(array $aFormData, array $aParams = [])
 	{
 		$oEntry = null;
 
@@ -146,7 +146,7 @@ class zForm extends oResource
 		return $oEntry;
 	}
 
-	public static function formatEntryCount($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+	public static function formatEntryCount(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 	{
 		if($sColumnValue)
 		{
@@ -157,7 +157,7 @@ class zForm extends oResource
 		return '0x';
 	}
 
-	public function generateHash($aParams = [])
+	public function generateHash(array $aParams = [])
 	{
 		if($this->s('hash_method') && $this->s('hash_salt'))
 		{
@@ -167,7 +167,7 @@ class zForm extends oResource
 		return null;
 	}
 
-	public function getEntryCheckOptions($aParams = [])
+	public function getEntryCheckOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -194,7 +194,7 @@ class zForm extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public function getEntryStateOptions($aParams = [])
+	public function getEntryStateOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -236,7 +236,7 @@ class zForm extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public static function getFormOptions($aParams = [])
+	public static function getFormOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -253,7 +253,7 @@ class zForm extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public static function getHashMethodOptions($aParams = [])
+	public static function getHashMethodOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -265,7 +265,7 @@ class zForm extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public static function getMultistepOptions($aParams = [])
+	public static function getMultistepOptions(array $aParams = [])
 	{
 		$aOptions = [];
 		$aOptions[] = ['label' => t('This form takes {0} step to complete.', [1]), 'value' => '1'];
@@ -281,7 +281,7 @@ class zForm extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public static function getSecurityOptions($aParams = [])
+	public static function getSecurityOptions(array $aParams = [])
 	{
 		$aOptions = [];
 		$aOptions[] = ['label' => 'CAPTCHA', 'value' => 'captcha'];
@@ -294,7 +294,7 @@ class zForm extends oResource
 	}
 
 	// Create a clsResourceList object
-	public static function loadResourceList($aParams = [])
+	public static function loadResourceList(array $aParams = [])
 	{
 		$aSettings = [
 			'add' => true,
@@ -356,7 +356,7 @@ class zForm extends oResource
 		return in_array('token', $this->a('security'));
 	}
 
-	public function saveEntry($aFormData, $aParams = [])
+	public function saveEntry(array $aFormData, array $aParams = [])
 	{
 		$bInsert = false;
         $aColumns = clsDatabase::getColumns('#_form_entries');
@@ -453,7 +453,7 @@ class zForm extends oResource
 		return ($bInsert ? oFormEntry::insertResource($aRecordData, DEBUG_MODE >= 5) : null);
 	}
 
-	public function updateEntry($aFormData, $aParams = [])
+	public function updateEntry(array $aFormData, array $aParams = [])
 	{
         $aColumns = clsDatabase::getColumns('#_form_entries');
         $aColumnDefinition = clsDatabase::getColumnDefinitions('#_form_entries', true);
@@ -539,7 +539,7 @@ class zForm extends oResource
 		return $oEntry;
 	}
 
-	public static function _setResourceFields($oForm, $oResource = null, $aParams = [], $bEdit = false)
+	public static function _setResourceFields(object $oForm, ?object $oResource = null, array $aParams = [], bool $bEdit = false)
 	{
 		$oForm->addTab(['label' => t('General'), 'value' => 'general']);
 		$oForm->addTab(['label' => t('Security'), 'value' => 'security']);
@@ -687,7 +687,7 @@ class zForm extends oResource
 		return $oForm;
 	}
 
-	public static function setSecurityFields($oForm = null)
+	public static function setSecurityFields(?object $oForm = null)
 	{
 		$aFields = [];
 
@@ -728,7 +728,7 @@ class zForm extends oResource
 		return $aFields;
 	}
 
-	public function validateSignature($sDate, $sHash)
+	public function validateSignature(string $sDate, string $sHash)
 	{
 		if($sDate && $sHash && clsSyntax::isDate($sDate) && clsSyntax::isHash($sHash))
 		{
@@ -747,7 +747,7 @@ class zForm extends oResource
 		return false;
 	}
 
-	public function validateHoneyPot($aFieldNames = [])
+	public function validateHoneyPot(array|string $aFieldNames = [])
 	{
 		if(in_array('honeypot', $this->a('security')))
 		{
@@ -768,7 +768,7 @@ class zForm extends oResource
 		return true;
 	}
 
-	public function validateIP($sIP = true)
+	public function validateIP(mixed $sIP = true)
 	{
 		if($sIP)
 		{
@@ -788,7 +788,7 @@ class zForm extends oResource
 		return false;
 	}
 
-	public function validateToken($sToken)
+	public function validateToken(string $sToken)
 	{
 		if($sToken)
 		{

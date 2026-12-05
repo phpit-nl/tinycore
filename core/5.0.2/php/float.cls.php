@@ -5,7 +5,7 @@
 		public static $iMaxDecimals = 8;
 		public static $sMoneyFormat = '{N},{D}';
 
-		public static function between($fCompare, $fLowest = false, $fHeighest = false)
+		public static function between(float $fCompare, float|false $fLowest = false, float|false $fHeighest = false)
 		{
 			if($fLowest === false)
 			{
@@ -28,7 +28,7 @@
 			}
 		}
 
-		public static function calculatePaymentFee($fPrice, $fSurchargePercentage = 0.00, $fSurchargeFixed = 0.00, $iDecimals = false)
+		public static function calculatePaymentFee(float $fPrice, float $fSurchargePercentage = 0.00, float $fSurchargeFixed = 0.00, int|false $iDecimals = false)
 		{
 			$fPrice = clsString::toFloat($fPrice);
 			$fSurchargeFactor = clsString::toFloat($fSurchargePercentage) / 100;
@@ -61,7 +61,7 @@
 		}
 
 		// Calculate PRICE excl VAT
-		public static function calculatePriceExclVat($fPrice, $fVatPercentage = 21.00, $bPricesInclVat = true)
+		public static function calculatePriceExclVat(float $fPrice, float $fVatPercentage = 21.00, bool $bPricesInclVat = true)
 		{
 			if($bPricesInclVat)
 			{
@@ -107,7 +107,7 @@
 		}
 
 		// Calculate PRICE incl VAT
-		public static function calculatePriceInclVat($fPrice, $fVatPercentage = 21.00, $bPricesInclVat = true)
+		public static function calculatePriceInclVat(float $fPrice, float $fVatPercentage = 21.00, bool $bPricesInclVat = true)
 		{
 			if($bPricesInclVat)
 			{
@@ -117,13 +117,13 @@
 			return round(($fPrice / 100) * (100 + $fVatPercentage), 2);
 		}
 
-		public static function calculateShipmentFee($fPrice, $fSurchargePercentage = 0.00, $fSurchargeFixed = 0.00, $iDecimals = false)
+		public static function calculateShipmentFee(float $fPrice, float $fSurchargePercentage = 0.00, float $fSurchargeFixed = 0.00, int|false $iDecimals = false)
 		{
 			return self::calculatePaymentFee($fPrice, $fSurchargePercentage, $fSurchargeFixed, $iDecimals);
 		}
 
 		// Calculate VAT in a given price
-		public static function calculateVat($fPrice, $fVatPercentage = 21.00, $bPricesInclVat = true)
+		public static function calculateVat(float $fPrice, float $fVatPercentage = 21.00, bool $bPricesInclVat = true)
 		{
 			if($bPricesInclVat)
 			{
@@ -137,7 +137,7 @@
 			}
 		}
 
-		public static function ceil($fValue, $iDecimals = 0)
+		public static function ceil(float $fValue, int $iDecimals = 0)
 		{
 			if(($iDecimals > 0) && strpos($fValue, '.'))
 			{
@@ -150,7 +150,7 @@
 			}
 		}
 
-		public static function countDecimals($fValue, $iMaxDecimals = false, $bIgnoreZeros = false)
+		public static function countDecimals(float $fValue, int|bool $iMaxDecimals = false, bool $bIgnoreZeros = false)
 		{
 			if(is_bool($iMaxDecimals) && $iMaxDecimals)
 			{
@@ -183,7 +183,7 @@
 			return 0;
 		}
 
-		public static function countLeadingZerosFromExponent($fValue) // To determine how many zeroes there are after a comma so this can be represented visually for /\d\.\dE[+-]?\d/ floats
+		public static function countLeadingZerosFromExponent(float $fValue) // To determine how many zeroes there are after a comma so this can be represented visually for /\d\.\dE[+-]?\d/ floats
 		{
 			$fValue = floatval($fValue);
 			$sValue = strval($fValue);
@@ -208,7 +208,7 @@
 			}
 		}
 
-		public static function floor($fValue, $iDecimals = 0)
+		public static function floor(float $fValue, int $iDecimals = 0)
 		{
 			if(($iDecimals > 0) && strpos($fValue, '.'))
 			{
@@ -221,7 +221,7 @@
 			}
 		}
 
-		public static function format($sFormat, $fValue, $iMaxDecimals = 2)
+		public static function format(string $sFormat, array|string|float $fValue, int $iMaxDecimals = 2)
 		{
 			$fValue = self::round($fValue, $iMaxDecimals);
 			$a = explode('.', $fValue);
@@ -242,7 +242,7 @@
 			return clsString::replace(['{n}', '{d}'], [$n, $d], $sFormat);
 		}
 
-		public static function formatToMagnitude($xNumber, $sInputFormat, $iDecimals = 0, $sOutputFormat = '', $bFullScales = null) // Parameters in this function are considered case sensitive (this is due to formats and scales being case sensitive) // $xNumber: can be float, integer or numeric string there's no support to put the format in this parameter (yet) // $iDecimals: if false system will determine amount of decimals // $sOutputFormat: give the output format you want as a string (if boolean is given $sOutputFormat will become $bFullScales) // $bFullScales if set to true a compact scale will be used instead: ommitting centi, deci, deca and hecto from $aScales; will default to true // Nice to have: give input format within $xNumber and autodetermine $aFormats[] and $aScales[]; parameter for minimal (maybe even maximal) $sOutputFormat/scale;
+		public static function formatToMagnitude($xNumber, ?string $sInputFormat, int|false $iDecimals = 0, mixed $sOutputFormat = '', ?bool $bFullScales = null) // Parameters in this function are considered case sensitive (this is due to formats and scales being case sensitive) // $xNumber: can be float, integer or numeric string there's no support to put the format in this parameter (yet) // $iDecimals: if false system will determine amount of decimals // $sOutputFormat: give the output format you want as a string (if boolean is given $sOutputFormat will become $bFullScales) // $bFullScales if set to true a compact scale will be used instead: ommitting centi, deci, deca and hecto from $aScales; will default to true // Nice to have: give input format within $xNumber and autodetermine $aFormats[] and $aScales[]; parameter for minimal (maybe even maximal) $sOutputFormat/scale;
 		{
 			$aFormats = ["m" /* meter */, "g" /* gram */, "s" /* second */, "K" /* kelvin */, "mol" /* mole */, "cd" /* candela */, "l" /* liter */, "L" /* liter (academic) */, "t" /* tonne (metric ton) */, "eV" /* electronvolt */, "bar" /* bar */, "cal" /* calorie */, "B" /* byte */, "bit" /* bit */, "N" /* newton */, "Pa" /* pascal */, "J" /* joule */, "V" /* volt */, "VAh" /* volt-ampere-hour */, "A" /* ampere */, "Ah" /* ampere-hour */, "W" /* watt */, "Wh" /* watt-hour */, "Hz" /* hertz */, "Ω" /* ohm */, "ohm" /* ohm (non-symbol) */, "T" /* tesla */, "H" /* henry */, "S" /* siemens */, "F" /* farad */, "lx" /* lux */, "Bq" /* becquerel */, "Gy" /* gray */, "Sv" /* sievert */, "kat" /* katal */,];
 			$aScales = ["y" => -24 /* yocto */, "z" => -21 /* zepto */, "a" => -18 /* atto */, "f" => -15 /* femto */, "p" => -12 /* pico */, "n" => -9 /* nano */, "µ" => -6 /* micro */, "m" => -3 /* milli */, "c" => -2 /* centi */, "d" => -1 /* deci */, "" => 0 /* base unit */, "da" => 1 /* deca */, "h" => 2 /* hecto */, "k" => 3 /* kilo */, "M" => 6 /* mega */, "G" => 9 /* giga */, "T" => 12 /* tera */, "P" => 15 /* peta */, "E" => 18 /* exa */, "Z" => 21 /* zetta */, "Y" => 24 /* yotta */,];
@@ -372,7 +372,7 @@
 			return $sOutput;
 		}
 
-		public static function getMoney($fPrice)
+		public static function getMoney(float $fPrice)
 		{
 			$sCode = '';
 			$sSymbol = '';
@@ -400,7 +400,7 @@
 			return str_replace(['{N.N}', '{N,N}', '{N}', '{D}', '{S}', '{C}'], [$sNumberWithDots, $sNumberWithCommas, $sNumber, $sDigits, $sSymbol, $sCode], self::$sMoneyFormat);
 		}
 
-		public static function getRest($fHaystack, $fNeedle = 1, $iRound = 8)
+		public static function getRest(float $fHaystack, float $fNeedle = 1, int $iRound = 8)
 		{
 			if($fNeedle == 0)
 			{
@@ -435,7 +435,7 @@
 			}
 		}
 
-		public static function round($fValue, $iDecimals = false, $fRound = false)
+		public static function round(float $fValue, int|false $iDecimals = false, float|false $fRound = false)
 		{
 			$fValue = clsFloat::toFloat($fValue);
 
@@ -514,7 +514,7 @@
 			return $sMoneyFormat;
 		}
 
-		public static function splitDecimals($fValue, $iDecimals = 2)
+		public static function splitDecimals(float $fValue, int $iDecimals = 2)
 		{
 			$iNumber = floor($fValue);
 			$iDigits = round(round(($fValue - $iNumber) * pow(10, self::$iMaxDecimals)) / pow(10, self::$iMaxDecimals - $iDecimals));
@@ -528,7 +528,7 @@
 			return [$iNumber, $iDigits];
 		}
 
-		public static function toDollar($xFloat, $sThousandSign = false)
+		public static function toDollar($xFloat, string|false $sThousandSign = false)
 		{
 			if(is_empty($xFloat))
 			{
@@ -538,7 +538,7 @@
 			return '$ ' . self::toText($xFloat, 2, ',', $sThousandSign);
 		}
 
-		public static function toEur($xFloat, $sThousandSign = false)
+		public static function toEur($xFloat, string|false $sThousandSign = false)
 		{
 			if(is_empty($xFloat))
 			{
@@ -548,7 +548,7 @@
 			return 'EUR ' . self::toText($xFloat, 2, ',', $sThousandSign);
 		}
 
-		public static function toEuro($xFloat, $sThousandSign = false)
+		public static function toEuro($xFloat, string|false $sThousandSign = false)
 		{
 			if(is_empty($xFloat))
 			{
@@ -558,7 +558,7 @@
 			return '€ ' . self::toText($xFloat, 2, ',', $sThousandSign);
 		}
 
-		public static function toFloat($xFloat, $iDecimals = false)
+		public static function toFloat($xFloat, int|false $iDecimals = false)
 		{
 			if(is_empty($xFloat))
 			{
@@ -627,7 +627,7 @@
 			return $iHours . ':' . (($iMinutes < 10) ? '0' : '') . $iMinutes;
 		}
 
-		public static function toMoney($xFloat, $sThousandSign = false)
+		public static function toMoney($xFloat, string|false $sThousandSign = false)
 		{
 			if(is_empty($xFloat))
 			{
@@ -637,12 +637,12 @@
 			return '€ ' . self::toText($xFloat, 2, ',', $sThousandSign);
 		}
 
-		public static function toString($fValue, $iDecimals = false, $sDecimalSign = false, $sThousandSign = false)
+		public static function toString(float $fValue, int|false $iDecimals = false, string|false $sDecimalSign = false, string|false $sThousandSign = false)
 		{
 			return self::toText($fValue, $iDecimals, $sDecimalSign, $sThousandSign);
 		}
 
-		public static function toText($fValue, $iDecimals = false, $sDecimalSign = false, $sThousandSign = false)
+		public static function toText(mixed $fValue, string|int|false $iDecimals = false, string|false $sDecimalSign = false, string|false $sThousandSign = false)
 		{
 			if(is_empty($fValue))
 			{

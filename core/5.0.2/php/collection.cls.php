@@ -6,13 +6,13 @@
 		public static $_SORT_COLUMNS = false;
 
 		// Add a row to the collection
-		public static function addColumn(&$aCollection, $xColumn, $xValue)
+		public static function addColumn(array &$aCollection, $xColumn, $xValue)
 		{
 			return self::setColumn($aCollection, $xColumn, $xValue);
 		}
 
 		// Add a row to the collection
-		public static function addRow($aCollection, $aRow, $iRowIndex = null)
+		public static function addRow(array $aCollection, array $aRow, ?int $iRowIndex = null)
 		{
 			if(is_int($iRowIndex) && (self::getLength($aCollection) > $iRowIndex))
 			{
@@ -36,13 +36,13 @@
 		}
 
 		// Find the number of rows in the given collection
-		public static function isCollection(&$aCollection)
+		public static function isCollection(mixed &$aCollection)
 		{
 			return is_array($aCollection) && sizeof($aCollection) && isset($aCollection[0]) && is_array($aCollection[0]);
 		}
 
 		// Get all values from given column
-		public static function getColumn(&$aCollection, $xColumn)
+		public static function getColumn(mixed &$aCollection, $xColumn)
 		{
 			$aColumnValues = [];
 
@@ -65,13 +65,13 @@
 		}
 
 		// Find the number of rows in the given collection
-		public static function getLength(&$aCollection)
+		public static function getLength(array|string &$aCollection)
 		{
 			return sizeof($aCollection);
 		}
 
 		// Find the number of rows in the given collection
-		public static function getMaxRowLength(&$aCollection)
+		public static function getMaxRowLength(array &$aCollection)
 		{
 			$iMaxRowLength = 0;
 			$iLength = self::getLength($aCollection);
@@ -90,7 +90,7 @@
 		}
 
 		// Get a specific row
-		public static function getRow(&$aCollection, $iRowIndex)
+		public static function getRow(array &$aCollection, int $iRowIndex)
 		{
 			if(array_key_exists($iRowIndex, $aCollection))
 			{
@@ -101,7 +101,7 @@
 		}
 
 		// Get a specific row where a the given column has the given value
-		public static function getRowByColumnValue(&$aCollection, $iRowIndex, $xColumn, $xValue)
+		public static function getRowByColumnValue(mixed &$aCollection, int $iRowIndex, $xColumn, $xValue)
 		{
 			if(is_array($aCollection))
 			{
@@ -121,7 +121,7 @@
 		}
 
 		// Get a specific row where a the given column has the given value
-		public static function getRowsByColumnValue(&$aCollection, $iRowIndex, $xColumn, $xValue)
+		public static function getRowsByColumnValue(mixed &$aCollection, int $iRowIndex, $xColumn, $xValue)
 		{
 			$aRows = [];
 
@@ -142,7 +142,7 @@
 			return $aRows;
 		}
 
-		public static function getSelectOptions(&$aCollection, $sLabelColumn, $sValueColumn = 'record_id')
+		public static function getSelectOptions(array &$aCollection, string $sLabelColumn, string $sValueColumn = 'record_id')
 		{
 			$aSelectOptions = [];
 
@@ -157,7 +157,7 @@
 			return $aSelectOptions;
 		}
 
-		public static function getTreeOptions(&$aCollection, $sLabelColumn, $sValueColumn = 'record_id', $iParentId = 0, $iLayer = 0)
+		public static function getTreeOptions(array &$aCollection, string $sLabelColumn, string $sValueColumn = 'record_id', int $iParentId = 0, int $iLayer = 0)
 		{
 			if(sizeof($aCollection) && array_key_exists($sLabelColumn, $aCollection[0]) && array_key_exists($sValueColumn, $aCollection[0]) && array_key_exists('record_id', $aCollection[0]) && array_key_exists('record_parent', $aCollection[0]))
 			{
@@ -167,7 +167,7 @@
 			return [];
 		}
 
-		public static function __getTreeOptions(&$aCollection, $sLabelColumn, $sValueColumn, $iParentId = 0, $iLayer = 0)
+		public static function __getTreeOptions(array &$aCollection, string $sLabelColumn, string $sValueColumn, int $iParentId = 0, int $iLayer = 0)
 		{
 			$aTreeOptions = [];
 
@@ -186,7 +186,7 @@
 		}
 
 		// Get a specific value from given row and column
-		public static function getValue(&$aCollection, $iRowIndex, $xColumn)
+		public static function getValue(mixed &$aCollection, string|int $iRowIndex, $xColumn)
 		{
 			if(is_array($aCollection))
 			{
@@ -200,7 +200,7 @@
 		}
 
 		// See if column exists in first row of collection
-		public static function hasColumn(&$aCollection, $xColumn, $bStrict = false)
+		public static function hasColumn(mixed &$aCollection, $xColumn, bool $bStrict = false)
 		{
 			if(is_array($aCollection))
 			{
@@ -227,7 +227,7 @@
 		}
 
 		// See if column exists in first row of collection
-		public static function hasRow(&$aCollection, $iRowIndex)
+		public static function hasRow(mixed &$aCollection, int $iRowIndex)
 		{
 			if(is_array($aCollection))
 			{
@@ -238,7 +238,7 @@
 		}
 
 		// Remove a column from a collection
-		public static function removeColumn($aCollection, $xColumn)
+		public static function removeColumn(array $aCollection, $xColumn)
 		{
 			$iLength = self::getLength($aCollection);
 
@@ -254,7 +254,7 @@
 		}
 
 		// Remove the given row from the collection
-		public static function removeRow($aCollection, $iRowIndex)
+		public static function removeRow(array $aCollection, mixed $iRowIndex)
 		{
 			if(is_int($iRowIndex) && (self::getLength($aCollection) > $iRowIndex))
 			{
@@ -275,7 +275,7 @@
 		}
 
 		// Update the given column for ALL rows
-		public static function setColumn($aCollection, $xColumn, $xValue)
+		public static function setColumn(array $aCollection, $xColumn, $xValue)
 		{
 			$iLength = self::getLength($aCollection);
 
@@ -288,7 +288,7 @@
 		}
 
 		// Update the given column for ALL rows
-		public static function setRow($aCollection, $iRowIndex, $aRow)
+		public static function setRow(array $aCollection, int $iRowIndex, array $aRow)
 		{
 			$iLength = self::getLength($aCollection);
 
@@ -301,7 +301,7 @@
 		}
 
 		// Update the given column for ALL rows
-		public static function setValue($aCollection, $iRowIndex, $xColumn, $xValue)
+		public static function setValue(array $aCollection, int $iRowIndex, $xColumn, $xValue)
 		{
 			if(isset($aCollection[$iRowIndex]))
 			{
@@ -312,7 +312,7 @@
 		}
 
 		// Sort collection by column using strcasecmp()
-		public static function sortByColumns($aCollection, $aSortColumns)
+		public static function sortByColumns(array $aCollection, array $aSortColumns)
 		{
 			$aColumns = [];
 
@@ -454,7 +454,7 @@
 		}
 
 		// Sort collection by column using strnatcasecmp()
-		public static function sortByColumnsNatural($aCollection, $aSortColumns)
+		public static function sortByColumnsNatural(array $aCollection, array $aSortColumns)
 		{
 			$aColumns = [];
 
@@ -596,7 +596,7 @@
 		}
 
 		// Sort collection by column 'record_id'
-		public static function sortByRecordId($aCollection)
+		public static function sortByRecordId(array $aCollection)
 		{
 			usort($aCollection, 'clsCollection::_sortByRecordId');
 			return $aCollection;
@@ -620,20 +620,20 @@
 		}
 
 		// Sort collection by column 'record_index'
-		public static function sortByRecordIndex($aCollection)
+		public static function sortByRecordIndex(array $aCollection)
 		{
 			usort($aCollection, 'clsCollection::_sortByRecordIndex');
 			return $aCollection;
 		}
 
 		// Sort collection by column 'record_index'
-		public static function sortByRecordIndexAsc($aCollection)
+		public static function sortByRecordIndexAsc(array $aCollection)
 		{
 			return self::sortByRecordIndex($aCollection);
 		}
 
 		// Sort collection by column 'record_index'
-		public static function sortByRecordIndexDesc($aCollection)
+		public static function sortByRecordIndexDesc(array $aCollection)
 		{
 			return array_reverse(self::sortByRecordIndex($aCollection));
 		}
@@ -656,20 +656,20 @@
 		}
 
 		// Sort collection by column 'index'
-		public static function sortByIndex($aCollection)
+		public static function sortByIndex(array $aCollection)
 		{
 			usort($aCollection, 'clsCollection::_sortByIndex');
 			return $aCollection;
 		}
 
 		// Sort collection by column 'index'
-		public static function sortByIndexAsc($aCollection)
+		public static function sortByIndexAsc(array $aCollection)
 		{
 			return self::sortByIndex($aCollection);
 		}
 
 		// Sort collection by column 'index'
-		public static function sortByIndexDesc($aCollection)
+		public static function sortByIndexDesc(array $aCollection)
 		{
 			return array_reverse(self::sortByIndex($aCollection));
 		}
@@ -692,20 +692,20 @@
 		}
 
 		// Sort collection by column 'index'
-		public static function sortByIndexLabel($aCollection)
+		public static function sortByIndexLabel(array $aCollection)
 		{
 			usort($aCollection, 'clsCollection::_sortByIndexLabel');
 			return $aCollection;
 		}
 
 		// Sort collection by column 'index'
-		public static function sortByIndexLabelAsc($aCollection)
+		public static function sortByIndexLabelAsc(array $aCollection)
 		{
 			return self::sortByIndex($aCollection);
 		}
 
 		// Sort collection by column 'index'
-		public static function sortByIndexLabelDesc($aCollection)
+		public static function sortByIndexLabelDesc(array $aCollection)
 		{
 			return array_reverse(self::sortByIndexLabel($aCollection));
 		}
@@ -761,18 +761,18 @@
 		}
 
 		// Sort collection by column 'label'
-		public static function sortByLabel($aCollection)
+		public static function sortByLabel(array $aCollection)
 		{
 			usort($aCollection, 'clsCollection::_sortByLabel');
 			return $aCollection;
 		}
 
-		public static function sortByLabelAsc($aCollection)
+		public static function sortByLabelAsc(array $aCollection)
 		{
 			return self::sortByLabel($aCollection);
 		}
 
-		public static function sortByLabelDesc($aCollection)
+		public static function sortByLabelDesc(array $aCollection)
 		{
 			return array_reverse(self::sortByLabel($aCollection));
 		}
@@ -795,7 +795,7 @@
 		}
 
 		// Sort collection by lat/lng coordinates closest to given lat/lng
-		public static function sortByLatLng($aCollection, $fLat = 0.00, $fLng = 0.00, $sLatKey = 'lat', $sLngKey = 'lng')
+		public static function sortByLatLng(array $aCollection, float $fLat = 0.00, float $fLng = 0.00, string $sLatKey = 'lat', string $sLngKey = 'lng')
 		{
 			$aSorted = [];
 			$iLength = self::getLength($aCollection);
@@ -843,20 +843,20 @@
 		}
 
 		// Sort collection by column 'value'
-		public static function sortByValue($aCollection)
+		public static function sortByValue(array $aCollection)
 		{
 			usort($aCollection, 'clsCollection::_sortByValue');
 			return $aCollection;
 		}
 
 		// Sort collection by column 'value'
-		public static function sortByValueAsc($aCollection)
+		public static function sortByValueAsc(array $aCollection)
 		{
 			return self::sortByValue($aCollection);
 		}
 
 		// Sort collection by column 'value'
-		public static function sortByValueDesc($aCollection)
+		public static function sortByValueDesc(array $aCollection)
 		{
 			return array_reverse(self::sortByValue($aCollection));
 		}
@@ -879,7 +879,7 @@
 		}
 
 		// Parse collection to CSV data
-		public static function toCsv(&$aArray, $sFileName = false, $sSeperator = ',')
+		public static function toCsv(mixed &$aArray, string|false $sFileName = false, string $sSeperator = ',')
 		{
 			$sData = '';
 			$bDataFound = false;
@@ -952,7 +952,7 @@
 			}
 		}
 
-		public static function toExcel(&$aData, $sFileName = false)
+		public static function toExcel(array &$aData, string|false $sFileName = false)
 		{
 			require_once('php/external/excelsheet.php');
 
@@ -992,25 +992,25 @@
 		}
 
 		// Build a JSON-string from a collection
-		public static function toJson(&$aCollection)
+		public static function toJson(array &$aCollection)
 		{
 			return clsJson::encode($aCollection);
 		}
 
 		// Build a Serialized-string from a collection
-		public static function toSerialize(&$aCollection)
+		public static function toSerialize(array &$aCollection)
 		{
 			return clsSerialize::encode($aCollection);
 		}
 
 		// Parse a collection to a string (handy fo debug)
-		public static function toString(&$aCollection, $iRecursive = 2)
+		public static function toString(array &$aCollection, int $iRecursive = 2)
 		{
 			return clsArray::toString($aCollection, $iRecursive);
 		}
 
 		// Parse a collection to a HTML <table> (handy fo debug)
-		public static function toTable(&$aCollection, $bRecursive = true, $iKeyWidth = '100')
+		public static function toTable(array|int &$aCollection, bool $bRecursive = true, string|int $iKeyWidth = '100')
 		{
 			return clsArray::toTable($aCollection, $bRecursive, $iKeyWidth);
 		}

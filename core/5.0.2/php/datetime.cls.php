@@ -4,7 +4,7 @@
 
 	class clsDatetime extends clsTimestamp
 	{
-		public static function format($xDateTime, $sFormat = 'd-m-Y, H:i:s')
+		public static function format($xDateTime, array|string $sFormat = 'd-m-Y, H:i:s')
 		{
 			return parent::format(static::toArray($xDateTime), $sFormat);
 		}
@@ -19,7 +19,7 @@
 		// dd-mm-yyyy?hh:ii:ss
 		// dd-mm-yyyy??hh:ii
 		// dd-mm-yyyy?hh:ii
-		public static function toArray($xDateTime, $bLeadingZeros = false)
+		public static function toArray($xDateTime, bool $bLeadingZeros = false)
 		{
 			if(is_empty($xDateTime))
 			{
@@ -282,7 +282,7 @@
 		}
 
 		// Convert DateTime to DD-MM-YYYY, HH:II(:SS)
-		public static function toString($xDateTime, $bShowSeconds = false)
+		public static function toString($xDateTime, bool $bShowSeconds = false)
 		{
 			$sFormat = 'd-m-Y, H:i' . ($bShowSeconds ? ':s' : '');
 			return static::format($xDateTime, $sFormat);

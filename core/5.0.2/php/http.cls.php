@@ -5,14 +5,14 @@
 		protected static $aResponseInfo = null;
 
 		// Destroy a resource
-		public static function delete($sRequestUrl, $aRequestSettings = [])
+		public static function delete(string $sRequestUrl, array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'DELETE';
 			return self::execute($sRequestUrl, false, $aRequestSettings);
 		}
 
 		// Fetch a file/image and store it
-		public static function download($sRequestUrl, $sFilePath, $aRequestData = false, $aRequestSettings = [])
+		public static function download(string $sRequestUrl, string $sFilePath, array|false $aRequestData = false, array $aRequestSettings = [])
 		{
 			$aRequestSettings['trim'] = false;
 			$aRequestSettings['path'] = $sFilePath; // Download & Write to file (prevent memory usage)
@@ -21,7 +21,7 @@
 		}
 
 		// Execute a HTTP Request
-		public static function execute($sRequestUrl, $aRequestData = false, $aRequestSettings = [])
+		public static function execute(string $sRequestUrl, array|string|false $aRequestData = false, array $aRequestSettings = [])
 		{
 			static::$aResponseInfo = null;
 
@@ -319,14 +319,14 @@
 		}
 
 		// Retrieve Resource(s) - Use $aRequestData to submit filter/sort instructions
-		public static function get($sRequestUrl, $aRequestData = false, $aRequestSettings = [])
+		public static function get(array|string $sRequestUrl, array|bool|null $aRequestData = false, array|true $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = (empty($aRequestData) ? 'GET' : 'POST');
 			return self::execute($sRequestUrl, $aRequestData, $aRequestSettings);
 		}
 
 		// Retrieve Resource(s) - Use $aRequestData to submit filter/sort instructions
-		public static function json($sRequestUrl, $aRequestData = false, $aRequestSettings = [])
+		public static function json(string $sRequestUrl, array|false $aRequestData = false, array $aRequestSettings = [])
 		{
 			if($sResponse = self::execute($sRequestUrl, $aRequestData, $aRequestSettings))
 			{
@@ -362,27 +362,27 @@
 		}
 
 		// Update an existing Resource
-		public static function patch($sRequestUrl, $aRequestData = [], $aRequestSettings = [])
+		public static function patch(string $sRequestUrl, array $aRequestData = [], array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'PATCH';
 			return self::execute($sRequestUrl, $aRequestData, $aRequestSettings);
 		}
 
 		// Retrieve Resource(s) - Use $aRequestData to submit filter/sort instructions
-		public static function post($sRequestUrl, $aRequestData = [], $aRequestSettings = [])
+		public static function post(string $sRequestUrl, array $aRequestData = [], array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'POST';
 			return self::execute($sRequestUrl, $aRequestData, $aRequestSettings);
 		}
 
 		// Create a new Resource
-		public static function put($sRequestUrl, $aRequestData = [], $aRequestSettings = [])
+		public static function put(string $sRequestUrl, array $aRequestData = [], array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'PUT';
 			return self::execute($sRequestUrl, $aRequestData, $aRequestSettings);
 		}
 
-		public static function getResponseBody($sResponse)
+		public static function getResponseBody(string $sResponse)
 		{
 			if($aResponse = self::splitResponse($sResponse));
 			{
@@ -392,7 +392,7 @@
 			return '';
 		}
 
-		public static function getResponseHeader($sResponse)
+		public static function getResponseHeader(string $sResponse)
 		{
 			if($aResponse = self::splitResponse($sResponse));
 			{
@@ -403,7 +403,7 @@
 		}
 
 		// Retrieve headers array
-		public static function getResponseHeaders($sResponse, $bLowercaseKeys = true)
+		public static function getResponseHeaders(string $sResponse, bool $bLowercaseKeys = true)
 		{
 			$sHeader = self::getResponseHeader($sResponse);
 			$aLines = explode("\n", $sHeader);
@@ -434,7 +434,7 @@
 			return $aHeaders;
 		}
 
-		public static function getResponseInfo($sKey = null, $xDefault = null)
+		public static function getResponseInfo(?string $sKey = null, $xDefault = null)
 		{
 			if($sKey)
 			{
@@ -452,7 +452,7 @@
 		}
 
 		// Parse JSON body to array
-		public static function getResponseJson($sResponse)
+		public static function getResponseJson(string $sResponse)
 		{
 			if($aResponse = self::splitResponse($sResponse));
 			{
@@ -468,7 +468,7 @@
 		}
 
 		// Fetch a file/image and store it
-		public static function scrape($sRequestUrl, $sFilePath, $aRequestData = false, $aRequestSettings = [])
+		public static function scrape(string $sRequestUrl, string $sFilePath, array|false $aRequestData = false, array $aRequestSettings = [])
 		{
 			$sScrapeKey = ((defined('SCRAPE_API_KEY') && SCRAPE_API_KEY) ? SCRAPE_API_KEY : '68c3fc47fa471d09e0e64cfc');
 			$sScrapeUrl = 'https://api.scrapingdog.com/scrape?api_key=' . clsString::escapeUrl($sScrapeKey) . '&url=' . clsString::escapeUrl($sRequestUrl) . '&dynamic=false' . (empty($aRequestSettings['stealth']) ? '' : '&stealth_mode=true');
@@ -480,7 +480,7 @@
 		}
 
 		// Split response in a header/body part
-		public static function splitResponse($sResponse)
+		public static function splitResponse(string $sResponse)
 		{
 			$aResponse = [];
 			$aHeaders = [];

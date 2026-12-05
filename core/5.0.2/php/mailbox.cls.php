@@ -14,7 +14,7 @@
 
 		// For IMAP, use hostname: mail.server.com:143
 		// For POP3, use hostname: mail.server.com:110/pop3 or mail.server.com:587/pop3 or
-		public function __construct($sHostname, $sUsername, $sPassword)
+		public function __construct(string $sHostname, string $sUsername, string $sPassword)
 		{
 			// $this->connect('{' . $sHostname . '}INBOX', $sUsername, $sPassword, OP_READONLY);
 			$this->connect('{' . $sHostname . '}', $sUsername, $sPassword);
@@ -25,7 +25,7 @@
 			}
 		}
 
-		public function connect($sHostname, $sUsername, $sPassword)
+		public function connect(string $sHostname, string $sUsername, string $sPassword)
 		{
 			if(!$this->oConnection)
 			{
@@ -69,7 +69,7 @@ echo "<br>\n" . 'DEBUG: ' . __FILE__ . ' : ' . __LINE__ . "<br>\n";
 			return $iCount;
 		}
 
-		public function getEmail($iEmailIndex)
+		public function getEmail(int $iEmailIndex)
 		{
 			$oMailHeader = imap_header($this->oConnection, $iEmailIndex);
 			$oMailBody = imap_fetchstructure($this->oConnection, $iEmailIndex);
@@ -101,7 +101,7 @@ echo "<br>\n" . 'DEBUG: ' . __FILE__ . ' : ' . __LINE__ . "<br>\n";
 			return $aEmailData;
 		}
 
-		public function _getEmailData(&$aEmailData, $iEmailIndex, $oPart, $sPartNumber)
+		public function _getEmailData(array &$aEmailData, int $iEmailIndex, object $oPart, string $sPartNumber)
 		{
 			// DECODE DATA
 			$sData = ($sPartNumber ? imap_fetchbody($this->oConnection, $iEmailIndex, $sPartNumber) : imap_body($this->oConnection, $iEmailIndex));

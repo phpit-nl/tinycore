@@ -28,7 +28,7 @@
 		protected $oConnection = null;
 		protected $sRemotePath = null;
 
-		public static function addSlash($sPath)
+		public static function addSlash(string $sPath)
 		{
 			if(!in_array(substr($sPath, -1, 1), ['\\', '/', '']))
 			{
@@ -38,7 +38,7 @@
 			return $sPath;
 		}
 
-		public function connect($sHostname, $sUsername = false, $sPassword = false, $iPortNumber = false, $bPassiveMode = false, $bIgnoreError = false)
+		public function connect(string $sHostname, string|false $sUsername = false, string|false $sPassword = false, int|false $iPortNumber = false, bool $bPassiveMode = false, bool $bIgnoreError = false)
 		{
 			$aHostname = parse_url($sHostname);
 
@@ -99,7 +99,7 @@
 		}
 
 		// Create a new file
-		public function createFile($sRemotePath, $sData = '', $iFileChmod = 0644, $iFolderChmod = 0755)
+		public function createFile(string $sRemotePath, string $sData = '', int $iFileChmod = 0644, int $iFolderChmod = 0755)
 		{
 			if($this->oConnection === false)
 			{
@@ -128,7 +128,7 @@
 		}
 
 		// Create a new folder
-		public function createFolder($sRemotePath, $iChmod = 0755)
+		public function createFolder(string $sRemotePath, int|false $iChmod = 0755)
 		{
 			if($this->oConnection === false)
 			{
@@ -180,17 +180,17 @@
 			return $bResult;
 		}
 
-		public function deleteFile($sRemotePath)
+		public function deleteFile(string $sRemotePath)
 		{
 			return self::removeFile($sRemotePath);
 		}
 
-		public function deleteFolder($sRemotePath)
+		public function deleteFolder(string $sRemotePath)
 		{
 			return self::removeFolder($sRemotePath);
 		}
 
-		public static function deleteSlash($sPath)
+		public static function deleteSlash(string $sPath)
 		{
 			return self::removeSlash($sPath);
 		}
@@ -210,7 +210,7 @@
 			return true;
 		}
 
-		public function downloadFile($sRemotePath, $sLocalPath)
+		public function downloadFile(string $sRemotePath, string $sLocalPath)
 		{
 			if($this->oConnection === false)
 			{
@@ -242,7 +242,7 @@
 			return $bResult;
 		}
 
-		public function downloadFolder($sRemotePath, $sLocalPath, $iTimestamp = false, $_bInit = true)
+		public function downloadFolder(string $sRemotePath, string $sLocalPath, int|false $iTimestamp = false, $_bInit = true)
 		{
 			if($_bInit)
 			{
@@ -280,7 +280,7 @@
 		}
 
 		// Parse string 'rwxrwxrwx' to integer '511' (Octaal: 0777).
-		public static function getChmod($sChmod)
+		public static function getChmod(string $sChmod)
 		{
 			$a = str_split($sChmod, 1);
 			$aChmod = [0, 0, 0];
@@ -334,7 +334,7 @@
 		}
 
 		// Retrieve all files & folders at given $sRemotePath
-		public function getFilesAndFolders($sRemotePath = '', $bExtended = false)
+		public function getFilesAndFolders(string $sRemotePath = '', bool $bExtended = false)
 		{
 			if(!$this->oConnection)
 			{
@@ -398,7 +398,7 @@
 		}
 
 		// Retrieve all files at given $sRemotePath
-		public function getFiles($sRemotePath, $bExtended = false)
+		public function getFiles(string $sRemotePath, array|bool $bExtended = false)
 		{
 			if(!$this->oConnection)
 			{
@@ -443,7 +443,7 @@
 		}
 
 		// Retrieve all folders at given $sRemotePath
-		public function getFolders($sRemotePath, $bExtended = false)
+		public function getFolders(string $sRemotePath, bool $bExtended = false)
 		{
 			if(!$this->oConnection)
 			{
@@ -497,7 +497,7 @@
 			return ftp_pwd($this->oConnection);
 		}
 
-		public function isFile($sRemotePath)
+		public function isFile(string $sRemotePath)
 		{
 			if($this->oConnection === false)
 			{
@@ -520,7 +520,7 @@
 			return false;
 		}
 
-		public function isFolder($sRemotePath)
+		public function isFolder(string $sRemotePath)
 		{
 			if($this->oConnection === false)
 			{
@@ -535,7 +535,7 @@
 			return false;
 		}
 
-		public function removeFile($sRemotePath)
+		public function removeFile(string $sRemotePath)
 		{
 			if($this->oConnection === false)
 			{
@@ -548,7 +548,7 @@
 			return ftp_delete($this->oConnection, $sRemotePath);
 		}
 
-		public function removeFolder($sRemotePath)
+		public function removeFolder(string $sRemotePath)
 		{
 			if($this->oConnection === false)
 			{
@@ -570,7 +570,7 @@
 			return ftp_rmdir($this->oConnection, $sRemotePath);
 		}
 
-		public static function removeSlash($sPath)
+		public static function removeSlash(string $sPath)
 		{
 			if(in_array(substr($sPath, -1, 1), ['\\', '/']))
 			{
@@ -580,7 +580,7 @@
 			return $sPath;
 		}
 
-		public function setRemotePath($sRemotePath)
+		public function setRemotePath(string $sRemotePath)
 		{
 			if($this->oConnection === false)
 			{
@@ -591,7 +591,7 @@
 		}
 
 		// Upload a file
-		public function uploadFile($sLocalPath, $sRemotePath = '', $iFileChmod = 0644, $iFolderChmod = 0755)
+		public function uploadFile(string $sLocalPath, ?string $sRemotePath = '', int $iFileChmod = 0644, int $iFolderChmod = 0755)
 		{
 			if($this->oConnection === false)
 			{
@@ -638,7 +638,7 @@
 			return $bResult;
 		}
 
-		public function uploadFolder($sLocalPath, $sRemotePath, $iFileChmod = 0644, $iFolderChmod = 0755, $iTimestamp = false, $_bInit = true)
+		public function uploadFolder(string $sLocalPath, ?string $sRemotePath, int $iFileChmod = 0644, int $iFolderChmod = 0755, int|false $iTimestamp = false, $_bInit = true)
 		{
 			if(empty($sRemotePath))
 			{
@@ -685,12 +685,12 @@
 			}
 		}
 
-		public function setChmod($sRemotePath, $iChmod)
+		public function setChmod(string $sRemotePath, int $iChmod)
 		{
 			ftp_chdir($this->oConnection, $iChmod, $sRemotePath);
 		}
 
-		public static function test($sHostname, $sUsername = false, $sPassword = false)
+		public static function test(string $sHostname, string|false $sUsername = false, string|false $sPassword = false)
 		{
 			if($oConnection = @ftp_connect($sHostname))
 			{

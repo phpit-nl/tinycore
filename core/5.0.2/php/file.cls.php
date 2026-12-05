@@ -2,7 +2,7 @@
 
 	class clsFile
 	{
-		public static function addCode($sFile, $sCode = false)
+		public static function addCode(string $sFile, string|false|null $sCode = false)
 		{
 			$bRandomCode = false;
 
@@ -52,7 +52,7 @@
 			}
 		}
 
-		public static function append($sFilePath, $sData = '')
+		public static function append(string $sFilePath, string $sData = '')
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 			clsFolder::create(self::getFolder($sFilePath));
@@ -68,7 +68,7 @@
 			return false;
 		}
 
-		public static function copy($sSourcePath, $sDestinationPath)
+		public static function copy(string $sSourcePath, string $sDestinationPath)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourcePath);
 			$sDestinationPath = self::getAbsolutePath($sDestinationPath);
@@ -83,7 +83,7 @@
 			return false;
 		}
 
-		public static function delete($sFilePath)
+		public static function delete(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -98,12 +98,12 @@
 			return false;
 		}
 
-		public static function download($sRemoteUrl, $sFilePath = false, $bDebug = false)
+		public static function download(string $sRemoteUrl, string|false $sFilePath = false, bool $bDebug = false)
 		{
 			return clsHttp::download($sRemoteUrl, $sFilePath, false, ['debug' => $bDebug]);
 		}
 
-		public static function escapeName($sFileName, $bAllowSpaces = false)
+		public static function escapeName(array|string $sFileName, bool $bAllowSpaces = false)
 		{
 			$sFileName = clsString::replaceAccents($sFileName, true);
 			$sFileName = preg_replace('/([^a-zA-Z0-9\-_\.' . ($bAllowSpaces ? ' ' : '') . ']+)/', '-', $sFileName);
@@ -130,7 +130,7 @@
 		}
 
 		// Translate relative path to absolute path (autodetect local/app/core/root)
-		public static function getAbsolutePath($sRelativePath, $bVerifyPath = false)
+		public static function getAbsolutePath(mixed $sRelativePath, bool $bVerifyPath = false)
 		{
 			$sAbsolutePath = false;
 
@@ -217,7 +217,7 @@
 			return false;
 		}
 
-		public static function getData($sFilePath)
+		public static function getData(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -229,13 +229,13 @@
 			return '';
 		}
 
-		public static function getEtag($sFilePath)
+		public static function getEtag(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 			return md5($sFilePath);
 		}
 
-		public static function getExtension($sFilePath, $bLowerCase = true)
+		public static function getExtension(string $sFilePath, bool $bLowerCase = true)
 		{
 			$sExtension = '';
 
@@ -263,7 +263,7 @@
 			return $sExtension;
 		}
 
-		public static function getFolder($sFilePath)
+		public static function getFolder(string $sFilePath)
 		{
 			if($iOffset = strrpos($sFilePath, '/'))
 			{
@@ -281,7 +281,7 @@
 			// return clsString::getLength($sFilePath) - clsString::getLength(self::getName($sFilePath)) - 1);
 		}
 
-		public static function getFolderName($sFilePath)
+		public static function getFolderName(string $sFilePath)
 		{
 			$aFilePath = explode('/', str_replace('\\', '/', $sFilePath));
 
@@ -290,7 +290,7 @@
 		}
 
 		// Find absolute path to include
-		public static function getIncludePath($sAbsolutePath)
+		public static function getIncludePath(mixed $sAbsolutePath)
 		{
 			if(is_string($sAbsolutePath) && clsString::getLength($sAbsolutePath) && (clsString::getOffset($sAbsolutePath, './') === false) && (clsString::getOffset($sAbsolutePath, '.\\') === false))
 			{
@@ -325,7 +325,7 @@
 			clsDebug::quit('File not found: ' . $sAbsolutePath, __FILE__, __LINE__);
 		}
 
-		public static function getLabel($sFilePath)
+		public static function getLabel(array|string $sFilePath)
 		{
 			$sFileName = self::getName($sFilePath, true);
 
@@ -349,7 +349,7 @@
 			return $sFileName;
 		}
 
-		public static function getMime($sFilePath, $bForceAttachment = false)
+		public static function getMime(string $sFilePath, bool $bForceAttachment = false)
 		{
 			$sExtension = self::getExtension($sFilePath);
 			$sMime = 'application/octet-stream';
@@ -419,7 +419,7 @@
 			return $sMime;
 		}
 
-		public static function getHash($sFilePath)
+		public static function getHash(string $sFilePath)
 		{
 			if($sName = self::getName($sFilePath))
 			{
@@ -440,12 +440,12 @@
 			return '';
 		}
 
-		public static function getMask($sFilePath)
+		public static function getMask(string $sFilePath)
 		{
 			return self::getName($sFilePath, false, true);
 		}
 
-		public static function getName($sFilePath, $bRemoveExtension = false, $bRemoveHash = false)
+		public static function getName(array|string $sFilePath, bool $bRemoveExtension = false, bool $bRemoveHash = false)
 		{
 			if(($iOffset = clsString::getOffset($sFilePath, '?')) !== false)
 			{
@@ -498,7 +498,7 @@
 		}
 
 		// Translate absolute path to relative path (autodetect core/local)
-		public static function getRelativePath($sAbsolutePath, $bVerifyPath = false, $bSlashLeft = false)
+		public static function getRelativePath(mixed $sAbsolutePath, bool $bVerifyPath = false, bool $bSlashLeft = false)
 		{
 			$sRelativePath = false;
 
@@ -555,7 +555,7 @@
 			return $sRelativePath;
 		}
 
-		public static function getSize($sFilePath, $sUnit = false, $iDecimals = 3)
+		public static function getSize(string $sFilePath, string|false $sUnit = false, int $iDecimals = 3)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -599,7 +599,7 @@
 			return 0;
 		}
 
-		public static function getSvgData($sFilePath)
+		public static function getSvgData(string $sFilePath)
 		{
 			$sSvgData = clsFile::read($sFilePath);
 
@@ -670,7 +670,7 @@
 			}
 		}
 
-		public static function getTemp($sPrefix = false)
+		public static function getTemp(string|false $sPrefix = false)
 		{
 			if(is_dir(TEMP_PATH . '/temp') && is_writable(TEMP_PATH . '/temp'))
 			{
@@ -695,7 +695,7 @@
 			return tempnam(sys_get_temp_dir(), $sPrefix);
 		}
 
-		public static function getTime($sFilePath, $sDateFormat = false)
+		public static function getTime(string $sFilePath, string|false $sDateFormat = false)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -709,7 +709,7 @@
 			}
 		}
 
-		public static function getTitle($sFilePath)
+		public static function getTitle(array|string $sFilePath)
 		{
 			$sFileName = self::getName($sFilePath, true);
 			$sFileTitle = clsString::replace('_', ' ', $sFileName);
@@ -729,7 +729,7 @@
 			return $sFileTitle;
 		}
 
-		public static function getType($sFilePath)
+		public static function getType(string $sFilePath)
 		{
 			if(clsSyntax::isAudioFile($sFilePath))
 			{
@@ -759,7 +759,7 @@
 			return 'unknown';
 		}
 
-		public static function hasExtension($sFile)
+		public static function hasExtension(mixed $sFile)
 		{
 			if($sFile && is_string($sFile))
 			{
@@ -777,19 +777,19 @@
 		}
 
 		// See if file is placed in core
-		public static function isCore($sRelativePath)
+		public static function isCore(string $sRelativePath)
 		{
 			$sRelativePath = clsString::setLeftSlash($sRelativePath, true);
 			return is_file(CORE_PATH . $sRelativePath);
 		}
 
 		// See if file exists in local or static
-		public static function isCoreOrLocal($sRelativePath)
+		public static function isCoreOrLocal(string $sRelativePath)
 		{
 			return (self::isCore($sRelativePath) || self::isLocal($sRelativePath));
 		}
 
-		public static function isHardware($sFilePath, $sHardware = false)
+		public static function isHardware(string $sFilePath, string|false $sHardware = false)
 		{
 			$aAllHardware = ['computer', 'phone', 'tablet'];
 
@@ -819,7 +819,7 @@
 			return true;
 		}
 
-		public static function isHidden($sFilePath)
+		public static function isHidden(string $sFilePath)
 		{
 			$sFileName = self::getName($sFilePath);
 			$sFirstChar = clsString::getSubstring($sFileName, 0, 1);
@@ -828,19 +828,19 @@
 		}
 
 		// See if file is placed local
-		public static function isLocal($sRelativePath)
+		public static function isLocal(string $sRelativePath)
 		{
 			$sRelativePath = clsString::setLeftSlash($sRelativePath, true);
 			return LOCAL_PATH && is_file(LOCAL_PATH . $sRelativePath);
 		}
 
 		// See if file exists in local or static
-		public static function isLocalOrCore($sRelativePath)
+		public static function isLocalOrCore(string $sRelativePath)
 		{
 			return (self::isLocal($sRelativePath) || self::isCore($sRelativePath));
 		}
 
-		public static function isPlatform($sFilePath, $sPlatform)
+		public static function isPlatform(string $sFilePath, string $sPlatform)
 		{
 			if(clsString::getOffset($sFilePath, '.' . $sPlatform . '.') !== false)
 			{
@@ -863,7 +863,7 @@
 			return true;
 		}
 
-		public static function isReadable($sFilePath)
+		public static function isReadable(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -875,7 +875,7 @@
 			return false;
 		}
 
-		public static function isResizable($sFilePath)
+		public static function isResizable(string $sFilePath)
 		{
 			if($sExtension = self::getExtension($sFilePath))
 			{
@@ -885,7 +885,7 @@
 			return false;
 		}
 
-		public static function isWritable($sFilePath)
+		public static function isWritable(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -899,7 +899,7 @@
 
 		// Load a PHP file, providing upto 10 arguments, without the worry of overwriting existing variables
 		// Output is received via a 'return [any string]', or caught via 'output buffering' (ob) functions
-		public static function load($sFilePath, $_____aParams = [])
+		public static function load(string $sFilePath, $_____aParams = [])
 		{
 			$_____sFilePath = self::getAbsolutePath($sFilePath, true);
 			$_____sFileData = '';
@@ -1004,7 +1004,7 @@
 			return $_____sFileData;
 		}
 
-		public static function move($sSourcePath, $sDestinationPath)
+		public static function move(string $sSourcePath, string $sDestinationPath)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourcePath);
 			$sDestinationPath = self::getAbsolutePath($sDestinationPath);
@@ -1020,7 +1020,7 @@
 			return false;
 		}
 
-		public static function output($sFilePath, $sFileMask = false, $bForceDownload = false, $bCache = false, $bGzip = null)
+		public static function output(string $sFilePath, string|false|null $sFileMask = false, bool $bForceDownload = false, bool $bCache = false, ?bool $bGzip = null)
 		{
 			// Files to display inline
 			$aInlineFiles = explode('|', FILE_EXTENSIONS_INLINE);
@@ -1142,7 +1142,7 @@
 			exit;
 		}
 
-		public static function parseLines($sFilePath, $sParseFunction)
+		public static function parseLines(string $sFilePath, string $sParseFunction)
 		{
 			$iLineCount = 0;
 
@@ -1164,7 +1164,7 @@
 			return $iLineCount;
 		}
 
-		public static function read($sFilePath)
+		public static function read(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 
@@ -1176,7 +1176,7 @@
 			return '';
 		}
 
-		public static function removeExtension($sFile)
+		public static function removeExtension(mixed $sFile)
 		{
 			if($sFile && is_string($sFile))
 			{
@@ -1197,18 +1197,18 @@
 			return $sFile;
 		}
 
-		public static function scrape($sRemoteUrl, $sFilePath = false, $bDebug = false)
+		public static function scrape(string $sRemoteUrl, string|false $sFilePath = false, bool $bDebug = false)
 		{
 			return clsHttp::scrape($sRemoteUrl, $sFilePath, false, ['debug' => $bDebug]);
 		}
 
-		public static function setHash($sFile, $sHash = false)
+		public static function setHash(string $sFile, string|false $sHash = false)
 		{
 			return self::setCode($sFile, $sHash);
 		}
 
 		// Manage lockfile
-		public static function setLock($sFilePath, $iTimestamp = false)
+		public static function setLock(string $sFilePath, int|false $iTimestamp = false)
 		{
 			if(($iTimestamp === false) || ($iTimestamp <= 0))
 			{
@@ -1240,7 +1240,7 @@
 			return false;
 		}
 
-		public static function startsWith($sFilePath, $sRootPath)
+		public static function startsWith(string $sFilePath, string $sRootPath)
 		{
 			$sFilePath = clsString::replace('\\', '/', $sFilePath);
 			$sRootPath = clsString::replace('\\', '/', $sRootPath);
@@ -1248,7 +1248,7 @@
 			return clsString::startsWith($sFilePath, $sRootPath);
 		}
 
-		public static function toZip($sSourcePath, $sDestinationPath, $sZipPath = '')
+		public static function toZip(array|string $sSourcePath, string $sDestinationPath, string $sZipPath = '')
 		{
 			if(is_array($sSourcePath))
 			{
@@ -1339,7 +1339,7 @@
 			return true;
 		}
 
-		public static function truncate($sFilePath)
+		public static function truncate(string $sFilePath)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 			return self::write($sFilePath, '');
@@ -1347,7 +1347,7 @@
 
 		// Unzip a ZIP archive
 		// Use $aEntryPaths to unzip specific files and folders from the archive file.
-		public static function unzip($sSourceFile, $sDestinationPath, $bCreateZipFolder = false, $aEntryPaths = false, $bOverrideFiles = true)
+		public static function unzip(string $sSourceFile, string $sDestinationPath, bool $bCreateZipFolder = false, array|false $aEntryPaths = false, bool $bOverrideFiles = true)
 		{
 			// See if source is a valid .ZIP file
 			if(!is_file($sSourceFile))
@@ -1478,7 +1478,7 @@
 			return $sDestinationPath;
 		}
 
-		public static function _unzip_createFolders($sFolderPath)
+		public static function _unzip_createFolders(string $sFolderPath)
 		{
 			if(!is_dir($sFolderPath))
 			{
@@ -1521,7 +1521,7 @@
 			return true;
 		}
 
-		public static function useFile($sFilePath, $iTimestamp = false, $iMinBytes = 0)
+		public static function useFile(string $sFilePath, int|false $iTimestamp = false, int $iMinBytes = 0)
 		{
 			if(is_file($sFilePath)) // See if file exists
 			{
@@ -1542,7 +1542,7 @@
 			return false;
 		}
 
-		public static function write($sFilePath, $sData)
+		public static function write(string $sFilePath, string $sData)
 		{
 			$sFilePath = self::getAbsolutePath($sFilePath);
 			clsFolder::create(self::getFolder($sFilePath));

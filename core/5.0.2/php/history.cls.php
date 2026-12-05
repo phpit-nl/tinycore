@@ -2,7 +2,7 @@
 
 	class clsHistory
 	{
-		public static function addUrl($sUrl, $sCode = null)
+		public static function addUrl(string $sUrl, ?string $sCode = null)
 		{
 			if(empty($_SESSION['history']))
 			{
@@ -12,7 +12,7 @@
 			$_SESSION['history'][] = ['code' => $sCode, 'url' => $sUrl];
 		}
 
-		public static function getUrl($sCode = 0)
+		public static function getUrl(string|int $sCode = 0)
 		{
 			$aUrl = null;
 

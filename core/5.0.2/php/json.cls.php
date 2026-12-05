@@ -7,7 +7,7 @@
 		protected static $iHttpStatus = null;
 
 		// Cleanup ASCII control chars
-		public static function cleanupAscii($sString)
+		public static function cleanupAscii(string $sString)
 		{
 			$aControlCharacters = [chr(0), chr(1), chr(2), chr(3), chr(4), chr(5), chr(6), chr(7), chr(8), chr(10), chr(12), chr(14), chr(15), chr(16), chr(17), chr(18), chr(19), chr(20), chr(21), chr(22), chr(23), chr(24), chr(25), chr(26), chr(27), chr(28), chr(29), chr(30), chr(31)];
 
@@ -20,7 +20,7 @@
 			$iNumberFormat = 1		Force numeric values to be JSON'ed as a number (cast '123.45' to 123.45)
 			$iNumberFormat = 2		Force numeric values to be JSON'ed as a string (cast 123.45 to '123.45')
 		*/
-		public static function encode($mData, $iNumberFormat = 0, $bEscapeSlash = true)
+		public static function encode($mData, int $iNumberFormat = 0, bool $bEscapeSlash = true)
 		{
 			// return json_encode($sString, true);
 
@@ -140,7 +140,7 @@
 			return $s;
 		}
 
-		public static function decode($sString)
+		public static function decode(array|string $sString)
 		{
 			if(is_array($sString))
 			{
@@ -191,7 +191,7 @@
 			return [];
 		}
 
-		public static function _decode_array(&$sString)
+		public static function _decode_array(string &$sString)
 		{
 			$sString = trim($sString);
 
@@ -247,7 +247,7 @@
 			return $aValue;
 		}
 
-		public static function _decode_number(&$sString)
+		public static function _decode_number(string &$sString)
 		{
 			$sString = trim($sString);
 
@@ -299,7 +299,7 @@
 			}
 		}
 
-		public static function _decode_object(&$sString)
+		public static function _decode_object(string &$sString)
 		{
 			$sString = trim($sString);
 
@@ -417,7 +417,7 @@
 			return $aValue;
 		}
 
-		public static function _decode_string(&$sString)
+		public static function _decode_string(string &$sString)
 		{
 			$sValue = '';
 
@@ -448,7 +448,7 @@
 			return str_replace(['\\\\', '\\"', '\\/', '\\b', '\\f', '\\n', '\\r', '\\t'], ['\\', '"', "/", "\b", "\f", "\n", "\r", "\t"], $sValue);
 		}
 
-		public static function getPOST($bOverridePOST = false)
+		public static function getPOST(bool $bOverridePOST = false)
 		{
 			$aInput = [];
 
@@ -477,7 +477,7 @@
 			return $aInput;
 		}
 
-		public static function loadFile($sFile)
+		public static function loadFile(string $sFile)
 		{
 			if(file_exists($sFile) && is_file($sFile))
 			{
@@ -491,13 +491,13 @@
 		}
 
 		// Set error & quit
-		public static function quit($aJson, $sCode = null, $sDescription = null, $sFile = null, $iLine = null)
+		public static function quit(array|string $aJson, string|int|null $sCode = null, ?string $sDescription = null, ?string $sFile = null, ?int $iLine = null)
 		{
 			$aJson['status'] = ['code' => $sCode, 'description' => $sDescription, 'error' => true, 'file' => $sFile, 'http' => (is_int($sCode) ? $sCode : null), 'line' => $iLine];
 			clsJson::output($aJson);
 		}
 
-		public static function saveFile($sFile, $aData = [])
+		public static function saveFile(string $sFile, array $aData = [])
 		{
 			$sString = static::encode($aData);
 
@@ -510,13 +510,13 @@
 			return false;
 		}
 
-		public static function setData($aJson)
+		public static function setData(array $aJson)
 		{
 			static::$aData = array_merge_recursive(static::$aData, $aJson);
 		}
 
 		// Set error handling
-		public static function setError($aJson, $sCode = null, $sDescription = null, $sFile = null, $iLine = null)
+		public static function setError(mixed $aJson, string|int|null $sCode = null, ?string $sDescription = null, ?string $sFile = null, ?int $iLine = null)
 		{
 			if(!is_array($aJson))
 			{
@@ -527,17 +527,17 @@
 			return $aJson;
 		}
 
-		public static function setHttpStatus($iHttpStatus)
+		public static function setHttpStatus(int $iHttpStatus)
 		{
 			static::$iHttpStatus = $iHttpStatus;
 		}
 
-		public static function toArray($sString)
+		public static function toArray(array|string $sString)
 		{
 			return static::decode($sString);
 		}
 
-		public static function toCsvstring($xJson, $sSeperator = ', ')
+		public static function toCsvstring($xJson, string $sSeperator = ', ')
 		{
 			$aJson = static::decode($xJson);
 			$sCsvstring = '';
@@ -567,7 +567,7 @@
 			Output a JSON array to screen.
 			Add's signature when required.
 		*/
-		public static function output($aJsonData, $sApiUser = false, $sApiPassword = false, $bDebug = null)
+		public static function output(array|string $aJsonData, string|false $sApiUser = false, string|false $sApiPassword = false, ?bool $bDebug = null)
 		{
 			$sClientIp = (empty($_SERVER['REMOTE_ADDR']) ? '' : $_SERVER['REMOTE_ADDR']);
 			$sServerIp = (empty($_SERVER['SERVER_ADDR']) ? '' : $_SERVER['SERVER_ADDR']);
@@ -731,7 +731,7 @@
 		/*
 			Calculates signature for JSON data.
 		*/
-		public static function signData($aJsonData, $sApiUser = false, $sApiPassword = false)
+		public static function signData(array $aJsonData, string|false $sApiUser = false, string|false $sApiPassword = false)
 		{
 			$iNow = (defined('TIMESTAMP_NOW') ? TIMESTAMP_NOW : time());
 
@@ -808,7 +808,7 @@
 		/*
 			Verify JSON request data with given user/password (send from client to server)
 		*/
-		public static function verifyRequest($aJsonData, $sApiUser, $sApiPassword, $bSendOutput = false, $bDebug = false)
+		public static function verifyRequest(array $aJsonData, string $sApiUser, string $sApiPassword, bool $bSendOutput = false, bool $bDebug = false)
 		{
 			$iNow = (defined('TIMESTAMP_NOW') ? TIMESTAMP_NOW : time());
 
@@ -895,7 +895,7 @@
 		/*
 			Verify JSON response data with given user/password (send from server to client)
 		*/
-		public static function verifyResponse($aJsonData, $sApiUser, $sApiPassword, $bDebug = false)
+		public static function verifyResponse(array $aJsonData, string $sApiUser, string $sApiPassword, bool $bDebug = false)
 		{
 			$iNow = (defined('TIMESTAMP_NOW') ? TIMESTAMP_NOW : time());
 
@@ -960,7 +960,7 @@
 
 
 
-		public static function getRelativePath($sAbsolutePath)
+		public static function getRelativePath(string $sAbsolutePath)
 		{
 			if(defined('ROOT_PATH') && $sAbsolutePath)
 			{
@@ -970,7 +970,7 @@
 			return $sAbsolutePath;
 		}
 
-		public static function getToken($aBody, $sSecret, $iExpire = 3600)
+		public static function getToken(array $aBody, string $sSecret, int $iExpire = 3600)
 		{
 			$aHeader = [
 				'alg' => 'sha512',
@@ -985,7 +985,7 @@
 			return $sJWT;
 		}
 
-		public static function query($sQuery, $sFile = null, $iLine = null)
+		public static function query(string|false $sQuery, ?string $sFile = null, ?int $iLine = null)
 		{
 			if($sQuery === false)
 			{
@@ -1001,7 +1001,7 @@
 			}
 		}
 
-		public static function validateToken($sToken, $sSecret)
+		public static function validateToken(mixed $sToken, string $sSecret)
 		{
 			if(is_array($sToken)) // Treat as post data
 			{
@@ -1047,7 +1047,7 @@
 			return null;
 		}
 
-		public static function sortKeys($aArray)
+		public static function sortKeys(array $aArray)
 		{
 			ksort($aArray);
 
@@ -1062,31 +1062,31 @@
 			return $aArray;
 		}
 
-		public static function delete($sRequestUrl, $aRequestData, $aRequestSettings = [])
+		public static function delete(string $sRequestUrl, array $aRequestData, array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'DELETE';
 			return clsHttp::json($sRequestUrl, ($aRequestData ? clsJson::encode($aRequestData) : false), $aRequestSettings);
 		}
 
-		public static function get($sRequestUrl, $aRequestData = false, $aRequestSettings = [])
+		public static function get(array|string $sRequestUrl, array|bool $aRequestData = false, array|true $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = ($aRequestData ? 'POST' : 'GET');
 			return clsHttp::json($sRequestUrl, ($aRequestData ? clsJson::encode($aRequestData) : false), $aRequestSettings);
 		}
 
-		public static function patch($sRequestUrl, $aRequestData = [], $aRequestSettings = [])
+		public static function patch(string $sRequestUrl, array $aRequestData = [], array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'PATCH';
 			return clsHttp::json($sRequestUrl, ($aRequestData ? clsJson::encode($aRequestData) : false), $aRequestSettings);
 		}
 
-		public static function post($sRequestUrl, $aRequestData = [], $aRequestSettings = [])
+		public static function post(string $sRequestUrl, array $aRequestData = [], array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'POST';
 			return clsHttp::json($sRequestUrl, ($aRequestData ? clsJson::encode($aRequestData) : false), $aRequestSettings);
 		}
 
-		public static function put($sRequestUrl, $aRequestData = [], $aRequestSettings = [])
+		public static function put(string $sRequestUrl, array $aRequestData = [], array $aRequestSettings = [])
 		{
 			$aRequestSettings['method'] = 'PUT';
 			return clsHttp::json($sRequestUrl, ($aRequestData ? clsJson::encode($aRequestData) : false), $aRequestSettings);

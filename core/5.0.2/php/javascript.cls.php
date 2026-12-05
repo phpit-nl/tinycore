@@ -2,7 +2,7 @@
 
 	class clsJavascript
 	{
-		public static function getDialog($aDialogOptions, $bEscapeHtml = false)
+		public static function getDialog(array $aDialogOptions, bool $bEscapeHtml = false)
 		{
 			$sDialogOptions = json_encode($aDialogOptions, JSON_UNESCAPED_UNICODE);
 
@@ -14,7 +14,7 @@
 			return 'JS_DIALOG.add(' . $sDialogOptions . ');';
 		}
 
-		public static function optimize($sData)
+		public static function optimize(string $sData)
 		{
 			if($sData)
 			{
@@ -60,7 +60,7 @@
 			return trim($sData);
 		}
 
-		public static function toLine($sData)
+		public static function toLine(array|string $sData)
 		{
 			if(is_array($sData))
 			{
@@ -105,7 +105,7 @@
 			return $sScript;
 		}
 
-		public static function loadFile($sPath, $bDebugInfo = false)
+		public static function loadFile(string $sPath, bool $bDebugInfo = false)
 		{
 			$sData = '';
 

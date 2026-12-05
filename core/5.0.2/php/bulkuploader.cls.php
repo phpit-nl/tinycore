@@ -2,7 +2,7 @@
 
 	class clsBulkuploader
 	{
-		public static function getHtml($sFieldName = 'bulkuploader')
+		public static function getHtml(string $sFieldName = 'bulkuploader')
 		{
 			// <form method="post" action="upload.php" enctype="multipart/form-data" novalidate="novalidate" class="bulkuploader-form" name="bulkuploader">
 			$sFieldId = clsString::toSlug($sFieldName);
@@ -30,7 +30,7 @@
 			return $sHtml;
 		}
 
-		public static function getForm($sFieldName = 'bulkuploader', $sFormName = 'bulkuploader', $sFormUrl = '', $aParams = [])
+		public static function getForm(string $sFieldName = 'bulkuploader', string $sFormName = 'bulkuploader', string $sFormUrl = '', array $aParams = [])
 		{
 			$sFieldId = clsString::toSlug($sFieldName);
 

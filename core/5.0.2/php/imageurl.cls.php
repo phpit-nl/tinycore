@@ -2,13 +2,13 @@
 
 	class clsImageUrl
 	{
-		public static function getAbsolutePath($sImagePath)
+		public static function getAbsolutePath(string $sImagePath)
 		{
 			return clsUrl::getAbsolutePath($sImagePath);
 		}
 
 		// Creates an image that fully covers the given ratio
-		public static function getCoverByRatio($sSourceUrl, $sTargetUrl = false, $sTargetRatio = '4x3', $iTargetQuality = 90)
+		public static function getCoverByRatio(string $sSourceUrl, string|false $sTargetUrl = false, string $sTargetRatio = '4x3', int $iTargetQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -37,7 +37,7 @@
 		}
 
 		// Creates an image that fully covers the given size
-		public static function getCoverBySize($sSourceUrl, $sTargetUrl = false, $iTargetWidth = 0, $iTargetHeight = 0, $iTargetQuality = 90)
+		public static function getCoverBySize(string $sSourceUrl, string|false $sTargetUrl = false, int $iTargetWidth = 0, int $iTargetHeight = 0, int $iTargetQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -66,7 +66,7 @@
 		}
 
 		// Creates an image that contains the given ratio
-		public static function getContainByRatio($sSourceUrl, $sTargetUrl = false, $sTargetRatio = '4x3', $sTargetBackgroundColor = false, $iTargetQuality = 90)
+		public static function getContainByRatio(string $sSourceUrl, string|false $sTargetUrl = false, string $sTargetRatio = '4x3', string|false $sTargetBackgroundColor = false, int $iTargetQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -95,7 +95,7 @@
 		}
 
 		// Creates an image that contains the given size
-		public static function getContainBySize($sSourceUrl, $sTargetUrl = false, $iTargetWidth = 0, $iTargetHeight = 0, $sTargetBackgroundColor = false, $iTargetQuality = 90)
+		public static function getContainBySize(string $sSourceUrl, string|false $sTargetUrl = false, int $iTargetWidth = 0, int $iTargetHeight = 0, string|false $sTargetBackgroundColor = false, int $iTargetQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -123,25 +123,25 @@
 			return $sSourceUrl;
 		}
 
-		public static function getHeight($sSourceUrl, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getHeight(string $sSourceUrl, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			list($iWidth, $iHeight) = self::getWidthAndHeight($sSourceUrl, $iMaxWidth, $iMaxHeight);
 			return $iHeight;
 		}
 
 		// Calculate max width an height for given dimensions
-		public static function getMaxWidthAndHeight($iOriginalWidth, $iOriginalHeight, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getMaxWidthAndHeight(int $iOriginalWidth, int $iOriginalHeight, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			return clsImage::getMaxWidthAndHeight($iOriginalWidth, $iOriginalHeight, $iMaxWidth, $iMaxHeight);
 		}
 
-		public static function getRatio($sRatio)
+		public static function getRatio(string $sRatio)
 		{
 			return clsImage::getRatio($sRatio);
 		}
 
 		// Creates a resized image
-		public static function getResize($iImageWidth, $iImageHeight, $sImageBackground, $sSourceUrl, $iSourceTop, $iSourceLeft, $iSourceWidth, $iSourceHeight, $sTargetUrl, $iTargetTop, $iTargetLeft, $iTargetWidth, $iTargetHeight, $iImageQuality = 90)
+		public static function getResize(int $iImageWidth, int $iImageHeight, string $sImageBackground, string $sSourceUrl, int $iSourceTop, int $iSourceLeft, int $iSourceWidth, int $iSourceHeight, string $sTargetUrl, int $iTargetTop, int $iTargetLeft, int $iTargetWidth, int $iTargetHeight, int $iImageQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -170,7 +170,7 @@
 		}
 
 		// Resizes an image to fit iMaxWidth and iMaxHeight, but preserve original image ratio
-		public static function getResizeByMax($sSourceUrl, $sTargetUrl, $iMaxTargetWidth, $iMaxTargetHeight = false, $iTargetQuality = 90)
+		public static function getResizeByMax(string $sSourceUrl, string $sTargetUrl, int $iMaxTargetWidth, int|false $iMaxTargetHeight = false, int $iTargetQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -198,7 +198,7 @@
 			return $sSourceUrl;
 		}
 
-		public static function getRGB($sColor)
+		public static function getRGB(string $sColor)
 		{
 			if(preg_match('/^[#]{1,1}([0-9a-fA-F]){6,6}$/', $sColor))
 			{
@@ -209,7 +209,7 @@
 		}
 
 		// Resizes an image to fit iMaxWidth and iMaxHeight, ignores original image ratio
-		public static function getThumb($sSourceUrl, $sTargetUrl, $iTargetWidth, $iTargetHeight = false, $iTargetQuality = 90)
+		public static function getThumb(string $sSourceUrl, string $sTargetUrl, int $iTargetWidth, int|false $iTargetHeight = false, int $iTargetQuality = 90)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 
@@ -237,7 +237,7 @@
 			return $sSourceUrl;
 		}
 
-		public static function getTargetPath($sTargetUrl)
+		public static function getTargetPath(string $sTargetUrl)
 		{
 			if(clsString::startsWith($sTargetUrl, DATA_URL))
 			{
@@ -255,13 +255,13 @@
 		{
 		}
 
-		public static function getWidth($sImagePath, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getWidth(string $sImagePath, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			list($iWidth, $iHeight) = self::getWidthAndHeight($sImagePath, $iMaxWidth, $iMaxHeight);
 			return $iWidth;
 		}
 
-		public static function getWidthAndHeight($sImagePath, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getWidthAndHeight(string $sImagePath, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			$sSourcePath = self::getAbsolutePath($sSourceUrl);
 

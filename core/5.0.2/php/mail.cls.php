@@ -11,7 +11,7 @@
 		protected static $sError = null;
 
 		// Send HTML mail
-		public static function debug($sFromName, $sFromMail, $sToMail, $sSubject, $sMessage, $aFiles = false, $iPriority = 3, $sBounceMail = '', $aCC = [], $aBCC = [], $bReturnOutput = true)
+		public static function debug(string $sFromName, string $sFromMail, string $sToMail, string $sSubject, string $sMessage, array|false $aFiles = false, int $iPriority = 3, string $sBounceMail = '', array $aCC = [], array $aBCC = [], bool $bReturnOutput = true)
 		{
 			$aData = [];
 			$aData['MailFromName'] = $sFromName;
@@ -38,12 +38,12 @@
 			return true;
 		}
 
-		public static function escapeHtml($sString, $bStrict = false)
+		public static function escapeHtml(string $sString, bool $bStrict = false)
 		{
 			return clsString::escapeHtml($sString, $bStrict);
 		}
 
-		public static function getAccount($sEmail)
+		public static function getAccount(string $sEmail)
 		{
 			static::loadAccounts();
 
@@ -61,7 +61,7 @@
 			return array_keys(static::$aAccounts ?: []);
 		}
 
-		public static function getAccountOptions($sDomain = null, $aParams = [])
+		public static function getAccountOptions(?string $sDomain = null, array $aParams = [])
 		{
 			$aOptions = [];
 
@@ -87,7 +87,7 @@
 		}
 
 		// Check if a string contains common mail headers
-		public static function hasMailHeaders($sString)
+		public static function hasMailHeaders(string $sString)
 		{
 			if(preg_match('/cc:|bcc:|to:|from:|content-disposition:|content-style:|content-type:/i', $sString))
 			{
@@ -97,7 +97,7 @@
 			return false;
 		}
 
-		public static function loadAccounts($bRefresh = false)
+		public static function loadAccounts(bool $bRefresh = false)
 		{
 			if(is_null(static::$aAccounts) || $bRefresh)
 			{
@@ -122,7 +122,7 @@
 			}
 		}
 
-		public static function saveLog($sStatus, $sToMail, $sFromMail, $sSubject, $sMessage, $bHtml = false)
+		public static function saveLog(string $sStatus, string $sToMail, string $sFromMail, string $sSubject, string $sMessage, bool $bHtml = false)
 		{
 			$sLogFile = false;
 
@@ -171,7 +171,7 @@ SMTP SECURITY:  ' . $aAccount['protocol'];
 		}
 
 		// Send HTML mail
-		public static function sendHtml($sFromName, $sFromMail, $sToMail, $sSubject, $sMessage, $aFiles = false, $iPriority = 3, $sBounceMail = '', $aCC = [], $aBCC = [])
+		public static function sendHtml(string $sFromName, string $sFromMail, string $sToMail, string $sSubject, string $sMessage, array|false $aFiles = false, int $iPriority = 3, string $sBounceMail = '', mixed $aCC = [], mixed $aBCC = [])
 		{
 			static::$sError = null;
 			$bDebugMessages = class_exists('clsDebug');
@@ -280,7 +280,7 @@ SMTP SECURITY:  ' . $aAccount['protocol'];
 		}
 
 		// Send TEXT mail
-		public static function sendText($sFromName, $sFromMail, $sToMail, $sSubject, $sMessage, $aFiles = false, $iPriority = 3, $sBounceMail = '', $aCC = [], $aBCC = [])
+		public static function sendText(string $sFromName, string $sFromMail, string $sToMail, string $sSubject, string $sMessage, array|false $aFiles = false, int $iPriority = 3, string $sBounceMail = '', mixed $aCC = [], mixed $aBCC = [])
 		{
 			static::$sError = null;
 			$bDebugMessages = class_exists('clsDebug');
@@ -386,7 +386,7 @@ SMTP SECURITY:  ' . $aAccount['protocol'];
 			return true;
 		}
 
-		public static function setAccount($sEmail, $sUser, $sPass, $sHost = 'smtp.gmail.com', $iPort = 587, $sProtocol = 'tls')
+		public static function setAccount(string $sEmail, string $sUser, string $sPass, string $sHost = 'smtp.gmail.com', int $iPort = 587, string $sProtocol = 'tls')
 		{
 			static::loadAccounts();
 

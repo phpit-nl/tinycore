@@ -13,7 +13,7 @@
 			$iHeight:		Height of the image
 			$xHeight:		Background color: '#HEXHEX' or array('red' => 123, 'green' => 123, 'blue' => 123) or false (transparent)
 		*/
-		public function __construct($iWidth, $iHeight, $xBackground = false)
+		public function __construct(int $iWidth, int $iHeight, $xBackground = false)
 		{
 			$this->aData['background_color'] = ($xBackground ? clsGraph::getRGBA($xBackground) : false);
 			$this->aData['border_color'] = clsGraph::getRGB('#000000');
@@ -257,7 +257,7 @@
 			return $sHtml;
 		}
 
-		public function getMaxDecimals($iMax = false)
+		public function getMaxDecimals(int|false $iMax = false)
 		{
 			$iMaxDecimals = 0;
 
@@ -317,7 +317,7 @@
 			$sFilePath:		A filename to output the image
 							A filepath to store the image
 		*/
-		public function save($sFilePath, $bDestroy = true)
+		public function save(string $sFilePath, bool $bDestroy = true)
 		{
 			if(is_null($this->rImage))
 			{
@@ -337,13 +337,13 @@
 			Color of the part
 			Label of the part
 		*/
-		public function setBorder($iSize, $xColor)
+		public function setBorder(int $iSize, $xColor)
 		{
 			$this->aData['border_color'] = clsGraph::getRGB($xColor);
 			$this->aData['border_size'] = intval($iSize);
 		}
 
-		public function setDecimals($iDecimals = false)
+		public function setDecimals(int|false $iDecimals = false)
 		{
 			$this->aData['decimals'] = $iDecimals;
 		}
@@ -394,7 +394,7 @@
 			Color of the part
 			Label of the part
 		*/
-		public function setSlice($fValue, $xColor, $sLabel = false)
+		public function setSlice(float $fValue, $xColor, string|false $sLabel = false)
 		{
 			$this->aData['slices'][] = array('label' => $sLabel, 'value' => floatval($fValue), 'color' => clsGraph::getRGBA($xColor));
 		}

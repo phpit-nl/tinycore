@@ -2,7 +2,7 @@
 
 	class clsString
 	{
-		public static function cleanupUTF8($sValue)
+		public static function cleanupUTF8(mixed $sValue)
 		{
 			if(!empty($sValue) && is_string($sValue))
 			{
@@ -22,7 +22,7 @@
 			return $sValue;
 		}
 
-		public static function compare($sString, $sCompare, $bCaseSensitive = true)
+		public static function compare(string $sString, string $sCompare, bool $bCaseSensitive = true)
 		{
 			if($bCaseSensitive)
 			{
@@ -33,13 +33,13 @@
 		}
 
 		// See if string contains another string
-		public static function contains($sHaystack, $sNeedle, $bCaseSensitive = false)
+		public static function contains(string $sHaystack, string $sNeedle, bool $bCaseSensitive = false)
 		{
 			return (self::getOffset($sHaystack, $sNeedle, 0, $bCaseSensitive) !== false);
 		}
 
 		// Does a string matches some keywords
-		public static function containsAll($sString, $aKeywords = [], $bCaseSensitive = false)
+		public static function containsAll(string $sString, mixed $aKeywords = [], bool $bCaseSensitive = false)
 		{
 			if(!is_array($aKeywords))
 			{
@@ -57,7 +57,7 @@
 			return true;
 		}
 
-		public static function containsAny($sString, $aKeywords = [], $bCaseSensitive = false)
+		public static function containsAny(string $sString, mixed $aKeywords = [], bool $bCaseSensitive = false)
 		{
 			if(!is_array($aKeywords))
 			{
@@ -75,12 +75,12 @@
 			return false;
 		}
 
-		public static function containsNone($sString, $aKeywords = [], $bCaseSensitive = false)
+		public static function containsNone(string $sString, array $aKeywords = [], bool $bCaseSensitive = false)
 		{
 			return !static::containsAny($sString, $aKeywords, $bCaseSensitive);
 		}
 
-		public static function decrypt($sString, $sPassword = ENCRYPTION_PASS)
+		public static function decrypt(mixed $sString, string $sPassword = ENCRYPTION_PASS)
 		{
 			if($sString && is_string($sString) && (strlen($sString) > 30))
 			{
@@ -95,7 +95,7 @@
 			return '';
 		}
 
-		public static function detectMailInjection($sString)
+		public static function detectMailInjection(string $sString)
 		{
 			// Check for most common mail headers
 			if(preg_match('/cc:|bcc:|to:|from:|content-disposition:|content-style:|content-type:/i', $sString))
@@ -106,17 +106,17 @@
 			return false;
 		}
 
-		public static function detectSqlInjection($sString)
+		public static function detectSqlInjection(string $sString)
 		{
 			return clsSyntax::hasQuotes($sString);
 		}
 
-		public static function emFirstWord($sText)
+		public static function emFirstWord(string $sText)
 		{
 			return self::tagFirstWord($sText, 'em', false);
 		}
 
-		public static function encrypt($sString, $sPassword = ENCRYPTION_PASS, $sEncryptionMethod = 'aes-256-gcm')
+		public static function encrypt(string $sString, string $sPassword = ENCRYPTION_PASS, string $sEncryptionMethod = 'aes-256-gcm')
 		{
 			if(clsSyntax::isEncrypted($sString))
 			{
@@ -146,13 +146,13 @@
 		}
 
 		// See if string ends with another string
-		public static function endsWith($sHaystack, $sNeedle, $bCaseSensitive = false)
+		public static function endsWith(string $sHaystack, string $sNeedle, bool $bCaseSensitive = false)
 		{
 			$sMatch = self::getSubstring($sHaystack, 0 - self::getLength($sNeedle));
 			return self::isEqual($sMatch, $sNeedle, $bCaseSensitive);
 		}
 
-		public static function escapeBR($sString, $iSpacing = false)
+		public static function escapeBR(mixed $sString, string|int|false $iSpacing = false)
 		{
 			if(is_array($sString))
 			{
@@ -213,12 +213,12 @@
 			return $sString;
 		}
 
-		public static function escapeCsv($sString)
+		public static function escapeCsv(string $sString)
 		{
 			return self::replace('"', '""', $sString);
 		}
 
-		public static function escapeHtml($sString, $bStrict = false)
+		public static function escapeHtml(mixed $sString, bool $bStrict = false)
 		{
 			if(is_array($sString))
 			{
@@ -246,7 +246,7 @@
 			return $sString;
 		}
 
-		public static function escapeHtmlBR($sString, $iSpacing = false)
+		public static function escapeHtmlBR(array|string|null $sString, string|int|false $iSpacing = false)
 		{
 			if(is_array($sString))
 			{
@@ -267,7 +267,7 @@
 			return $sString;
 		}
 
-		public static function escapeHtmlCode($sString, $iSpacing = false)
+		public static function escapeHtmlCode(array|string|null $sString, string|int|false $iSpacing = false)
 		{
 			if(is_array($sString))
 			{
@@ -288,7 +288,7 @@
 			return $sString;
 		}
 
-		public static function escapeHtmlNL($sString)
+		public static function escapeHtmlNL(array|string $sString)
 		{
 			if(is_array($sString))
 			{
@@ -299,7 +299,7 @@
 			return str_replace(array(CRLF, LF, CR), '&NewLine;', $sString);
 		}
 
-		public static function escapeHtmlExtreme($sString)
+		public static function escapeHtmlExtreme(string $sString)
 		{
 			$aCharacter = self::splitToChars($sString);
 			$sResult = '';
@@ -318,9 +318,9 @@
 		}
 
 		// Parse string to a javascript value.
-		public static function escapeJavascript($sString, $bEscapeSpecialChars = false)
+		public static function escapeJavascript(?string $sString, bool $bEscapeSpecialChars = false)
 		{
-			$sString = self::replace(array("\\", "'", "\r", "\n"), array("\\\\", "\'", "", "\\n"), $sString);
+			$sString = self::replace(array("\\", "'", "\r", "\n"), array("\\\\", "\'", "", "\\n"), strval($sString));
 
 			if($bEscapeSpecialChars)
 			{
@@ -331,7 +331,7 @@
 			return $sString;
 		}
 
-		public static function escapeJavascriptValue($sString, $bEscapeJavascript = true, $bEscapeHtml = true)
+		public static function escapeJavascriptValue(array|string|null $sString, bool $bEscapeJavascript = true, bool $bEscapeHtml = true)
 		{
 			if(is_array($sString))
 			{
@@ -352,17 +352,17 @@
 		}
 
 		// Parse string to a javascript value.
-		public static function escapeJs($sString, $bEscapeSpecialChars = false)
+		public static function escapeJs(string $sString, bool $bEscapeSpecialChars = false)
 		{
 			return self::escapeJavascript($sString, $bEscapeSpecialChars);
 		}
 
-		public static function escapeJsValue($sString, $bEscapeJavascript = true, $bEscapeHtml = true)
+		public static function escapeJsValue(string $sString, bool $bEscapeJavascript = true, bool $bEscapeHtml = true)
 		{
 			return self::escapeJavascriptValue($sString, $bEscapeJavascript, $bEscapeHtml);
 		}
 
-		public static function escapeQuotes($sString, $bDoubleQuote = false)
+		public static function escapeQuotes(string $sString, bool $bDoubleQuote = false)
 		{
 			if($bDoubleQuote)
 			{
@@ -375,7 +375,7 @@
 		}
 
 		// Escape Regular expression special characters
-		public static function escapeRegex($sString)
+		public static function escapeRegex(string $sString)
 		{
 			// Escape special characters: \/[]()|?^.*+$
 			$aSearch = array('\\', '/', '[', ']', '(', ')', '|', '?', '^', '.', '*', '+', '$');
@@ -387,7 +387,7 @@
 		}
 
 		// Parse string to a mysql value.
-		public static function escapeSql($sString, $bLikeValue = false)
+		public static function escapeSql(string $sString, bool $bLikeValue = false)
 		{
 			if($bLikeValue)
 			{
@@ -404,7 +404,7 @@
 			return $sString;
 		}
 
-		public static function escapeTextarea($sString)
+		public static function escapeTextarea(array|string $sString)
 		{
 			if(is_array($sString))
 			{
@@ -415,7 +415,7 @@
 			return str_replace(array(CRLF, LF, CR), '&NewLine;', $sString);
 		}
 
-		public static function escapeUnicode($sString)
+		public static function escapeUnicode(string $sString)
 		{
 			$aCharacter = self::splitToChars($sString);
 			$sResult = '';
@@ -434,7 +434,7 @@
 		}
 
 		// Parse string to a url value.
-		public static function escapeUrl($sString, $bOptimizedEscape = false)
+		public static function escapeUrl(?string $sString, bool $bOptimizedEscape = false)
 		{
 			$aCharacter = self::splitToChars($sString);
 			$sData = '';
@@ -461,7 +461,7 @@
 		}
 
 		// Parse string to XML value
-		public static function escapeXml($sString, $bReplaceAccents = false, $bForceCdata = true)
+		public static function escapeXml(string $sString, bool $bReplaceAccents = false, bool $bForceCdata = true)
 		{
 			$sString = self::replace(']]>', ']]]]><![CDATA[>', $sString);
 
@@ -485,13 +485,13 @@
 			return '<![CDATA[' . trim($sString) . ']]>';
 		}
 
-		public static function explode($sNeedle, $sHaystack, $iLimit = PHP_INT_MAX)
+		public static function explode(string $sNeedle, string $sHaystack, int $iLimit = PHP_INT_MAX)
 		{
 			return explode($sNeedle, $sHaystack, $iLimit);
 		}
 
 		// Fillup a sting
-		public static function fill($sLeftString = false, $sRightString = false, $sFillChar = ' ', $iStringLength = 50)
+		public static function fill(string|int|false $sLeftString = false, string|int|false $sRightString = false, string $sFillChar = ' ', int $iStringLength = 50)
 		{
 			if(is_int($sLeftString))
 			{
@@ -522,7 +522,7 @@
 			return $sLeftString . $sFillString . $sRightString;
 		}
 
-		public static function fixCRLF($sString)
+		public static function fixCRLF(?string $sString)
 		{
 			if(!is_null($sString))
 			{
@@ -534,7 +534,7 @@
 			return $sString;
 		}
 
-		public static function fixLF($sString)
+		public static function fixLF(?string $sString)
 		{
 			if(!is_null($sString))
 			{
@@ -545,7 +545,7 @@
 			return $sString;
 		}
 
-		public static function fixWhitespace($sString)
+		public static function fixWhitespace(string $sString)
 		{
 			// Trim
 			$sString = trim($sString);
@@ -567,7 +567,7 @@
 			return trim(clsString::trimLines($sString)); // Trim lines
 		}
 
-		public static function getCharCode($sString, $iOffset = 0)
+		public static function getCharCode(string $sString, int $iOffset = 0)
 		{
 			$sChar = self::getSubstring($sString, $iOffset, 1);
 
@@ -579,13 +579,13 @@
 			return false;
 		}
 
-		public static function getCharCount($sString, $sChar)
+		public static function getCharCount(string $sString, string $sChar)
 		{
 			$a = explode($sChar, $sString);
 			return (sizeof($a) - 1);
 		}
 
-		public static function getCharHex($sString, $iOffset = 0)
+		public static function getCharHex(string $sString, int $iOffset = 0)
 		{
 			$sChar = self::getSubstring($sString, $iOffset, 1);
 
@@ -597,7 +597,7 @@
 			return false;
 		}
 
-		public static function getCodes($sString, $bUnique = false, $bSort = false)
+		public static function getCodes(mixed $sString, bool $bUnique = false, bool $bSort = false)
 		{
 			$aCodes = [];
 
@@ -626,12 +626,12 @@
 			return $aCodes;
 		}
 
-		public static function getFirstChar($sString, $iLength = 1)
+		public static function getFirstChar(string $sString, int $iLength = 1)
 		{
 			return self::getSubstring($sString, 0, $iLength);
 		}
 
-		public static function getFirstLine($sString)
+		public static function getFirstLine(string $sString)
 		{
 			$aLines = explode("\n", str_replace("\r", "\n", trim($sString)));
 
@@ -654,7 +654,7 @@
 			return $sFirstLine;
 		}
 
-		public static function getInitials($sString, $bUcfirst = false)
+		public static function getInitials(mixed $sString, bool $bUcfirst = false)
 		{
 			$sResult = '';
 
@@ -682,7 +682,7 @@
 			return strtoupper($sResult);
 		}
 
-		public static function getKeywords($sString, $iMinKeywordLength = 2, $bStrict = false)
+		public static function getKeywords(?string $sString, int $iMinKeywordLength = 2, bool $bStrict = false)
 		{
 			$a = [];
 			$aKeywords = [];
@@ -724,12 +724,12 @@
 			return array_unique($aKeywords);
 		}
 
-		public static function getLastChar($sString, $iLength = 1)
+		public static function getLastChar(string $sString, int $iLength = 1)
 		{
 			return self::getSubstring($sString, 0 - $iLength, $iLength);
 		}
 
-		public static function getLength($sString)
+		public static function getLength(mixed $sString)
 		{
 			if(!is_string($sString))
 			{
@@ -739,7 +739,7 @@
 			return mb_strlen($sString, STRING_ENCODING);
 		}
 
-		public static function getLines($sString, $bTrimLines = true)
+		public static function getLines(array|string $sString, bool $bTrimLines = true)
 		{
 			if(is_array($sString))
 			{
@@ -759,7 +759,7 @@
 			return $aLines;
 		}
 
-		public static function getLiveSearch($aStrings, $sGlue = false, $bEscapeHtml = true)
+		public static function getLiveSearch(mixed $aStrings, string|bool $sGlue = false, bool $bEscapeHtml = true)
 		{
 			if(!is_array($aStrings))
 			{
@@ -797,7 +797,7 @@
 			return $aKeywords;
 		}
 
-		public static function getPopulairKeywords($sString, $iMaxKeywords = false, $iMinKeywordLength = 4)
+		public static function getPopulairKeywords(string $sString, int|false $iMaxKeywords = false, int $iMinKeywordLength = 4)
 		{
 			$sString = clsString::removeHtml($sString);
 			$sString = clsString::removeUbb($sString);
@@ -849,7 +849,7 @@
 			return $aKeywords;
 		}
 
-		public static function getQuotedString($sString, $sQuote = false, $iOffset = 0)
+		public static function getQuotedString(string $sString, string|false $sQuote = false, int $iOffset = 0)
 		{
 			// Detect double quote or single quote (" or ')
 			if($sQuote === false)
@@ -917,7 +917,7 @@
 			return false;
 		}
 
-		public static function getSequence($sAlphaNum, $bReturnPrefix = null, $bReturnSuffix = null)
+		public static function getSequence(string $sAlphaNum, ?bool $bReturnPrefix = null, ?bool $bReturnSuffix = null)
 		{
 			if(($bReturnPrefix === true) && ($bReturnSuffix === null))
 			{
@@ -980,7 +980,7 @@
 			}
 		}
 
-		public static function getSequenceNext($sAlphaNum)
+		public static function getSequenceNext(string $sAlphaNum)
 		{
 			list($sPrefix, $iSequence, $sSuffix) = self::getSequence($sAlphaNum, true, true);
 			// print_r([$sAlphaNum, $sPrefix, $iSequence, $sSuffix]);
@@ -988,7 +988,7 @@
 			return $sPrefix . ($iSequence + 1) . $sSuffix;
 		}
 
-		public static function getWords($sString, $bSort = false, $bUnique = false, $bLowerCase = false, $bReplaceAccents = false, $bFilterKeywords = true)
+		public static function getWords(string $sString, bool $bSort = false, bool $bUnique = false, bool $bLowerCase = false, bool $bReplaceAccents = false, bool $bFilterKeywords = true)
 		{
 			if($bReplaceAccents)
 			{
@@ -1025,25 +1025,25 @@
 			return $aWords;
 		}
 
-		public static function hasBR($sString)
+		public static function hasBR(string $sString)
 		{
 			return (strpos($sString, '<br') !== false);
 		}
 
-		public static function hasLeftSlash($sString)
+		public static function hasLeftSlash(string $sString)
 		{
 			$sFirstChar = self::getFirstChar($sString);
 			return (in_array($sFirstChar, array('\\', '/')) == true);
 		}
 
-		public static function hasRightSlash($sString)
+		public static function hasRightSlash(string $sString)
 		{
 			$sLastChar = self::getLastChar($sString);
 			return (in_array($sLastChar, array('\\', '/')) == true);
 		}
 
 		// Match a value to an array with values; like in_[]
-		public static function inArray($sNeedle, $aHaystack, $bCaseSensitive = false, $sMatchType = 'full') // Match: FULL, START, END, SUB
+		public static function inArray(string $sNeedle, array $aHaystack, bool $bCaseSensitive = false, string $sMatchType = 'full') // Match: FULL, START, END, SUB
 		{
 			if(self::isEqual($sMatchType, 'start')) // $aHaystack[k] starts with $sNeedle
 			{
@@ -1090,7 +1090,7 @@
 		}
 
 		// See if string is equal to another string
-		public static function isEmpty($sString)
+		public static function isEmpty(mixed $sString)
 		{
 			if(is_array($sString))
 			{
@@ -1109,7 +1109,7 @@
 		}
 
 		// See if string is equal to another string
-		public static function isEqual($sString, $sCompare, $bCaseSensitive = false)
+		public static function isEqual(string $sString, array|string $sCompare, bool $bCaseSensitive = false)
 		{
 			if(is_array($sCompare))
 			{
@@ -1133,14 +1133,14 @@
 		}
 
 
-		public static function isHidden($sString)
+		public static function isHidden(string $sString)
 		{
 			$sFirstChar = clsString::getSubstring($sString, 0, 1);
 			return (in_array($sFirstChar, array('.', '_', '-')) == true);
 		}
 
 		// Limit the string to maximum number of characters
-		public static function limit($sString, $iMaxStringLength = 0, $sStringEnd = '..')
+		public static function limit(string $sString, int $iMaxStringLength = 0, string $sStringEnd = '..')
 		{
 			if($iMaxStringLength > 0)
 			{
@@ -1153,12 +1153,12 @@
 			return $sString;
 		}
 
-		public static function getOffset($sHaystack, $sNeedle, $iOffset = 0, $bCaseSensitive = true)
+		public static function getOffset(string $sHaystack, string $sNeedle, int $iOffset = 0, bool $bCaseSensitive = true)
 		{
 			return self::getOffsetLeft($sHaystack, $sNeedle, $iOffset, $bCaseSensitive);
 		}
 
-		public static function getOffsetLeft($sHaystack, $sNeedle, $iOffset = 0, $bCaseSensitive = true)
+		public static function getOffsetLeft(mixed $sHaystack, string $sNeedle, int $iOffset = 0, bool $bCaseSensitive = true)
 		{
 			if(!is_string($sHaystack))
 			{
@@ -1175,7 +1175,7 @@
 			}
 		}
 
-		public static function getOffsetRight($sHaystack, $sNeedle, $iOffset = 0, $bCaseSensitive = true)
+		public static function getOffsetRight(mixed $sHaystack, string $sNeedle, int $iOffset = 0, bool $bCaseSensitive = true)
 		{
 			if(!is_string($sHaystack))
 			{
@@ -1192,7 +1192,7 @@
 			}
 		}
 
-		public static function getSubstring($sString, $iStart = 0, $iLength = false)
+		public static function getSubstring(string $sString, int $iStart = 0, int|false $iLength = false)
 		{
 			$iStringLength = self::getLength($sString);
 
@@ -1251,7 +1251,7 @@
 			return mb_substr('' . $sString, $iStart, $iLength, STRING_ENCODING);
 		}
 
-		public static function getYesOrNo($sYesOrNo)
+		public static function getYesOrNo(string $sYesOrNo)
 		{
 			if(is_true($sYesOrNo, false))
 			{
@@ -1265,7 +1265,7 @@
 			return '';
 		}
 
-		public static function getYesOrNoOrUnknown($sYesOrNo)
+		public static function getYesOrNoOrUnknown(string $sYesOrNo)
 		{
 			if(is_empty($sYesOrNo))
 			{
@@ -1283,12 +1283,12 @@
 			return 'Onbekend';
 		}
 
-		public static function hasOffset($sHaystack, $sNeedle, $iOffset = 0, $bCaseSensitive = true)
+		public static function hasOffset(string $sHaystack, string $sNeedle, int $iOffset = 0, bool $bCaseSensitive = true)
 		{
 			return (self::getOffsetLeft($sHaystack, $sNeedle, $iOffset, $bCaseSensitive) !== false);
 		}
 
-		public static function mask($sString, $iCount = 3, $sMask = '*')
+		public static function mask(string $sString, int $iCount = 3, string $sMask = '*')
 		{
 			if(!is_strnum($sString))
 			{
@@ -1305,7 +1305,7 @@
 			return $sString;
 		}
 
-		public static function maskAll($sString, $sMask = '*')
+		public static function maskAll(string $sString, string $sMask = '*')
 		{
 			if(!is_strnum($sString))
 			{
@@ -1316,7 +1316,7 @@
 			return str_repeat($sMask, $iLength);
 		}
 
-		public static function maskEmail($sEmail)
+		public static function maskEmail(string $sEmail)
 		{
 			if(!is_strnum($sEmail))
 			{
@@ -1358,18 +1358,18 @@
 			return $sEmail;
 		}
 
-		public static function maskPassword($sPhone)
+		public static function maskPassword(string $sPhone)
 		{
 			return static::mask($sPhone, 0);
 		}
 
-		public static function maskPhone($sPhone)
+		public static function maskPhone(string $sPhone)
 		{
 			return static::mask($sPhone, 3);
 		}
 
 		// Match $sString with any of the $aMatches, $aMatches may contain wildcards using '*'
-		public static function matchAll($sString, $aMatches)
+		public static function matchAll(mixed $sString, array $aMatches)
 		{
 			if(is_string($sString))
 			{
@@ -1385,7 +1385,7 @@
 			return true;
 		}
 
-		public static function matchAny($sString, $aMatches)
+		public static function matchAny(mixed $sString, array $aMatches)
 		{
 			if(is_string($sString))
 			{
@@ -1401,7 +1401,7 @@
 			return false;
 		}
 
-		public static function recrypt($sString, $sPasswordOld = null, $sPasswordNew = null, $sEncryptionMethod = 'aes-256-gcm')
+		public static function recrypt(string $sString, ?string $sPasswordOld = null, ?string $sPasswordNew = null, string $sEncryptionMethod = 'aes-256-gcm')
 		{
 			if(is_null($sPasswordOld))
 			{
@@ -1422,7 +1422,7 @@
 		}
 
 		// Remove HTML tags
-		public static function removeEmoticons($sString)
+		public static function removeEmoticons(string $sString)
 		{
 			$sString = preg_replace('/[\x{1F600}-\x{1F64F}'
 				. '\x{1F300}-\x{1F5FF}'
@@ -1433,12 +1433,12 @@
 			return trim(preg_replace('/\s+/', ' ', $sString));
 		}
 
-		public static function removeHtml($sString)
+		public static function removeHtml(string $sString)
 		{
 			return self::unescapeHtml(preg_replace('/<[a-z0-9!\/]([^>]*)>/i', ' ', $sString), true);
 		}
 
-		public static function removeParentheses($sString, $iRepeat = 1)
+		public static function removeParentheses(string $sString, int $iRepeat = 1)
 		{
 			for($i = 0; $i < $iRepeat; $i++)
 			{
@@ -1457,7 +1457,7 @@
 			return $sString;
 		}
 
-		public static function removeQuotes($sString)
+		public static function removeQuotes(string $sString)
 		{
 			$aCharacters = self::splitToBlocks($sString, 1);
 			$bEscaped = false;
@@ -1484,13 +1484,13 @@
 		}
 
 		// Remove HTML tags
-		public static function removeUbb($sString)
+		public static function removeUbb(string $sString)
 		{
 			return self::unescapeHtml(preg_replace('/\[[a-z0-9!\/]([^\]]*)\]/i', ' ', $sString), true);
 		}
 
 		// Repeat a string a few time.
-		public static function repeat($sString, $iRepeat = 1)
+		public static function repeat(string $sString, int $iRepeat = 1)
 		{
 			$sData = '';
 
@@ -1503,7 +1503,7 @@
 		}
 
 		// Replace {tags}
-		public static function replace($aNeedle, $aReplace, $sHaystack, $bCaseSensitive = true)
+		public static function replace(array|string $aNeedle, array|string $aReplace, string $sHaystack, bool $bCaseSensitive = true)
 		{
 			if($bCaseSensitive)
 			{
@@ -1516,7 +1516,7 @@
 		}
 
 		// Replace some special characters with alphabetical alternatives
-		public static function replaceAccents($sString)
+		public static function replaceAccents(string $sString)
 		{
 			$aSearch = explode('|', ACCENTS_SEARCH);
 			$aReplace = explode('|', ACCENTS_REPLACE);
@@ -1524,12 +1524,12 @@
 		}
 
 		// Strips all punctuations.
-		public static function replacePunctuation($sString, $sReplace = '')
+		public static function replacePunctuation(string $sString, string $sReplace = '')
 		{
 			return preg_replace('/[^a-zA-Z0-9\\s]+/', $sReplace, $sString);
 		}
 
-		public static function setLeftSlash($sString, $bSlash = true)
+		public static function setLeftSlash(string $sString, bool $bSlash = true)
 		{
 			$sFirstChar = self::getFirstChar($sString);
 
@@ -1553,7 +1553,7 @@
 			}
 		}
 
-		public static function setQuotes($sString, $bQuotes = false, $bTrim = false, $bStrict = false)
+		public static function setQuotes(string $sString, string|bool $bQuotes = false, bool $bTrim = false, bool $bStrict = false)
 		{
 			if($bTrim)
 			{
@@ -1610,7 +1610,7 @@
 			}
 		}
 
-		public static function setRightSlash($sString, $bSlash = true)
+		public static function setRightSlash(string $sString, bool $bSlash = true)
 		{
 			$sLastChar = self::getLastChar($sString);
 
@@ -1634,7 +1634,7 @@
 			}
 		}
 
-		public static function setSlash($sString, $bLeftSlash = false, $bRightSlash = false)
+		public static function setSlash(string $sString, bool $bLeftSlash = false, bool $bRightSlash = false)
 		{
 			$sString = self::setLeftSlash($sString, $bLeftSlash);
 			$sString = self::setRightSlash($sString, $bRightSlash);
@@ -1642,12 +1642,12 @@
 			return $sString;
 		}
 
-		public static function slugToTitle($sString)
+		public static function slugToTitle(string $sString)
 		{
 			return ucwords(str_replace(['-', '_', '.'], ' ', $sString));
 		}
 
-		public static function split($sString, $aSplitters = [], $bCaptureSplitters = true)
+		public static function split(string $sString, mixed $aSplitters = [], bool $bCaptureSplitters = true)
 		{
 			$aSplittedString = [];
 
@@ -1700,7 +1700,7 @@
 			return $aSplittedString;
 		}
 
-		public static function splitAddress($sAddress)
+		public static function splitAddress(mixed $sAddress)
 		{
 			$aResult = null;
 
@@ -1776,7 +1776,7 @@
 			return $aResult;
 		}
 
-		public static function splitByChar($sText, $sChar, $sGlue = null, $bTrim = true)
+		public static function splitByChar(string $sText, string $sChar, ?string $sGlue = null, bool $bTrim = true)
 		{
 			$aParts = [];
 			$a = preg_split('/([\r\n][' . preg_quote($sChar) . ']{3,}[\r\n])/', $sText);
@@ -1802,7 +1802,7 @@
 			return $aParts;
 		}
 
-		public static function splitCamelCase($sCamelCase)
+		public static function splitCamelCase(mixed $sCamelCase)
 		{
 			$aWords = [];
 
@@ -1849,7 +1849,7 @@
 		}
 
 		// Split an emailaddress
-		public static function splitEmail($sEmail, $bRemoveAt = false)
+		public static function splitEmail(string $sEmail, bool $bRemoveAt = false)
 		{
 			$a = explode('@', $sEmail);
 
@@ -1872,7 +1872,7 @@
 		}
 
 		// Split a string into blocks
-		public static function splitToBlocks($sString, $iBlockLength = 1)
+		public static function splitToBlocks(string $sString, int $iBlockLength = 1)
 		{
 			$aArray = [];
 
@@ -1887,7 +1887,7 @@
 			return $aArray;
 		}
 
-		public static function splitToChars($sString)
+		public static function splitToChars(mixed $sString)
 		{
 			if(is_string($sString) || is_numeric($sString))
 			{
@@ -1898,14 +1898,14 @@
 		}
 
 		// See if string starts with another string
-		public static function startsWith($sHaystack, $sNeedle, $bCaseSensitive = false)
+		public static function startsWith(string $sHaystack, string $sNeedle, bool $bCaseSensitive = false)
 		{
 			$sMatch = self::getSubstring($sHaystack, 0, self::getLength($sNeedle));
 			return self::isEqual($sMatch, $sNeedle, $bCaseSensitive);
 		}
 
 		// Add a HTML tag to first word in string
-		public static function tagFirstWord($sString, $sHtmlTag = 'em', $sHtmlAttributes = false)
+		public static function tagFirstWord(string $sString, string $sHtmlTag = 'em', string|false $sHtmlAttributes = false)
 		{
 			$iOffset = self::getOffset($sString, ' ');
 
@@ -1921,7 +1921,7 @@
 			return $sData;
 		}
 
-		public static function toAddress($sStreet = null, $sNumber = null, $sUnit = null, $sPostalcode = null, $sCity = null, $sRegion = null, $sCountry = null, $sMunicipality = null)
+		public static function toAddress(array|string|null $sStreet = null, ?string $sNumber = null, ?string $sUnit = null, ?string $sPostalcode = null, ?string $sCity = null, ?string $sRegion = null, ?string $sCountry = null, ?string $sMunicipality = null)
 		{
 			if($sStreet && is_array($sStreet))
 			{
@@ -2014,7 +2014,7 @@
 			return $sAddress;
 		}
 
-		public static function toArray($sString, $sSeperator = false)
+		public static function toArray(mixed $sString, string|false $sSeperator = false)
 		{
 			if(is_array($sString))
 			{
@@ -2068,7 +2068,7 @@
 		}
 
 		// Remove all characters above ASCII 127 and control characters (except \t, \r, \n)
-		public static function toAscii($sString, $bStrict = false)
+		public static function toAscii(string $sString, bool $bStrict = false)
 		{
 			if($bStrict === false)
 			{
@@ -2084,7 +2084,7 @@
 			return $sString;
 		}
 
-		public static function toCamelCase($sString)
+		public static function toCamelCase(mixed $sString)
 		{
 			$sResult = '';
 
@@ -2102,7 +2102,7 @@
 			return $sResult;
 		}
 
-		public static function toCleancase($sString)
+		public static function toCleancase(?string $sString)
 		{
 			// To many uppercase?
 			$sUppercase = preg_replace('/([^A-Z]+)/', '', $sString);
@@ -2120,7 +2120,7 @@
 			return $sString;
 		}
 
-		public static function toCode($sString, $bForceCase = true)
+		public static function toCode(string $sString, bool $bForceCase = true)
 		{
 			$sString = self::replaceAccents($sString);
 
@@ -2139,22 +2139,22 @@
 			return $sString;
 		}
 
-		public static function toDate($sString)
+		public static function toDate(string $sString)
 		{
 			return clsDate::toDate($sString);
 		}
 
-		public static function toDateTime($sString)
+		public static function toDateTime(string $sString)
 		{
 			return clsDateTime::toDateTime($sString);
 		}
 
-		public static function toDecimal($sString, $iDecimals = false, $bStrict = true)
+		public static function toDecimal(string $sString, int|false $iDecimals = false, bool $bStrict = true)
 		{
 			return self::toFloat($sString, $iDecimals, $bStrict);
 		}
 
-		public static function toFileName($sString, $bSlashes = false)
+		public static function toFileName(string $sString, bool $bSlashes = false)
 		{
 			$sString = self::replaceAccents($sString);
 			$sString = self::toLowercase($sString);
@@ -2163,7 +2163,7 @@
 		}
 
 
-		public static function toFloat($sString, $iDecimals = false, $bStrict = true)
+		public static function toFloat(mixed $sString, string|int|false $iDecimals = false, bool $bStrict = true)
 		{
 			$fValue = 0;
 
@@ -2213,7 +2213,7 @@
 			return $fValue;
 		}
 
-		public static function toHash($sString, $sHashMethod = false, $sHashSalt = false)
+		public static function toHash(mixed $sString, string|false $sHashMethod = false, string|false $sHashSalt = false)
 		{
 			if(!is_string($sString))
 			{
@@ -2256,7 +2256,7 @@
 			return hash($sHashMethod, $sHashSalt . $sString);
 		}
 
-		public static function toHtml($sString)
+		public static function toHtml(string $sString)
 		{
 			$sString = clsString::fixCRLF($sString);
 			$sHtml = clsString::escapeHtml($sString);
@@ -2267,20 +2267,20 @@
 			return $sHtml;
 		}
 
-		public static function toIban($sString)
+		public static function toIban(string $sString)
 		{
 			$sString = strtoupper($sString);
 			$sString = preg_replace('/([^0-9A-Z]+)/', '', $sString);
 			return $sString;
 		}
 
-		public static function toId($sString)
+		public static function toId(string $sString)
 		{
 			$sString = self::toSlug($sString);
 			return str_replace('-', '_', $sString);
 		}
 
-		public static function toIndex($sChar, $iCorrection = 0)
+		public static function toIndex(string $sChar, int $iCorrection = 0)
 		{
 			$aIndexes = array('a' => 1, 'b' => 2, 'c' => 3, 'd' => 4, 'e' => 5, 'f' => 6, 'g' => 7, 'h' => 8, 'i' => 9, 'j' => 10, 'k' => 11, 'l' => 12, 'm' => 13, 'n' => 14, 'o' => 15, 'p' => 16, 'q' => 17, 'r' => 18, 's' => 19, 't' => 20, 'u' => 21, 'v' => 22, 'w' => 23, 'x' => 24, 'y' => 25, 'z' => 26);
 
@@ -2294,12 +2294,12 @@
 			return 0;
 		}
 
-		public static function toInt($sString, $iDecimals = false, $bStrict = true)
+		public static function toInt(string $sString, int|false $iDecimals = false, bool $bStrict = true)
 		{
 			return self::toInteger($sString, $iDecimals, $bStrict);
 		}
 
-		public static function toInteger($sString, $iDecimals = false, $bStrict = true)
+		public static function toInteger(?string $sString, int|false $iDecimals = false, bool $bStrict = true)
 		{
 			if(is_null($sString))
 			{
@@ -2323,7 +2323,7 @@
 			}
 		}
 
-		public static function toIp($sString)
+		public static function toIp(string $sString)
 		{
 			$sIp = '';
 
@@ -2365,7 +2365,7 @@
 			return $sIp;
 		}
 
-		public static function toLanguageCode($sLanguageCode)
+		public static function toLanguageCode(mixed $sLanguageCode)
 		{
 			$aLanguageCodes = [
 				'en' => 'en-us',
@@ -2411,12 +2411,12 @@
 			return null;
 		}
 
-		public static function toLowercase($sString)
+		public static function toLowercase(?string $sString)
 		{
 			return mb_convert_case($sString ?? '', MB_CASE_LOWER, STRING_ENCODING);
 		}
 
-		public static function toPassword($sString, $sEncryptionPassword = false)
+		public static function toPassword(mixed $sString, string|bool $sEncryptionPassword = false)
 		{
 			if($sString && is_string($sString) && (strlen($sString) >= 6))
 			{
@@ -2452,7 +2452,7 @@
 			return $sString;
 		}
 
-		public static function toName($sFirstName = null, $sMiddleName = null, $sLastName = null)
+		public static function toName(?string $sFirstName = null, ?string $sMiddleName = null, ?string $sLastName = null)
 		{
 			$sName = '';
 
@@ -2494,7 +2494,7 @@
 		}
 
 		// Convert phone number to 31612345678
-		public static function toPhone($sString, $bUserFriendly = false)
+		public static function toPhone(?string $sString, string|bool $bUserFriendly = false)
 		{
 			if(empty($sString))
 			{
@@ -2538,7 +2538,7 @@
 			return $sString;
 		}
 
-		public static function toPlural($sWord, $bMatchCase = true)
+		public static function toPlural(string $sWord, bool $bMatchCase = true)
 		{
 			$aExceptions = ['child' => 'children', 'deer' => 'deer', 'foot' => 'feet', 'goose' => 'geese', 'louse' => 'lice', 'man' => 'men', 'mouse' => 'mice', 'sheep' => 'sheep', 'survey' => 'surveys', 'tooth' => 'teeth', 'woman' => 'women'];
 
@@ -2598,7 +2598,7 @@
 		}
 
 		// Convert phone number to 31612345678
-		public static function toPostalCode($sString, $sCountryCode = false)
+		public static function toPostalCode(mixed $sString, string|false $sCountryCode = false)
 		{
 			if(!empty($sString) && is_string($sString))
 			{
@@ -2624,7 +2624,7 @@
 		}
 
 		// Convert string into serial
-		public static function toSerial($sString, $iBlockLength = 4, $sSeperator = '-')
+		public static function toSerial(string $sString, int $iBlockLength = 4, string $sSeperator = '-')
 		{
 			$sString = self::replaceAccents($sString);
 			$sString = self::toUppercase($sString);
@@ -2633,7 +2633,7 @@
 			return implode($sSeperator, self::splitToBlocks($sString, $iBlockLength));
 		}
 
-		public static function toSlug($sString, $aCustomChars = [], $sReplace = '-')
+		public static function toSlug(string $sString, mixed $aCustomChars = [], string $sReplace = '-')
 		{
 			$sString = self::replaceAccents($sString);
 			$sString = self::toLowercase($sString);
@@ -2655,18 +2655,18 @@
 			return trim(preg_replace($sRegex, $sReplace, $sString), $sReplace);
 		}
 
-		public static function toTime($sString)
+		public static function toTime(string $sString)
 		{
 			return clsTime::toTime($sString);
 		}
 
-		public static function toTimestamp($sString)
+		public static function toTimestamp(string $sString)
 		{
 			return clsTimestamp::toTimestamp($sString);
 		}
 
 		// Fix commen conversion problems between ISO-8859-15 and UTF8
-		public static function toUnicode($sString)
+		public static function toUnicode(mixed $sString)
 		{
 			if(is_string($sString))
 			{
@@ -2681,19 +2681,19 @@
 			return $sString;
 		}
 
-		public static function toUppercase($sString)
+		public static function toUppercase(?string $sString)
 		{
 			return mb_convert_case($sString ?? '', MB_CASE_UPPER, STRING_ENCODING);
 		}
 
-		public static function toVat($sString)
+		public static function toVat(string $sString)
 		{
 			$sString = strtoupper($sString);
 			$sString = preg_replace('/([^0-9A-Z\.]+)/', '', $sString);
 			return $sString;
 		}
 
-		public static function trimLines($sString, $xReplaceNewLines = false)
+		public static function trimLines(string $sString, $xReplaceNewLines = false)
 		{
 			$aLines = explode("\n", self::replace(["\r\n", "\r"], "\n", trim($sString)));
 			$sString = '';
@@ -2714,7 +2714,7 @@
 		}
 
 		// Unescape escaped HTML
-		public static function unescapeHtml($sString)
+		public static function unescapeHtml(string $sString)
 		{
 			// Fix for html_entity_decode bug
 			// echo 'ASCII: ' + ord(html_entity_decode("&nbsp;", ENT_COMPAT | ENT_HTML5, STRING_ENCODING)); // Output 'ASCII: 194' instead of 'ASCII: 32'
@@ -2724,7 +2724,7 @@
 		}
 
 		// Unescape XML characters from a string
-		public static function unescapeXml($sString, $bExtended = false)
+		public static function unescapeXml(string $sString, bool $bExtended = false)
 		{
 			if($bExtended)
 			{

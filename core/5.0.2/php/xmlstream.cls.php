@@ -6,7 +6,7 @@
 		private $iOffset;
 
 		// Constructor
-		public function __construct($sData = '', $iOffset = 0)
+		public function __construct(string $sData = '', int $iOffset = 0)
 		{
 			$this->sData = $sData;
 			$this->iOffset = $iOffset;
@@ -31,7 +31,7 @@
 		}
 
 		// Get node-value by tagname
-		public function getValue($sTagname, $bUpdateOffset = false, $sAttributes = '')
+		public function getValue(string $sTagname, bool $bUpdateOffset = false, string $sAttributes = '')
 		{
 			$sTagOpen = '<' . $sTagname;
 			$sTagClose = '</' . $sTagname . '>';
@@ -72,7 +72,7 @@
 		}
 
 		// Get inner XML data as XmlStream
-		public function getStream($sTagname, $bUpdateOffset = false, $sAttributes = '')
+		public function getStream(string $sTagname, bool $bUpdateOffset = false, string $sAttributes = '')
 		{
 			$sData = $this->getValue($sTagname, $bUpdateOffset, $sAttributes);
 
@@ -85,7 +85,7 @@
 		}
 
 		// Get value of a substream
-		public function getStreamValue($sStreamTagname, $sValueTagname, $bUpdateOffset = false, $sStreamAttributes = '', $sValueAttributes = '')
+		public function getStreamValue(string $sStreamTagname, string $sValueTagname, bool $bUpdateOffset = false, string $sStreamAttributes = '', string $sValueAttributes = '')
 		{
 			$oStream = $this->getStream($sStreamTagname, $bUpdateOffset, $sStreamAttributes);
 
@@ -97,7 +97,7 @@
 			return false;
 		}
 
-		public function getTag($sTagname, $bUpdateOffset = false)
+		public function getTag(string $sTagname, bool $bUpdateOffset = false)
 		{
 			$sTagOpen = '<' . $sTagname;
 
@@ -124,7 +124,7 @@
 		}
 
 		// Set offset to given position, or to a given XML-tag.
-		public function setOffset($iOffset = 0)
+		public function setOffset(mixed $iOffset = 0)
 		{
 			if(is_int($iOffset))
 			{

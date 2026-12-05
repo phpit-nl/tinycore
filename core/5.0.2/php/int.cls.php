@@ -2,7 +2,7 @@
 
 	class clsInt
 	{
-		public static function between($iCompare, $iLowest = false, $iHeighest = false)
+		public static function between(int $iCompare, int|false $iLowest = false, int|false $iHeighest = false)
 		{
 			if($iLowest === false)
 			{
@@ -26,7 +26,7 @@
 		}
 
 		// Find the number of days in a given month
-		public static function daysInMonth($iMonth, $iYear = false)
+		public static function daysInMonth(int $iMonth, int|false $iYear = false)
 		{
 			if($iMonth && clsSyntax::isInt($iMonth) && ($iMonth > 0) && ($iMonth < 13))
 			{
@@ -55,7 +55,7 @@
 		}
 
 		// Find the number of days in a given year
-		public static function daysInYear($iYear)
+		public static function daysInYear(int $iYear)
 		{
 			if((($iYear % 4) == 0) && (($iYear % 100) == 0) && (($iYear % 400) != 0))
 			{
@@ -67,7 +67,7 @@
 			}
 		}
 
-		public static function dayToString($iDay, $bShort = false)
+		public static function dayToString(int $iDay, bool $bShort = false)
 		{
 			$aFullDays = array('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
 			$aShortDays2 = array('Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su');
@@ -101,18 +101,18 @@
 		}
 
 
-		public static function formatToMagnitude($xNumber, $sInputFormat, $iDecimals = 0, $sOutputFormat = '', $bFullScales = null)
+		public static function formatToMagnitude($xNumber, string $sInputFormat, int $iDecimals = 0, string $sOutputFormat = '', ?bool $bFullScales = null)
 		{
 			return clsFloat::formatToMagnitude($xNumber, $sInputFormat, $iDecimals, $sOutputFormat, $bFullScales);
 		}
 
-		public static function getAsciiChar($iCharId)
+		public static function getAsciiChar(int $iCharId)
 		{
 			return chr($iCharId);
 		}
 		
 		// Find default copyright years
-		public static function getCopyrightYear($iStartingYear)
+		public static function getCopyrightYear(int $iStartingYear)
 		{
 			if(TIMESTAMP_YYYY < $iStartingYear)
 			{
@@ -126,7 +126,7 @@
 			return $iStartingYear;
 		}
 
-		public static function getMinMax($iValue, $iMin, $iMax)
+		public static function getMinMax(int $iValue, int $iMin, int $iMax)
 		{
 			if($iValue < $iMin)
 			{
@@ -141,7 +141,7 @@
 		}
 
 		// 1 = January, 2 = February, ..., 12 = December
-		public static function getMonthName($iMonth, $bShort = false)
+		public static function getMonthName(int $iMonth, bool $bShort = false)
 		{
 			if($iMonth < 1 || $iMonth > 12)
 			{
@@ -166,7 +166,7 @@
 			return t($aMonths[$iMonth], null, 'date');
 		}
 
-		public static function getNextId($sId, $bPrefixYear = false)
+		public static function getNextId(string $sId, bool $bPrefixYear = false)
 		{
 			// Find last digit(s) range
 			$aChars = clsString::splitToChars($sId);
@@ -202,7 +202,7 @@
 			return clsString::fill($sPrefix, $iNumber, '0', $iNextLength);
 		}
 
-		public static function getRemainder($iValue, $iDevider)
+		public static function getRemainder(int $iValue, int $iDevider)
 		{
 			$a = str_split($iValue);
 			$r = 0;
@@ -215,12 +215,12 @@
 			return $r;
 		}
 
-		public static function getUnicodeChar($iCharId)
+		public static function getUnicodeChar(int $iCharId)
 		{
 			return mb_convert_encoding('&#' . intval($iCharId) . ';', 'UTF-8', 'HTML-ENTITIES');
 		}
 
-		public static function monthToString($iMonth, $bShort = false)
+		public static function monthToString(int $iMonth, bool $bShort = false)
 		{
 			$aFullMonths = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 			$aShortMonths = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -237,7 +237,7 @@
 			return t($sMonth, null, 'date');
 		}
 
-		public static function getSchoolYear($iMonth = TIMESTAMP_M, $iYear = TIMESTAMP_Y)
+		public static function getSchoolYear(int $iMonth = TIMESTAMP_M, int $iYear = TIMESTAMP_Y)
 		{
 			if($iMonth < 8)
 			{
@@ -247,7 +247,7 @@
 			return $iYear;
 		}
 
-		public static function secondsToTime($iSeconds, $sTime = '00:00:00')
+		public static function secondsToTime(int $iSeconds, string $sTime = '00:00:00')
 		{
 			if($iValue = intval($iSeconds))
 			{
@@ -265,7 +265,7 @@
 			return $sTime;
 		}
 
-		public static function secondsToDays($iSeconds, $iDefault = null)
+		public static function secondsToDays(string|int $iSeconds, ?int $iDefault = null)
 		{
 			if(is_numeric($iSeconds))
 			{
@@ -275,7 +275,7 @@
 			return $iDefault;
 		}
 
-		public static function toFileSize($iBytes, $sFormat = 'mb', $iDecimals = 0)
+		public static function toFileSize(int $iBytes, string|false $sFormat = 'mb', int $iDecimals = 0)
 		{
 			$bDynamic = false;
 
@@ -313,7 +313,7 @@
 			return $iBytes;
 		}
 
-		public static function toLowercase($iValue, $iOffset = 0)
+		public static function toLowercase(string|int $iValue, int $iOffset = 0)
 		{
 			$a = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
 
@@ -332,7 +332,7 @@
 			return $a[$iValue];
 		}
 
-		public static function toRoman($iValue)
+		public static function toRoman(int $iValue)
 		{
 			$iValue = intval($iValue);
 			$sResult = '';
@@ -365,7 +365,7 @@
 		}
 
 		// 0 = A, 1 = B, ..., 25 = Z
-		public static function toUppercase($iValue, $iOffset = 0)
+		public static function toUppercase(int $iValue, int $iOffset = 0)
 		{
 			$a = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
 
@@ -384,7 +384,7 @@
 			return $a[$iValue];
 		}
 
-		public static function zeroFill($iValue, $iSize = 3)
+		public static function zeroFill(int $iValue, int $iSize = 3)
 		{
 			return clsString::fill('', strval(intval($iValue)), '0', $iSize);
 		}

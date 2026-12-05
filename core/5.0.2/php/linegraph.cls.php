@@ -13,7 +13,7 @@
 			$iHeight:		Height of the image
 			$xHeight:		Background color: '#HEXHEX' or array('red' => 123, 'green' => 123, 'blue' => 123) or false (transparent)
 		*/
-		public function __construct($iHeight, $xBackground = false)
+		public function __construct(int $iHeight, $xBackground = false)
 		{
 			$this->aData['background_color'] = ($xBackground ? clsGraph::getRGBA($xBackground) : false);
 			$this->aData['border_color'] = clsGraph::getRGB('#000000');
@@ -274,7 +274,7 @@ print_r(array('$bUseRowZero' => $bUseRowZero, '$iRowsNeeded' => $iRowsNeeded, '$
 			}
 		}
 
-		private function _drawDot($rImage, $x, $y, $iImageColor)
+		private function _drawDot($rImage, $x, $y, int $iImageColor)
 		{
 			imagefilledrectangle($rImage, $x - 1, $y - 1, $x + 1, $y + 1, $iImageColor);
 		}
@@ -424,7 +424,7 @@ print_r(array('$bUseRowZero' => $bUseRowZero, '$iRowsNeeded' => $iRowsNeeded, '$
 			return $fMaxValue;
 		}
 
-		public function getMaxDecimals($iMax = false)
+		public function getMaxDecimals(int|false $iMax = false)
 		{
 			$iMaxDecimals = 0;
 
@@ -518,18 +518,18 @@ print_r(array('$bUseRowZero' => $bUseRowZero, '$iRowsNeeded' => $iRowsNeeded, '$
 			Color of the part
 			Label of the part
 		*/
-		public function setPoint($fValue, $sLabel = false, $sAlternativeLabel = false)
+		public function setPoint(float $fValue, string|false $sLabel = false, string|false $sAlternativeLabel = false)
 		{
 			$this->aData['points'][] = array('label' => $sLabel, 'label_alternative' => $sAlternativeLabel, 'value' => floatval($fValue));
 		}
 
-		public function setBorder($iSize, $xColor)
+		public function setBorder(int $iSize, $xColor)
 		{
 			$this->aData['border_color'] = clsGraph::getRGB($xColor);
 			$this->aData['border_size'] = intval($iSize);
 		}
 
-		public function setDecimals($iDecimals = false)
+		public function setDecimals(int|false $iDecimals = false)
 		{
 			$this->aData['y_decimals'] = $iDecimals;
 		}
@@ -539,12 +539,12 @@ print_r(array('$bUseRowZero' => $bUseRowZero, '$iRowsNeeded' => $iRowsNeeded, '$
 			$this->aData['legenda'] = ($xLegenda ? (is_numeric($xLegenda) ? $xLegenda : 200) : 0);
 		}
 
-		public function setMaxValue($fMaxValue = false)
+		public function setMaxValue(float|false $fMaxValue = false)
 		{
 			$this->aData['y_max'] = $fMaxValue;
 		}
 
-		public function setMinValue($fMinValue = false)
+		public function setMinValue(float|false $fMinValue = false)
 		{
 			$this->aData['y_min'] = $fMinValue;
 		}
@@ -601,7 +601,7 @@ print_r(array('$bUseRowZero' => $bUseRowZero, '$iRowsNeeded' => $iRowsNeeded, '$
 			$sFilePath:		A filename to output the image
 							A filepath to store the image
 		*/
-		public function save($sFilePath, $bDestroy = true)
+		public function save(string $sFilePath, bool $bDestroy = true)
 		{
 			if(is_null($this->rImage))
 			{
@@ -616,7 +616,7 @@ print_r(array('$bUseRowZero' => $bUseRowZero, '$iRowsNeeded' => $iRowsNeeded, '$
 			}
 		}
 
-		private function _useRowZero($fMinValue, $fMaxValue, $fRange, $fStep, $iRowCount)
+		private function _useRowZero(float $fMinValue, float $fMaxValue, float $fRange, float $fStep, int $iRowCount)
 		{
 			if($fMinValue < 0)
 			{

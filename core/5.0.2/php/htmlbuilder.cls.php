@@ -62,7 +62,7 @@
 
 		private $aSettings = [];
 
-		public function __construct($aThemeLibraries = false)
+		public function __construct(array|bool|null $aThemeLibraries = false)
 		{
 			$this->sLanguageCode = clsHtmlBuilder::getLanguage();
 
@@ -615,7 +615,7 @@
 			return $sHtml;
 		}
 
-		public function output($sCallback = null)
+		public function output(callable|string|null $sCallback = null)
 		{
 			$sHtml = $this->toHtml();
 
@@ -629,30 +629,30 @@
 			exit;
 		}
 
-		public function addBody($sCode)
+		public function addBody(string $sCode)
 		{
 			$this->addHtmlCode($sCode);
 		}
 
 		// Add inline css code to the page
-		public function addBodyClass($sClassName)
+		public function addBodyClass(string $sClassName)
 		{
 			$this->setBodyAttribute('class', $sClassName, true);
 		}
 
-		public function addBodyCode($sCode)
+		public function addBodyCode(string $sCode)
 		{
 			$this->addHtmlCode($sCode);
 		}
 
 		// Add inline css code to the page
-		public function addClass($sClassName)
+		public function addClass(string $sClassName)
 		{
 			$this->setBodyAttribute('class', $sClassName, true);
 		}
 
 		// Add html to the body of the page
-		public function addComments($sText)
+		public function addComments(string $sText)
 		{
 			$aLines = explode(LF, str_replace(CR, '', $sText));
 
@@ -663,7 +663,7 @@
 		}
 
 		// Add inline css code to the page
-		public function addCssCode($sCode, $sType = 'after')
+		public function addCssCode(string $sCode, string $sType = 'after')
 		{
 			$aLines = explode(LF, str_replace(CR, '', $sCode));
 			$sType = strtolower($sType);
@@ -685,7 +685,7 @@
 		}
 
 		// Add a css file to the page
-		public function addCssFile($sHref, $sMedia = '', $bUnshift = false)
+		public function addCssFile(string $sHref, ?string $sMedia = '', bool $bUnshift = false)
 		{
 			if(empty($sMedia))
 			{
@@ -716,13 +716,13 @@
 			}
 		}
 
-		public function addHtml($sCode)
+		public function addHtml(string $sCode)
 		{
 			$this->addHtmlCode($sCode);
 		}
 
 		// Add html to the body of the page
-		public function addHtmlCode($sCode)
+		public function addHtmlCode(string $sCode)
 		{
 			$aLines = explode(LF, str_replace(CR, '', $sCode));
 
@@ -733,7 +733,7 @@
 		}
 
 		// Add icons
-		public function addIcon($sIconUrl, $iSize = 32)
+		public function addIcon(string $sIconUrl, int $iSize = 32)
 		{
 			if($iSize = intval($iSize))
 			{
@@ -742,7 +742,7 @@
 		}
 
 		// Add inline javascript code to the page
-		public function addJsCode($sCode, $sType = 'ONREADY')
+		public function addJsCode(string $sCode, mixed $sType = 'ONREADY')
 		{
 			$aLines = explode(LF, str_replace(CR, '', $sCode));
 
@@ -789,7 +789,7 @@
 		}
 
 		// Add a javascript file to the page
-		public function addJsFile($sHref, $sType = 'body', $bUnshift = false)
+		public function addJsFile(string $sHref, mixed $sType = 'body', bool $bUnshift = false)
 		{
 			if(!empty($sType) && is_string($sType) && in_array($sType, array('head', 'header', 'HEAD', 'HEADER')))
 			{
@@ -821,7 +821,7 @@
 			}
 		}
 
-		public function addLibraries($aLibraries = array('jquery', 'jqueryui', 'fontawesome', 'default'))
+		public function addLibraries(mixed $aLibraries = array('jquery', 'jqueryui', 'fontawesome', 'default'))
 		{
 			if(!is_array($aLibraries))
 			{
@@ -852,7 +852,7 @@
 			}
 		}
 
-		public function addModuleFile($sHref, $sType = 'body', $bUnshift = false)
+		public function addModuleFile(string $sHref, mixed $sType = 'body', bool $bUnshift = false)
 		{
 			if(!empty($sType) && is_string($sType) && in_array($sType, array('head', 'header', 'HEAD', 'HEADER')))
 			{
@@ -884,7 +884,7 @@
 			}
 		}
 
-		public function addStructuredData($xData, $sType = null, $sContext = 'https://schema.org')
+		public function addStructuredData($xData, ?string $sType = null, ?string $sContext = 'https://schema.org')
 		{
 			$aStructuredDataCollection = [];
 
@@ -1045,7 +1045,7 @@ tinymce.init({
 			return true;
 		}
 
-		public function get($sKey)
+		public function get(array|string $sKey)
 		{
 			$sKey = clsString::toSlug($sKey);
 
@@ -1062,7 +1062,7 @@ tinymce.init({
 			return $this->aSettings;
 		}
 
-		public function set($sKey, $xValue = null)
+		public function set(array|string $sKey, $xValue = null)
 		{
 			if(is_array($sKey))
 			{
@@ -1079,18 +1079,18 @@ tinymce.init({
 			}
 		}
 
-		public function setAlternateUrl($sLanguage, $sUrl)
+		public function setAlternateUrl(string $sLanguage, string $sUrl)
 		{
 			$this->aAlternateUrls[$sLanguage] = $sUrl;
 		}
 
-		public function setAlternateUrls($aAlternateUrls)
+		public function setAlternateUrls(array $aAlternateUrls)
 		{
 			$this->aAlternateUrls = $aAlternateUrls;
 		}
 
 		// Add inline css code to the page
-		public function setBodyAttribute($sKey, $sValue = '', $bAppend = true)
+		public function setBodyAttribute(string $sKey, string $sValue = '', bool $bAppend = true)
 		{
 			if(empty($this->aBodyAttributes[$sKey]) || ($bAppend === false))
 			{
@@ -1103,49 +1103,49 @@ tinymce.init({
 		}
 
 		// Add inline css code to the page
-		public function setBodyClass($sClassName)
+		public function setBodyClass(string $sClassName)
 		{
 			$this->setBodyAttribute('class', $sClassName, true);
 		}
 
 		// Set a javascript alert to the page (ideal for login/errormessages on backend).
-		public function setJsAlert($sAlertText = false)
+		public function setJsAlert(string|false $sAlertText = false)
 		{
 			$this->sBodyJsAlert = $sJavascriptAlert;
 		}
 
 		// Set Canonical URL
-		public function setCanonicalUrl($sUrl)
+		public function setCanonicalUrl(string $sUrl)
 		{
 			$this->sCanonicalUrl = $sUrl;
 		}
 
 		// Set Meta Description
-		public function setDescription($sDescription)
+		public function setDescription(string $sDescription)
 		{
 			$this->sDescription = $sDescription;
 		}
 
 		// Set favicon (should be located in BASE_DIR
-		public function setFavicon($sFavicon = false)
+		public function setFavicon(string|false $sFavicon = false)
 		{
 			$this->sFaviconUrl = $sFavicon;
 		}
 
 		// Set Meta Keywords
-		public function setKeywords($sKeywords)
+		public function setKeywords(string $sKeywords)
 		{
 			$this->sKeywords = $sKeywords;
 		}
 
 		// Set document language
-		public static function setLanguage($sLanguageCode)
+		public static function setLanguage(string $sLanguageCode)
 		{
 			self::$LANGUAGE_CODE = $sLanguageCode;
 		}
 
 		// Set document language
-		public function setLanguageCode($sLanguageCode = 'en-us')
+		public function setLanguageCode(string $sLanguageCode = 'en-us')
 		{
 			clsHtmlBuilder::setLanguage($sLanguageCode);
 			$this->sLanguageCode = $sLanguageCode;
@@ -1180,18 +1180,18 @@ tinymce.init({
 		}
 
 		// Set Next URL
-		public function setNextUrl($sUrl)
+		public function setNextUrl(string $sUrl)
 		{
 			$this->sNextUrl = $sUrl;
 		}
 
 		// Set Meta Robots
-		public function setRobots($sRobots = 'index/follow')
+		public function setRobots(string $sRobots = 'index/follow')
 		{
 			$this->sRobots = $sRobots;
 		}
 
-		public function setScroll($iTop = null, $iLeft = null)
+		public function setScroll(string|int|null $iTop = null, string|int|null $iLeft = null)
 		{
 			if($iTop === null)
 			{
@@ -1229,62 +1229,62 @@ jQuery('html').scrollLeft(" . $iLeft . ");";
 			}
 		}
 
-		public function setOpenGraphTitle($sTitle = '')
+		public function setOpenGraphTitle(string $sTitle = '')
 		{
 			$this->sOpenGraphTitle = $sTitle;
 		}
 
-		public function setOpenGraphDescription($sDescription = '')
+		public function setOpenGraphDescription(string $sDescription = '')
 		{
 			$this->sOpenGraphDescription = $sDescription;
 		}
 
-		public function setOpenGraphImage($sImage = '')
+		public function setOpenGraphImage(string $sImage = '')
 		{
 			$this->sOpenGraphImage = $sImage;
 		}
 
-		public function setOpenGraphUrl($sUrl = '')
+		public function setOpenGraphUrl(string $sUrl = '')
 		{
 			$this->sOpenGraphUrl = $sUrl;
 		}
 
-		public function setOpenGraphType($sType = 'website')
+		public function setOpenGraphType(string $sType = 'website')
 		{
 			$this->sOpenGraphType = $sType;
 		}
 
-		public function setOpenGraphLocale($sLocale = 'nl_NL')
+		public function setOpenGraphLocale(string $sLocale = 'nl_NL')
 		{
 			$this->sOpenGraphLocale = $sLocale;
 		}
 
 		// Set Previous URL
-		public function setPrevUrl($sUrl)
+		public function setPrevUrl(string $sUrl)
 		{
 			$this->setPreviousUrl($sUrl);
 		}
 
 		// Set Previous URL
-		public function setPreviousUrl($sUrl)
+		public function setPreviousUrl(string $sUrl)
 		{
 			$this->sPreviousUrl = $sUrl;
 		}
 
-		public function setTagManager($sCode, $aConsent = [])
+		public function setTagManager(string $sCode, array $aConsent = [])
 		{
 			$this->sTagManagerCode = $sCode;
 			$this->aTagManagerConsent = $aConsent;
 		}
 
 		// Set the title of the page
-		public function setTitle($sTitle)
+		public function setTitle(string $sTitle)
 		{
 			$this->sTitle = $sTitle;
 		}
 
 		// Get the current tag value
-		public function getTag($sName)
+		public function getTag(string $sName)
 		{
 			if($this->issetTag($sName))
 			{
@@ -1295,13 +1295,13 @@ jQuery('html').scrollLeft(" . $iLeft . ");";
 		}
 
 		// See if given tag is set
-		public function issetTag($sName)
+		public function issetTag(string $sName)
 		{
 			return (isset($this->aTags[$sName]) == true);
 		}
 
 		// Add a tag to the tag-list
-		public function setTag($sName, $sValue, $bOverride = true)
+		public function setTag(string $sName, string $sValue, bool $bOverride = true)
 		{
 			if($bOverride || !$this->issetTag($sName))
 			{
@@ -1309,7 +1309,7 @@ jQuery('html').scrollLeft(" . $iLeft . ");";
 			}
 		}
 
-		public static function getLanguage($bShort = false)
+		public static function getLanguage(bool $bShort = false)
 		{
 			if($bShort)
 			{
@@ -1319,7 +1319,7 @@ jQuery('html').scrollLeft(" . $iLeft . ");";
 			return self::$LANGUAGE_CODE;
 		}
 
-		public function getLanguageCode($bShort = false)
+		public function getLanguageCode(bool $bShort = false)
 		{
 			if($bShort)
 			{

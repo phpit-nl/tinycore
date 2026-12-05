@@ -23,7 +23,7 @@
 		protected $bUploadFiles = false;
 		protected $aUploadedFiles = [];
 
-		public function __construct($aOptions = null, $aData = null)
+		public function __construct(?array $aOptions = null, array|bool|null $aData = null)
 		{
 			if(!is_array($aOptions))
 			{
@@ -171,7 +171,7 @@
 			}
 		}
 
-		public function addButton($aButton)
+		public function addButton(mixed $aButton)
 		{
 			if(is_array($aButton))
 			{
@@ -270,7 +270,7 @@
 			}
 		}
 
-		public function addButtons($aButtons)
+		public function addButtons(array $aButtons)
 		{
 			foreach($aButtons as $aButton)
 			{
@@ -283,7 +283,7 @@
 			$this->addButton(false);
 		}
 
-		public function addField($aField)
+		public function addField(array $aField)
 		{
 			$xData = null;
 
@@ -316,7 +316,7 @@
 			}
 		}
 
-		public function addFields($aFields)
+		public function addFields(array $aFields)
 		{
 			foreach($aFields as $aField)
 			{
@@ -324,7 +324,7 @@
 			}
 		}
 
-		public function addHtml($sHtml, $aFieldSettings = [])
+		public function addHtml(string $sHtml, array $aFieldSettings = [])
 		{
 			$this->addField(array_merge([
 				'default' => $sHtml,
@@ -335,7 +335,7 @@
 			], $aFieldSettings));
 		}
 
-		public function addJsCode($sCode, $sType = 'ONREADY')
+		public function addJsCode(string $sCode, string $sType = 'ONREADY')
 		{
 			if(empty($this->aSettings['javascripts']))
 			{
@@ -349,7 +349,7 @@
 			$this->aSettings['javascripts'][$sType][] = $sCode;
 		}
 
-		public function addSeparator($aFieldSettings = [])
+		public function addSeparator(array $aFieldSettings = [])
 		{
 			$this->addField(array_merge([
 				'default' => '<hr>',
@@ -360,12 +360,12 @@
 			], $aFieldSettings));
 		}
 
-		public function addSeperator($aFieldSettings = [])
+		public function addSeperator(array $aFieldSettings = [])
 		{
 			return $this->addSeparator($aFieldSettings);
 		}
 
-		public function addSpacer($aFieldSettings = [])
+		public function addSpacer(array $aFieldSettings = [])
 		{
 			$this->addField(array_merge([
 				'default' => '&nbsp;',
@@ -376,7 +376,7 @@
 			], $aFieldSettings));
 		}
 
-		public function addTab($aTab)
+		public function addTab(array $aTab)
 		{
 			if(empty($aTab['label']))
 			{
@@ -402,7 +402,7 @@
 			}
 		}
 
-		public function addTabs($aTabs)
+		public function addTabs(array|string $aTabs)
 		{
 			foreach($aTabs as $aTab)
 			{
@@ -410,7 +410,7 @@
 			}
 		}
 
-		public function createMissingTableColumns($sTableName)
+		public function createMissingTableColumns(string $sTableName)
 		{
 			if(DEBUG_MODE >= 5)
 			{
@@ -515,7 +515,7 @@
 			$this->aUploadedFiles = [];
 		}
 
-		public function doPost($bSetDefaultError = true, $bStoreFiles = true)
+		public function doPost(bool $bSetDefaultError = true, bool $bStoreFiles = true)
 		{
 			if(clsPost::isForm($this->sName, $this->aSettings['protection']))
 			{
@@ -601,7 +601,7 @@
 			}
 		}
 
-		public function get($sKey, $xDefault = null)
+		public function get(array|string $sKey, $xDefault = null)
 		{
 			if(array_key_exists($sKey, $this->aSettings))
 			{
@@ -616,7 +616,7 @@
 			return $this->sActiveTab;
 		}
 
-		public function getAfter($aParams = [])
+		public function getAfter(array $aParams = [])
 		{
 			if(!empty($this->aSettings['after_callback']))
 			{
@@ -648,7 +648,7 @@
 			return '';
 		}
 
-		public function getAppend($aParams = [])
+		public function getAppend(array $aParams = [])
 		{
 			if(!empty($this->aSettings['append_callback']))
 			{
@@ -680,7 +680,7 @@
 			return '';
 		}
 
-		public function getBefore($aParams = [])
+		public function getBefore(array $aParams = [])
 		{
 			if(!empty($this->aSettings['before_callback']))
 			{
@@ -732,7 +732,7 @@
 			return '';
 		}
 
-		public function getError($iIndex = 0)
+		public function getError(int $iIndex = 0)
 		{
 			if(sizeof($this->aErrors) > $iIndex)
 			{
@@ -747,7 +747,7 @@
 			return $this->aErrors;
 		}
 
-		public function getField($sFieldName)
+		public function getField(string $sFieldName)
 		{
 			foreach($this->aFields as $oField)
 			{
@@ -765,7 +765,7 @@
 			return $this->aFields;
 		}
 
-		public function getFieldValue($sFieldName)
+		public function getFieldValue(string $sFieldName)
 		{
 			if($oField = $this->getField($sFieldName))
 			{
@@ -775,7 +775,7 @@
 			return null;
 		}
 
-		public static function getFormData($sFormName)
+		public static function getFormData(string $sFormName)
 		{
 			if(!empty($_SESSION['forms'][$sFormName]['data']))
 			{
@@ -785,7 +785,7 @@
 			return null;
 		}
 
-		public function getJavascript($bSections = true)
+		public function getJavascript(bool $bSections = true)
 		{
 			if($bSections)
 			{
@@ -825,7 +825,7 @@
 			return $this->sName;
 		}
 
-		public function getPrepend($aParams = [])
+		public function getPrepend(array $aParams = [])
 		{
 			if(!empty($this->aSettings['prepend_callback']))
 			{
@@ -857,7 +857,7 @@
 			return '';
 		}
 
-		public static function getProtectionField($sFormName)
+		public static function getProtectionField(?string $sFormName)
 		{
 			if(!empty($sFormName))
 			{
@@ -871,7 +871,7 @@
 			return '';
 		}
 
-		public function getQueryValue($sFieldName)
+		public function getQueryValue(string $sFieldName)
 		{
 			if($oField = $this->getField($sFieldName))
 			{
@@ -886,7 +886,7 @@
 			return clsResourceForm::getFormData($this->sName);
 		}
 
-		public function getValues($sGroupName = null, $sLanguageCode = null)
+		public function getValues(?string $sGroupName = null, ?string $sLanguageCode = null)
 		{
 			$aValues = [];
 
@@ -936,7 +936,7 @@
 			return !empty($this->aSettings['disabled']);
 		}
 
-		public function isPosted($bDoPost = false)
+		public function isPosted(bool $bDoPost = false)
 		{
 			if(!empty($this->sName))
 			{
@@ -956,7 +956,7 @@
 			return false;
 		}
 
-		public function loadCss($oHtmlBuilder)
+		public function loadCss(mixed $oHtmlBuilder)
 		{
 			if(is_object($oHtmlBuilder) && is_array($this->aSettings['css']) && sizeof($this->aSettings['css']))
 			{
@@ -983,7 +983,7 @@
 			return false;
 		}
 
-		public function loadJavascript($oHtmlBuilder)
+		public function loadJavascript(mixed $oHtmlBuilder)
 		{
 			if($oHtmlBuilder && is_object($oHtmlBuilder))
 			{
@@ -1010,12 +1010,12 @@
 			clsResourceForm::setFormData($this->sName, $this->getQueryValues());
 		}
 
-		public function set($sKey, $xValue)
+		public function set(string $sKey, $xValue)
 		{
 			$this->aSettings[$sKey] = $xValue;
 		}
 
-		public function setActiveTab($sTab = true)
+		public function setActiveTab(mixed $sTab = true)
 		{
 			if(is_bool($sTab) && $sTab) // Detect active tab from post/get
 			{
@@ -1053,7 +1053,7 @@
 			}
 		}
 
-		public function setButtons($aButtons)
+		public function setButtons(array $aButtons)
 		{
 			$this->aButtons = [];
 
@@ -1063,13 +1063,13 @@
 			}
 		}
 
-		public function setCaptcha($bCaptcha, $bHideCaptchaLabels = false)
+		public function setCaptcha(bool $bCaptcha, bool $bHideCaptchaLabels = false)
 		{
 			$this->aSettings['captcha'] = $bCaptcha;
 			$this->aSettings['captcha_no_labels'] = $bHideCaptchaLabels;
 		}
 
-		public function setData($aData, $bMerge = true)
+		public function setData(array $aData, bool $bMerge = true)
 		{
 			if(!$bMerge)
 			{
@@ -1082,7 +1082,7 @@
 			}
 		}
 
-		public function setError($sText = false, $sFile = false, $iLine = false)
+		public function setError(array|string|false $sText = false, string|false $sFile = false, string|int|false $iLine = false)
 		{
 			if($sText === false)
 			{
@@ -1092,7 +1092,7 @@
 			clsUser::error($sText, $sFile, $iLine);
 		}
 
-		public function setFields($aFields)
+		public function setFields(array $aFields)
 		{
 			$this->bUploadFiles = false;
 			$this->aFields = [];
@@ -1103,7 +1103,7 @@
 			}
 		}
 
-		public static function setFormData($sFormName, $aData = null)
+		public static function setFormData(?string $sFormName, ?array $aData = null)
 		{
 			if(!empty($sFormName))
 			{
@@ -1111,24 +1111,24 @@
 			}
 		}
 
-		public function setReloadTabs($bReload = true)
+		public function setReloadTabs(bool $bReload = true)
 		{
 			$this->bReloadTabs = ($bReload ? true : false);
 			$this->setActiveTab($bReload);
 		}
 
-		public function setSavedData($aData = null)
+		public function setSavedData(?array $aData = null)
 		{
 			clsResourceForm::setFormData($this->sName, $aData);
 		}
 
-		public function setUploadedFile($sFilePath)
+		public function setUploadedFile(string $sFilePath)
 		{
 			$this->aUploadedFiles[] = $sFilePath;
 		}
 
 		// Load form output as html
-		public function toHtml($aParams = [])
+		public function toHtml(array $aParams = [])
 		{
 			global $oHtmlBuilder;
 			$iTabActive = null;
@@ -1398,7 +1398,7 @@
 			return $sHtml;
 		}
 
-		public static function validateProtectionField($sFormName, $bPostValid = true)
+		public static function validateProtectionField(string $sFormName, bool $bPostValid = true)
 		{
 			if(!empty($_SESSION['forms'][$sFormName]['secure_field_name']) && !empty($_SESSION['forms'][$sFormName]['secure_field_value']))
 			{
@@ -1438,7 +1438,7 @@
 
 
 
-		public function getTranslationQueryValues($sLanguageCode)
+		public function getTranslationQueryValues(?string $sLanguageCode)
 		{
 			$aValues = [];
 
@@ -1482,7 +1482,7 @@
 		// false = field has NO group
 		// true = field has ANY group
 		// name = field matches group
-		public function getGroupValues($sGroupName = false, $bTranslations = true)
+		public function getGroupValues(string|false $sGroupName = false, bool $bTranslations = true)
 		{
 			$aValues = [];
 			$aTranslations = [];
@@ -1532,7 +1532,7 @@
 		}
 
 		// Fetch all values (settings & translations combined)
-		public function getQueryValues($bTranslations = true)
+		public function getQueryValues(bool $bTranslations = true)
 		{
 			$aValues = [];
 			$aTranslations = [];

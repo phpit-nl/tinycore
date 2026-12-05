@@ -2,17 +2,17 @@
 
 	class clsYoutube
 	{
-		public static function getEmbedUrl($sUrl)
+		public static function getEmbedUrl(string $sUrl)
 		{
 			return self::getUrl($sUrl, 'embed');
 		}
 
-		public static function getVideoUrl($sUrl)
+		public static function getVideoUrl(string $sUrl)
 		{
 			return self::getUrl($sUrl, 'video');
 		}
 
-		public static function getVideoCode($sUrl)
+		public static function getVideoCode(string $sUrl)
 		{
 			if($iOffset = strpos($sUrl, '?v='))
 			{
@@ -37,7 +37,7 @@
 			return '';
 		}
 
-		public static function getUrl($sUrl, $sType = 'video')
+		public static function getUrl(string $sUrl, array|string $sType = 'video')
 		{
 			$a = parse_url($sUrl);
 			$q = [];

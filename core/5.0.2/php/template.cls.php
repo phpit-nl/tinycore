@@ -7,7 +7,7 @@
 		protected $aTags;
 		protected $sType;
 
-		public function __construct($sData = false, $sType = 'html')
+		public function __construct(string|false $sData = false, string $sType = 'html')
 		{
 			// Assign default {tags}
 			$this->aTags = [
@@ -77,7 +77,7 @@
 		}
 
 		// Render the template output
-		public function getData($bProcessTags = true)
+		public function getData(bool $bProcessTags = true)
 		{
 			$sData = $this->sData ?: '';
 
@@ -130,7 +130,7 @@
 		}
 
 		// Detect all {tags} in raw template data
-		public function getDataTags($sData = false)
+		public function getDataTags(string|false $sData = false)
 		{
 			if($sData === false)
 			{
@@ -154,12 +154,12 @@
 		}
 
 		// See if {tag} is set in $this->aTags
-		public function issetTag($sName)
+		public function issetTag(string $sName)
 		{
 			return (isset($this->aTags[$sName]) ? true : false);
 		}
 
-		public static function getStyle($aStyle)
+		public static function getStyle(array $aStyle)
 		{
 			$sStyle = '';
 
@@ -272,7 +272,7 @@
 		}
 
 		// See if {tag} exists in template data
-		public function isTag($sName)
+		public function isTag(string $sName)
 		{
 			$aTags = $this->getTags();
 			return (in_array($sName, $aTags) ? true : false);
@@ -283,7 +283,7 @@
 			$aMailSettings 	- ['name' => '', 'from' => '', 'to' => '', 'cc' => ['mail@example.com', 'mail@example.com', ..], 'subject' => '', 'attachments' => [], 'priority' => 3, 'bounce' => false]
 			$aMailContent 	- ['tag.name' => '<b>Tag</b> value', ..]
 		*/
-		public static function sendMail($sTemplate, $aMailSettings, $aMailContent = null)
+		public static function sendMail(?string $sTemplate, array $aMailSettings, ?array $aMailContent = null)
 		{
 			$aMailSettings = array_merge([
 				'name' => '', // Sender name
@@ -421,7 +421,7 @@
 		}
 
 		// Set the raw template data
-		public function setData($sData = false, $sType = 'html')
+		public function setData(string|false $sData = false, string $sType = 'html')
 		{
 			$this->sData = '';
 			$this->sFile = false;
@@ -458,7 +458,7 @@
 		}
 
 		// Assign a value to a tag
-		public function setRecord($aRecord, $sPrefix = '', $bEscapeHtmlBR = null)
+		public function setRecord(array $aRecord, string $sPrefix = '', ?bool $bEscapeHtmlBR = null)
 		{
 			if($bEscapeHtmlBR || (is_null($bEscapeHtmlBR) && ($this->sType == 'html')))
 			{
@@ -498,13 +498,13 @@
 			}
 		}
 
-		public function setStyle($aStyle, $sElement = null)
+		public function setStyle(array $aStyle, ?string $sElement = null)
 		{
 			$this->aTags['content.style' . ($sElement ? '.' . $sElement : '')] = clsTemplate::getStyle($aStyle);
 		}
 
 		// Assign a value to a tag
-		public function setTag($sName, $sValue, $bOverride = true, $bEscapeHtmlBR = null)
+		public function setTag(string $sName, mixed $sValue, bool $bOverride = true, ?bool $bEscapeHtmlBR = null)
 		{
 			if(is_null($sValue))
 			{
@@ -545,7 +545,7 @@
 			return false;
 		}
 
-		public function setTags($aTags, $bEscapeHtmlBR = null)
+		public function setTags(array $aTags, ?bool $bEscapeHtmlBR = null)
 		{
 			foreach($aTags as $k => $v)
 			{

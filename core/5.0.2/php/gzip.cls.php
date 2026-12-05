@@ -2,7 +2,7 @@
 
 	class clsGzip
 	{
-		public static function compress($sData, $bGzip = null)
+		public static function compress(string $sData, ?bool $bGzip = null)
 		{
 			if($bGzip === null)
 			{

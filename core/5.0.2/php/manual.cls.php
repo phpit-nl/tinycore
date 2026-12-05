@@ -2,7 +2,7 @@
 
 	class clsManual
 	{
-		public static function getFunctionHtml($aFunction, $aClass = null)
+		public static function getFunctionHtml(array $aFunction, ?array $aClass = null)
 		{
 			$sHtml = '';
 

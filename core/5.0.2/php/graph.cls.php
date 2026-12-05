@@ -38,7 +38,7 @@
 			return '';
 		}
 
-		public static function getDecimals($fValue, $bStripTrailingZero = true, $iMaxDecimals = 12)
+		public static function getDecimals(float $fValue, bool $bStripTrailingZero = true, int $iMaxDecimals = 12)
 		{
 			$sValue = number_format($fValue, $iMaxDecimals, '.', '');
 
@@ -58,12 +58,12 @@
 			return 0;
 		}
 
-		public static function getStringHeight($iFontSize, $sString = false)
+		public static function getStringHeight(int $iFontSize, string|false $sString = false)
 		{
 			return imagefontheight($iFontSize);
 		}
 
-		public static function getStringWidth($iFontSize, $sString = false)
+		public static function getStringWidth(int $iFontSize, string|false $sString = false)
 		{
 			return imagefontwidth($iFontSize) * $sString;
 		}
@@ -217,7 +217,7 @@
 			return $aColor;
 		}
 
-		protected static function isHexColor($sColor)
+		protected static function isHexColor(mixed $sColor)
 		{
 			if(is_string($sColor) && (strcmp($sColor, '') !== 0))
 			{
@@ -235,7 +235,7 @@
 			$sFilePath:		A filepath to output the image
 							A filepath to store the image
 		*/
-		public static function saveImage($rImage, $sFilePath)
+		public static function saveImage($rImage, string $sFilePath)
 		{
 			if(strpos($sFilePath, '/') === false)
 			{
@@ -255,7 +255,7 @@
 			}
 		}
 
-		public static function setImageBackground($rImage, $aColor = false)
+		public static function setImageBackground($rImage, array|false $aColor = false)
 		{
 			$iBackgroundColor = false;
 
@@ -290,7 +290,7 @@
 			return $iBackgroundColor;
 		}
 
-		public static function setImageColor($rImage, $aColor)
+		public static function setImageColor($rImage, array $aColor)
 		{
 			if(array_key_exists('alpha', $aColor))
 			{

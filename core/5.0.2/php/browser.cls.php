@@ -44,7 +44,7 @@
 			return $aHeaders;
 		}
 
-		public static function getRequestHeader($sHeaderKey)
+		public static function getRequestHeader(string $sHeaderKey)
 		{
 			foreach(apache_request_headers() as $k => $v)
 			{
@@ -117,7 +117,7 @@
 			return '';
 		}
 
-		public static function isBanned($bGetReason = false)
+		public static function isBanned(bool $bGetReason = false)
 		{
 			// Log browsers in /temp/logs/
 			$sFilePath = ROOT_PATH . '/temp/banned/' . clsBrowser::getIp() . '.json';
@@ -144,7 +144,7 @@
 			return false;
 		}
 
-		public static function isBlocked($bGetReason = false)
+		public static function isBlocked(bool $bGetReason = false)
 		{
 			$bCreateLog = true;
 
@@ -253,7 +253,7 @@ PRIMARY KEY (`id`)
 			}
 		}
 
-		public static function setBanned($sDescription = false)
+		public static function setBanned(string|false $sDescription = false)
 		{
 			// Log browsers in /temp/logs/
 			$sFilePath = ROOT_PATH . '/temp/banned/' . clsBrowser::getIp() . '.json';
@@ -262,7 +262,7 @@ PRIMARY KEY (`id`)
 			clsJson::saveFile($sFilePath, $aFileData);
 		}
 
-		public static function toArray($aParams = [])
+		public static function toArray(array|string $aParams = [])
 		{
 			$aJson = [];
 
@@ -291,7 +291,7 @@ PRIMARY KEY (`id`)
 			return $aJson;
 		}
 
-		public static function toTable($aParams = [], $iLabelWidth = false)
+		public static function toTable(array|int $aParams = [], int|false $iLabelWidth = false)
 		{
 			$sTable = '<table border="1" cellpadding="10" cellspacing="0" width="100%">';
 			$sTable .= '<tr><td width="' . (intval($iLabelWidth) ?: 'auto') . '">IP</td><td>' . clsString::escapeHtml(static::getIp()) . '</td></tr>';

@@ -38,7 +38,7 @@
 		public static $_UBB_REMOVE_ELEMENTS = array('font', 'color', 'size', 'table', 'tr', 'td');
 		public static $_UBB_MERGE_ELEMENTS = array('left', 'right', 'center', 'justify', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'ul', 'ol', 'b', 'i', 'u', 's', 'sub', 'sup', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6'); // Elements that can be merged
 
-		public static function repairUbb($sUbb)
+		public static function repairUbb(string $sUbb)
 		{
 			// Replace deprecated tags
 			$sUbb = self::replaceUbb($sUbb, '[p]', '[p1]');
@@ -295,7 +295,7 @@
 			return $sUbb;
 		}
 
-		public static function replaceUbb($sUbb, $sSearch, $sReplace)
+		public static function replaceUbb(string $sUbb, string $sSearch, string $sReplace)
 		{
 			while(strpos($sUbb, $sSearch) !== false)
 			{
@@ -305,7 +305,7 @@
 			return $sUbb;
 		}
 
-		public static function splitUbb($sUbb)
+		public static function splitUbb(string $sUbb)
 		{
 			$aStack = [];
 			$iOffset1 = strpos($sUbb, '[');
@@ -402,7 +402,7 @@
 			return $aStack;
 		}
 
-		public static function parseBlock($sUbb, $bSeo = false, $aAllowedTags = false, $bNoAutoParagraph = false)
+		public static function parseBlock(mixed $sUbb, ?bool $bSeo = false, array|string|false $aAllowedTags = false, bool $bNoAutoParagraph = false)
 		{
 			$bDebug = false;
 			$bSeo = !empty($bSeo);
@@ -779,7 +779,7 @@ if($bDebug)
 			return $sHtmlBuffer;
 		}
 
-		public static function parseLine($sUbb, $bSeo = false, $aAllowedTags = false)
+		public static function parseLine(string $sUbb, bool $bSeo = false, array|false $aAllowedTags = false)
 		{
 			$sUbb = str_replace("\r\n", "\n", $sUbb);
 			$sUbb = str_replace("\r", "\n", $sUbb);
@@ -808,7 +808,7 @@ if($bDebug)
 			return $sHtml;
 		}
 
-		public static function toDiv($sUbb, $bSeo = false, $aAllowedTags = false, $bNoAutoParagraph = false)
+		public static function toDiv(string $sUbb, bool $bSeo = false, array|false $aAllowedTags = false, bool $bNoAutoParagraph = false)
 		{
 			$sHtml = self::parseBlock($sUbb, $bSeo, $aAllowedTags, $bNoAutoParagraph);
 
@@ -820,13 +820,13 @@ if($bDebug)
 			return $sHtml;
 		}
 
-		public static function toHtml($sUbb, $bSeo = false, $aAllowedTags = false, $bNoAutoParagraph = false)
+		public static function toHtml(string $sUbb, bool $bSeo = false, array|false $aAllowedTags = false, bool $bNoAutoParagraph = false)
 		{
 			return self::parseBlock($sUbb, $bSeo, $aAllowedTags, $bNoAutoParagraph);
 		}
 
 
-		public static function toLabel($sUbb, $bSeo = false, $aAllowedTags = false)
+		public static function toLabel(string $sUbb, bool $bSeo = false, array|false $aAllowedTags = false)
 		{
 			if($aAllowedTags === false)
 			{
@@ -843,7 +843,7 @@ if($bDebug)
 			return $sHtml;
 		}
 
-		public static function toSpan($sUbb, $bSeo = false, $aAllowedTags = false, $bNoAutoParagraph = false)
+		public static function toSpan(string $sUbb, bool $bSeo = false, array|false $aAllowedTags = false, bool $bNoAutoParagraph = false)
 		{
 			$sHtml = self::parseBlock($sUbb, $bSeo, $aAllowedTags, $bNoAutoParagraph);
 
@@ -855,7 +855,7 @@ if($bDebug)
 			return $sHtml;
 		}
 
-		public static function toTitle($sUbb, $bSeo = false, $aAllowedTags = false, $sTag = 'title')
+		public static function toTitle(string $sUbb, bool $bSeo = false, array|false $aAllowedTags = false, string $sTag = 'title')
 		{
 			$sHtml = self::parseLine($sUbb, $bSeo, $aAllowedTags);
 
@@ -899,7 +899,7 @@ if($bDebug)
 			return $sHtml;
 		}
 
-		public static function _escapeHtml($sString, $bLinks = true)
+		public static function _escapeHtml(string $sString, bool $bLinks = true)
 		{
 			$sString = str_replace(array('&', '"', '<', '>'), array('&amp;', '&quot;', '&lt;', '&gt;'), $sString);
 

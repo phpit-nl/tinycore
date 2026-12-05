@@ -25,7 +25,7 @@ class oResourceBackup extends oResource
 		}
 	}
 
-	public function getResource($aParams = [])
+	public function getResource(array $aParams = [])
 	{
 		if($aRecordData = $this->a('record_settings'))
 		{
@@ -41,7 +41,7 @@ class oResourceBackup extends oResource
 	}
 
 	// Create a clsResourceList object
-	public static function loadResourceList($aParams = [])
+	public static function loadResourceList(array $aParams = [])
 	{
 		$sBefore = '';
 
@@ -127,7 +127,7 @@ class oResourceBackup extends oResource
 		return false;
 	}
 
-	protected static function _setResourceFields($oForm, $oResource = null, $aParams = [], $bEdit = false)
+	protected static function _setResourceFields(object $oForm, ?object $oResource = null, array $aParams = [], bool $bEdit = false)
 	{
 		$oForm->addTab(['label' => t('General'), 'value' => 'general']);
 

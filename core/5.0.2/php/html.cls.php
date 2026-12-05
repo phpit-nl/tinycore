@@ -2,7 +2,7 @@
 
 	class clsHtml
 	{
-		public static function addBR($sHtml)
+		public static function addBR(string $sHtml)
 		{
 			$bReplace = true;
 
@@ -39,7 +39,7 @@
 			return $sHtml;
 		}
 
-		public static function addJavascript($sString)
+		public static function addJavascript(string $sString)
 		{
 			if(!clsString::startsWith($sString, 'javascript:'))
 			{
@@ -49,7 +49,7 @@
 			return trim($sString);
 		}
 
-		public static function addTabs($sHtml, $iTabCount = 1)
+		public static function addTabs(string $sHtml, int $iTabCount = 1)
 		{
 			$sHtml = str_replace("\r\n", "\n", $sHtml);
 			$sHtml = str_replace("\r", "\n", $sHtml);
@@ -73,7 +73,7 @@
 			return $sOutput;
 		}
 
-		public static function escapeHtml($sHtml, $bStrict = true)
+		public static function escapeHtml(string $sHtml, bool $bStrict = true)
 		{
 			if(clsSyntax::isHtml($sHtml))
 			{
@@ -83,7 +83,7 @@
 			return clsString::escapeHtml($sHtml, $bStrict);
 		}
 
-		public static function fixEmails($sData)
+		public static function fixEmails(string $sData)
 		{
 			$aSearch = [];
 			$aReplace = [];
@@ -110,7 +110,7 @@
 		}
 
 		// Add rel="nofollow" to links
-		public static function fixExternalUrls($sData)
+		public static function fixExternalUrls(string $sData)
 		{
 			$bNofollowInternal = false;
 
@@ -181,7 +181,7 @@
 		}
 
 		// Fix Youtube URLs
-		public static function fixGoogleMapsLinks($sData)
+		public static function fixGoogleMapsLinks(string $sData)
 		{
 			$aMatches = [];
 			preg_match_all('/"http([^"]+)maps\.google\.([^"]+)"/', $sData, $aMatches);
@@ -197,7 +197,7 @@
 			return $sData;
 		}
 
-		public static function fixHtml($sData)
+		public static function fixHtml(string $sData)
 		{
 			while(($iOffset = clsString::getOffset($sData, '<div id="_mcePaste" style="position: absolute; left: -10000px; top: 0px; width: 1px; height: 1px; overflow: hidden;">')) !== false)
 			{
@@ -210,7 +210,7 @@
 			return clsString::replace(array(' id=""', ' class=""', ' style=""', '</img>', ' colspan="1"', ' rowspan="1"', ' id="_mcePaste" style="position: absolute; left: -10000px; top: 0px; width: 1px; height: 1px; overflow-x: hidden; overflow-y: hidden;"', ' id="_mcePaste" style="position: absolute; left: -10000px; top: 0px; width: 1px; height: 1px; overflow: hidden;"'), '', $sData);
 		}
 
-		public static function fixImplicitLinks($sHtml)
+		public static function fixImplicitLinks(string $sHtml)
 		{
 			// Find: http://, https://, ftp://, www., ftp.
 
@@ -285,7 +285,7 @@
 		}
 
 		// ..
-		public static function fixInternalUrls($sHtml)
+		public static function fixInternalUrls(string $sHtml)
 		{
 			/*
 				Fix URL errors
@@ -368,12 +368,12 @@
 			return $sHtml;
 		}
 
-		public static function fixRelativeUrls($sData)
+		public static function fixRelativeUrls(string $sData)
 		{
 			return clsString::replace(array('href="/', 'href="../', 'src="/', 'src="../'), array('href="' . ROOT_URL . '/', 'href="' . ROOT_URL . '/', 'src="' . ROOT_URL . '/', 'src="' . ROOT_URL . '/'), $sData);
 		}
 
-		public static function fixSeoTags($sHtml)
+		public static function fixSeoTags(string $sHtml)
 		{
 			$aSearch = array('<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>', '<p>', '<p1>', '<p2>', '<p3>');
 			$aReplace = array('<h1 class="h1">', '<h2 class="h2">', '<h3 class="h3">', '<h4 class="h4">', '<h5 class="h5">', '<h6 class="h6">', '<p class="p1">', '<p class="p1">', '<p class="p2">', '<p class="p3">');
@@ -383,13 +383,13 @@
 			return $sHtml;
 		}
 
-		protected static function fixXhtml($sData)
+		protected static function fixXhtml(string $sData)
 		{
 			return clsString::replace(array(' />', '/>'), array('>', '>'), $sData);
 		}
 
 		// Fix Youtube URLs
-		public static function fixYoutubeLinks($sData)
+		public static function fixYoutubeLinks(string $sData)
 		{
 			$aMatches = [];
 			preg_match_all('/"http([^"]+)\.youtube\.([^"]+)"/', $sData, $aMatches);
@@ -405,7 +405,7 @@
 			return $sData;
 		}
 
-		public static function getActionParams($sAction, $xParams = false, $sConfirm = false)
+		public static function getActionParams(string $sAction, $xParams = false, string|false|null $sConfirm = false)
 		{
 			$sHtml = ' data-action="' . clsString::toSlug($sAction) . '"';
 
@@ -429,7 +429,7 @@
 			return $sHtml;
 		}
 
-		public static function getAjaxParams($sAction, $xParams = false, $sConfirm = false)
+		public static function getAjaxParams(string $sAction, $xParams = false, string|false|null $sConfirm = false)
 		{
 			$sHtml = ' data-ajax="' . clsString::toSlug($sAction) . '"';
 
@@ -453,7 +453,7 @@
 			return $sHtml;
 		}
 
-		public static function getAttributeValue($sHtml, $sAttribute)
+		public static function getAttributeValue(string $sHtml, string $sAttribute)
 		{
 			$sAttribute = clsString::escapeRegex($sAttribute);
 
@@ -482,7 +482,7 @@
 			return '';
 		}
 
-		public function getBackgroundImage($aMediaData, $sMethod = 'cover', $sRatio = '4x3', $sResize = null)
+		public function getBackgroundImage(array $aMediaData, string $sMethod = 'cover', string $sRatio = '4x3', ?string $sResize = null)
 		{
 			if($aMediaData) // ['alt' => '', 'name' => '', 'path' => '', 'title' => '', 'url' => '']
 			{
@@ -501,7 +501,7 @@
 			return null;
 		}
 
-		public static function getButton($aButton)
+		public static function getButton(array $aButton)
 		{
 			$sAttributes = (!empty($aButton['attributes']) ? ' ' . $aButton['attributes'] : '');
 
@@ -548,7 +548,7 @@
 			return $sButton;
 		}
 
-		public static function getContactIcons($aMethods, $sEmail = '', $sPhone = '', $sSubject = '', $sBody = '')
+		public static function getContactIcons(array $aMethods, string $sEmail = '', string $sPhone = '', string $sSubject = '', string $sBody = '')
 		{
 			$sHtml = '<div class="web-contact">';
 
@@ -576,7 +576,7 @@
 			return $sHtml;
 		}
 
-		public function getContentImage($aMediaData, $sWidth = '', $sHeight = '', $sResize = null)
+		public function getContentImage(array $aMediaData, string $sWidth = '', string $sHeight = '', ?string $sResize = null)
 		{
 			if($aMediaData) // ['alt' => '', 'name' => '', 'path' => '', 'title' => '', 'url' => '']
 			{
@@ -597,12 +597,12 @@
 			return null;
 		}
 
-		public static function getDayMonth($iTimestamp, $sTitle = null)
+		public static function getDayMonth(int $iTimestamp, ?string $sTitle = null)
 		{
 			return '<div class="day-month"' . (is_string($sTitle) ? ' title="' . clsString::escapeHtml($sTitle) . '"' : '') . '><div class="day">' . date('d', $iTimestamp) . '</div><div class="month">' . clsDate::monthToString(date('n', $iTimestamp), true) . '</div></div>';
 		}
 
-		public static function getEmail($sValue)
+		public static function getEmail(?string $sValue)
 		{
 			if(!empty($sValue))
 			{
@@ -613,7 +613,7 @@
 			return '';
 		}
 
-		public static function getGoogleMapCode($aParams = [])
+		public static function getGoogleMapCode(array $aParams = [])
 		{
 			$sGoogleMapsUrl = false;
 
@@ -690,7 +690,7 @@
 		}
 
 		// Remove all JS/CSS/Comments
-		public static function getHashData($sHtml)
+		public static function getHashData(string $sHtml)
 		{
 			if(($iOffset = stripos($sHtml, '<!DOCTYPE')) !== false) // Remove everything before <!DOCTYPE>
 			{
@@ -777,7 +777,7 @@
 		}
 
 		// Look for <html lang="xx"> or <html language="xx">
-		public static function getLanguage($sHtml)
+		public static function getLanguage(mixed $sHtml)
 		{
 			if(is_string($sHtml))
 			{
@@ -792,7 +792,7 @@
 			return '';
 		}
 
-		public static function getLink($sUrl, $sClass = false, $sTarget = false, $sTitle = false)
+		public static function getLink(string $sUrl, string|false $sClass = false, string|false $sTarget = false, string|false $sTitle = false)
 		{
 			$sOnclick = false;
 
@@ -806,7 +806,7 @@
 			return '<a' . ($sClass ? ' class="' . $sClass . '"' : '') . ' href="' . clsString::escapeHtml($sUrl) . '"' . ($sTarget ? ' target="' . $sTarget . '"' : '') . ($sTitle ? ' title="' . clsString::escapeHtml($sTitle) . '"' : '') . ($sOnclick ? ' onclick="' . clsString::escapeHtml($sOnclick) . '"' : '') . '>';
 		}
 
-		public static function getMeta($aMetas, $sName)
+		public static function getMeta(mixed $aMetas, string $sName)
 		{
 			if(is_string($aMetas))
 			{
@@ -839,7 +839,7 @@
 			return '';
 		}
 
-		public static function getMetas($sHtml)
+		public static function getMetas(mixed $sHtml)
 		{
 			$aMetas = [];
 			$aMatches = [];
@@ -866,7 +866,7 @@
 		}
 
 		// https://owlcarousel2.github.io/OwlCarousel2/docs/api-options.html
-		public static function getOwlCarousel($aSlides, $aOwlData = [], $aParams = [])
+		public static function getOwlCarousel(array $aSlides, array $aOwlData = [], array $aParams = [])
 		{
 			$aOwlData = array_merge([
 				'autoplay' => true, // true|false
@@ -890,7 +890,7 @@
 			return $sHtml;
 		}
 
-		public static function getPhone($sValue)
+		public static function getPhone(?string $sValue)
 		{
 			if(!empty($sValue))
 			{
@@ -900,7 +900,7 @@
 			return '';
 		}
 
-		public static function getRecordStatus($iValue)
+		public static function getRecordStatus(int $iValue)
 		{
 			if(in_array($iValue, array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)))
 			{
@@ -910,7 +910,7 @@
 			return '';
 		}
 
-		public static function getRecordStatusIcon($iValue)
+		public static function getRecordStatusIcon(int $iValue)
 		{
 			if(is_zero($iValue))
 			{
@@ -932,7 +932,7 @@
 			return '';
 		}
 
-		public static function getResponsiveImage($aImages, $sImageAlt = '', $sImageAlign = '')
+		public static function getResponsiveImage(array $aImages, string $sImageAlt = '', string $sImageAlign = '')
 		{
 			$aSizes = [300, 400, 600, 900, 1200];
 
@@ -947,7 +947,7 @@
 			return '<img' . ($sImageAlign ? ' align="' . $sImageAlign . '"' : '') . ($sImageAlt ? ' alt="' . $sImageAlt . '"' : '') . ' height="100%" sizes="' . (empty($aImages[2000]) ? '' : '(min-width: 2020px) 2000px, ') . (empty($aImages[1600]) ? '' : '(min-width: 1620px) 1600px, ') . '(min-width: 1220px) 1200px, (min-width: 920px) 900px, (min-width: 620px) 600px, (min-width: 400px) 400px, 300px" src="' . clsString::escapeHtml($aImages['300']) . '" srcset="' . clsString::escapeHtml($aImages['300']) . ' 300w, ' . clsString::escapeHtml($aImages['400']) . ' 400w, ' . clsString::escapeHtml($aImages['600']) . ' 600w, ' . clsString::escapeHtml($aImages['900']) . ' 900w, ' . clsString::escapeHtml($aImages['1200']) . ' 1200w' . (empty($aImages[2000]) ? '' : ', ' . clsString::escapeHtml($aImages['1600']) . ' 1600w') . (empty($aImages[2000]) ? '' : ', ' . clsString::escapeHtml($aImages['2000']) . ' 2000w') . '" width="100%">';
 		}
 
-		public static function getShareIcons($aPlatforms, $sUrl, $sText = '')
+		public static function getShareIcons(array $aPlatforms, string $sUrl, string $sText = '')
 		{
 			$sHtml = '<div class="web-share">';
 
@@ -984,7 +984,7 @@
 			return $sHtml;
 		}
 
-		public static function getUrl($sValue, $sTarget = '_blank')
+		public static function getUrl(?string $sValue, array|string $sTarget = '_blank')
 		{
 			if(!empty($sValue))
 			{
@@ -995,7 +995,7 @@
 			return '';
 		}
 
-		public static function getVideoCode($sVideoUrl, $iVideoWidth = false, $iVideoHeight = false)
+		public static function getVideoCode(string $sVideoUrl, int|false|null $iVideoWidth = false, int|false|null $iVideoHeight = false)
 		{
 			$a = parse_url($sVideoUrl);
 
@@ -1067,7 +1067,7 @@
 			}
 		}
 
-		public static function insertImage($sHtml, $sImageUrl, $sAlign = 'left', $iWidth = false, $iHeight = false, $sImageAltText = false, $sImageLink = false, $sImageLinkTarget = false, $aTags = array('p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'))
+		public static function insertImage(string $sHtml, string $sImageUrl, string $sAlign = 'left', int|false $iWidth = false, int|false $iHeight = false, string|false $sImageAltText = false, string|bool $sImageLink = false, string|bool $sImageLinkTarget = false, array $aTags = array('p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'))
 		{
 			$sImageHtml = '<img alt="' . (($sImageAltText === false) ? '' : clsString::escapeHtml($sImageAltText)) . '" border="0"';
 
@@ -1155,7 +1155,7 @@
 			return $sImageHtml . $sHtml;
 		}
 
-		public static function limit($sString, $iMaxStringLength = 0, $sStringEnd = '..')
+		public static function limit(string $sString, int $iMaxStringLength = 0, string $sStringEnd = '..')
 		{
 			if($iMaxStringLength > 0)
 			{
@@ -1275,7 +1275,7 @@
 			return $sString;
 		}
 
-		public static function markKeywords($sHtml, $aKeywords = [], $sClass = 'keyword')
+		public static function markKeywords(string $sHtml, array $aKeywords = [], string $sClass = 'keyword')
 		{
 			if($aKeywords)
 			{
@@ -1288,7 +1288,7 @@
 			return $sHtml;
 		}
 
-		public static function optimize($sData, $bExtreme = true)
+		public static function optimize(string $sData, bool $bExtreme = true)
 		{
 			// Remove xHTML syntax (force HTML valid code)
 			$sData = self::fixXhtml($sData);
@@ -1330,7 +1330,7 @@
 			return $sData;
 		}
 
-		public static function optimizeWYSIWYG($sHtml)
+		public static function optimizeWYSIWYG(string $sHtml)
 		{
 			// Remove xHTML syntax (force HTML valid code)
 			$sHtml = self::fixXhtml($sHtml);
@@ -1351,12 +1351,12 @@
 			return $sHtml;
 		}
 
-		public static function output($sHtml)
+		public static function output(string $sHtml)
 		{
 			clsFile::output($sHtml, '.html');
 		}
 
-		public static function removeTags($sData, $aTagNames = array('span'))
+		public static function removeTags(string $sData, mixed $aTagNames = array('span'))
 		{
 			if(!is_array($aTagNames))
 			{
@@ -1380,7 +1380,7 @@
 			return $s;
 		}
 
-		public static function parseSnippets($sHtml, $sScope, $aParams = [])
+		public static function parseSnippets(?string $sHtml, string $sScope, array $aParams = [])
 		{
 			$sSnippetPath = '/snippets/' . $sScope;
 
@@ -1442,7 +1442,7 @@
 			return $sHtml;
 		}
 
-		public static function parseTag($sTag, $bLowerCase = true)
+		public static function parseTag(string $sTag, bool $bLowerCase = true)
 		{
 			$aTag = array(
 				'attributes' => [],
@@ -1521,7 +1521,7 @@
 			return $aTag;
 		}
 
-		public static function toPdf($sHtml, $sFileName = false, $aParams = [], $bDebug = false)
+		public static function toPdf(string $sHtml, string|false $sFileName = false, mixed $aParams = [], bool $bDebug = false)
 		{
 			require_once('php/external/html2pdf/html2pdf.class.php');
 			set_time_limit(600);

@@ -2,7 +2,7 @@
 
 	class clsCss
 	{
-		public static function getColors($aCssFiles = null)
+		public static function getColors(?array $aCssFiles = null)
 		{
 			$aColors = [];
 
@@ -55,7 +55,7 @@
 			return $aColors;
 		}
 
-		public static function fixCssCalc($sData)
+		public static function fixCssCalc(string $sData)
 		{
 			if((strcmp(clsBrowser::getCode(), 'edge') === 0))
 			{
@@ -75,7 +75,7 @@
 			return $sData;
 		}
 
-		public static function getCssBorderRadius($iLeftTop = false, $iRightTop = false, $iRightBottom = false, $iLeftBottom = false)
+		public static function getCssBorderRadius(array|int|false $iLeftTop = false, array|int|false $iRightTop = false, array|int|false $iRightBottom = false, array|int|false $iLeftBottom = false)
 		{
 			$sBrowserName = self::getName();
 			$iBrowserVersion = self::getVersion();
@@ -274,7 +274,7 @@
 			return $sCssCode;
 		}
 
-		public static function getCssBoxSizing($sType = 'border-box')
+		public static function getCssBoxSizing(string $sType = 'border-box')
 		{
 			$sBrowserName = self::getName();
 			$iBrowserVersion = self::getVersion();
@@ -347,7 +347,7 @@
 			return 'box-sizing: border-box !important;';
 		}
 
-		public static function getCssGradient($sStartColor, $sEndColor, $bVertical = false)
+		public static function getCssGradient(string $sStartColor, string $sEndColor, bool $bVertical = false)
 		{
 			$sBrowserName = self::getName();
 			$iBrowserVersion = self::getVersion();
@@ -458,7 +458,7 @@
 			}
 		}
 
-		public static function getCssLinearBackground($aData, $sBackgroundColor = false)
+		public static function getCssLinearBackground(array $aData, string|false $sBackgroundColor = false)
 		{
 			$sCss = '';
 			$sCssBackgroundImage = '';
@@ -506,7 +506,7 @@
 			return $sCss;
 		}
 
-		public static function getCssMinHeight($iMinHeight, $iBorderTop = 0, $iPaddingTop = 0, $iPaddingBottom = false, $iBorderBottom = false)
+		public static function getCssMinHeight(int $iMinHeight, int $iBorderTop = 0, int $iPaddingTop = 0, int|false $iPaddingBottom = false, int|false $iBorderBottom = false)
 		{
 			if($iPaddingBottom === false)
 			{
@@ -537,7 +537,7 @@
 			}
 		}
 
-		public static function getCssMinWidth($iMinWidth, $iBorderLeft = 0, $iPaddingLeft = 0, $iPaddingRight = false, $iBorderRight = false)
+		public static function getCssMinWidth(int $iMinWidth, int $iBorderLeft = 0, int $iPaddingLeft = 0, int|false $iPaddingRight = false, int|false $iBorderRight = false)
 		{
 			if($iPaddingBottom === false)
 			{
@@ -563,7 +563,7 @@
 			}
 		}
 
-		public static function getCssOpacity($fOpacity)
+		public static function getCssOpacity(float $fOpacity)
 		{
 			$sBrowserName = self::getName();
 			$iBrowserVersion = self::getVersion();
@@ -603,7 +603,7 @@
 			$iBlurWidth = amount of pixels of the shadow degredation
 			$iBlurOffset = the offset of the "Shadow Blur" from border in pixels
 		*/
-		public static function getCssShadow($sShadowColor, $iTop, $iLeft = false, $iBlurWidth = false, $iBlurOffset = false)
+		public static function getCssShadow(string $sShadowColor, int $iTop, int|false $iLeft = false, int|false $iBlurWidth = false, int|false $iBlurOffset = false)
 		{
 			if($iLeft === false)
 			{
@@ -654,7 +654,7 @@
 			return $sCssCode;
 		}
 
-		public static function loadFile($sPath, $bDebugInfo = false)
+		public static function loadFile(string $sPath, bool $bDebugInfo = false)
 		{
 			$sData = '';
 
@@ -668,7 +668,7 @@
 			return $sData;
 		}
 
-		public static function optimize($sData)
+		public static function optimize(string $sData)
 		{
 			if($sData)
 			{
@@ -726,7 +726,7 @@
 			return trim($sData);
 		}
 
-		public static function toSelector($sCssSelector)
+		public static function toSelector(mixed $sCssSelector)
 		{
 			if(!empty($sCssSelector) && is_string($sCssSelector))
 			{
@@ -739,7 +739,7 @@
 			return $sCssSelector;
 		}
 
-		public static function toSize($sSizeValue, $iDecimals = false, $sDefaultSizeUnit = 'px')
+		public static function toSize(string $sSizeValue, int|false $iDecimals = false, string $sDefaultSizeUnit = 'px')
 		{
 			$sSizeValue = clsString::replace(',', '.', $sSizeValue);
 

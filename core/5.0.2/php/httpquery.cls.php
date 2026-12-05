@@ -3,7 +3,7 @@
 	class clsHttpQuery
 	{
 		// Add array keys & values to httpquery
-		public static function addArray($sUrl, $aData = [], $bSort = false)
+		public static function addArray(string $sUrl, array $aData = [], bool $bSort = false)
 		{
 			if(sizeof($aData))
 			{
@@ -41,7 +41,7 @@
 		}
 
 		// Format httpquery as array
-		public static function decode($sUrl)
+		public static function decode(string $sUrl)
 		{
 			$iOffset = clsString::getOffset($sUrl, '?');
 
@@ -56,7 +56,7 @@
 			return $aQuery;
 		}
 
-		public static function encode($aQuery, $sPrefix = '')
+		public static function encode(mixed $aQuery, string $sPrefix = '')
 		{
 			$s = '';
 
@@ -83,7 +83,7 @@
 			return $s;
 		}
 
-		public static function getValue($sUrl, $sKey)
+		public static function getValue(string $sUrl, string $sKey)
 		{
 			$iPos = clsString::getOffset($sUrl, '?' . $sKey . '=');
 
@@ -106,7 +106,7 @@
 			return '';
 		}
 
-		public static function removeKey($sUrl, $sKey)
+		public static function removeKey(string $sUrl, string $sKey)
 		{
 			$iOffset = clsString::getOffset($sUrl, '?');
 
@@ -140,7 +140,7 @@
 			return trim(trim($sUrl, '&'), '?');
 		}
 
-		public static function setKey($sUrl, $sKey, $sValue)
+		public static function setKey(string $sUrl, string $sKey, string $sValue)
 		{
 			$bKeyFound = false;
 			$iOffset = clsString::getOffset($sUrl, '?');
@@ -194,7 +194,7 @@
 			return $sUrl;
 		}
 
-		public static function setKeys($sUrl, $aUrlQuery = [])
+		public static function setKeys(string $sUrl, array $aUrlQuery = [])
 		{
 			foreach($aUrlQuery as $sKey => $sValue)
 			{
@@ -204,12 +204,12 @@
 			return $sUrl;
 		}
 
-		public static function toArray($sUrl)
+		public static function toArray(array|string $sUrl)
 		{
 			return self::decode($sUrl);
 		}
 
-		public static function toString($sUrl)
+		public static function toString(array|string|null $sUrl)
 		{
 			return self::encode($sUrl);
 		}

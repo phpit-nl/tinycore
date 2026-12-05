@@ -7,7 +7,7 @@
         protected $sGlue = ' » ';
         protected $aItems = [];
 
-        public function addItem($sLabel, $sUrl = null)
+        public function addItem(mixed $sLabel, ?string $sUrl = null)
         {
             $aItem = [
                 'class' => null,
@@ -33,17 +33,17 @@
             return !empty($this->aItems);
         } 
 
-        public function setAfter($sAfter)
+        public function setAfter(string $sAfter)
         {
             $this->sAfter = $sAfter;
         }
 
-        public function setBefore($sBefore)
+        public function setBefore(string $sBefore)
         {
             $this->sBefore = $sBefore;
         }
 
-        public function setGlue($sGlue)
+        public function setGlue(mixed $sGlue)
         {                
             if(is_string($sGlue))
             {
@@ -55,7 +55,7 @@
             }
         }
 
-        public function setItems($aItems)
+        public function setItems(mixed $aItems)
         {
             if(is_string($aItems))
             {
@@ -73,7 +73,7 @@
             }
         }
 
-        public function setResource($oResource)
+        public function setResource(object $oResource)
         {
             $this->setItems($oResource->a('record_breadcrumb'));
         }
@@ -83,7 +83,7 @@
             return $this->aItems;
         }
 
-        public function toHtml($aParams = [])
+        public function toHtml(array $aParams = [])
         {
             $sBreadcrumb = '';
             $bGlue = false;

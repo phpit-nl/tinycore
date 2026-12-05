@@ -62,7 +62,7 @@ class clsPDF extends FPDF_UNICODE
 		}
 	}
 
-	public function drawQR($sData, $x = null, $y = null, $w = null, $h = null, $sQuality = 'M', $iSize = 3, $iMargin = 3)
+	public function drawQR(string $sData, $x = null, $y = null, $w = null, $h = null, string $sQuality = 'M', int $iSize = 3, int $iMargin = 3)
 	{
 		if(!in_array($sQuality, ['L', 'M', 'Q', 'H']))
 		{
@@ -77,12 +77,12 @@ class clsPDF extends FPDF_UNICODE
 		$this->drawImage($sImagePath, $x, $y, $w, $h);
 	}
 
-	public function setBackground($sImagePath, $sType = 'page')
+	public function setBackground(string $sImagePath, string $sType = 'page')
 	{
 		$this->aBackgrounds[$sType] = $sImagePath;
 	}
 
-	public function setBackgrounds($aBackgrounds)
+	public function setBackgrounds(array $aBackgrounds)
 	{
 		$this->aBackgrounds = array_merge($this->aBackgrounds, $aBackgrounds);
 	}

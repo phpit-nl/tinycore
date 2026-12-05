@@ -16,7 +16,7 @@
 	{
 		protected static $oDatabase = null;
 
-		public static function init($bAutoConnect = true)
+		public static function init(bool $bAutoConnect = true)
 		{
 			self::$oDatabase = new clsDB();
 
@@ -38,37 +38,37 @@
 			}
 		}
 
-		public static function isArchived($iStatus, $bStrict = false)
+		public static function isArchived(int $iStatus, bool $bStrict = false)
 		{
 			$aStatusses = [8];
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isDeleted($iStatus, $bStrict = false)
+		public static function isDeleted(int $iStatus, bool $bStrict = false)
 		{
 			$aStatusses = [9];
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isDisabled($iStatus, $bStrict = false)
+		public static function isDisabled(int $iStatus, bool $bStrict = false)
 		{
 			$aStatusses = ($bStrict ? [0] : [0, 8, 9]);
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isEnabled($iStatus, $bStrict = false)
+		public static function isEnabled(int $iStatus, bool $bStrict = false)
 		{
 			$aStatusses = ($bStrict ? [1] : [1, 2, 3, 4, 5, 6, 7]);
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isHidden($iStatus, $bStrict = false)
+		public static function isHidden(int $iStatus, bool $bStrict = false)
 		{
 			$aStatusses = ($bStrict ? [2] : [2, 8, 9]);
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isListed($iStatus, $bShowHidden = false, $bShowArchived = false, $bShowDeleted = false)
+		public static function isListed(int $iStatus, bool $bShowHidden = false, bool $bShowArchived = false, bool $bShowDeleted = false)
 		{
 			$aStatusses = [0, 1, 3, 4, 5, 6, 7];
 
@@ -90,13 +90,13 @@
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isMarked($iStatus)
+		public static function isMarked(int $iStatus)
 		{
 			$aStatusses = [3, 4, 5, 6, 7];
 			return self::isStatus($iStatus, $aStatusses);
 		}
 
-		public static function isStatus($iStatus, $aStatusses = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+		public static function isStatus(array|string|int $iStatus, mixed $aStatusses = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 		{
 			if(is_array($aStatusses))
 			{
@@ -116,7 +116,7 @@
 			return false;
 		}
 
-		public static function setRecordIndex($sTable, $iRecordId, $iParentId = 0, $iAfterId = 0)
+		public static function setRecordIndex(string $sTable, int $iRecordId, int $iParentId = 0, ?int $iAfterId = 0)
 		{
 			$sql = "SELECT `record_id` FROM `" . $sTable . "` WHERE (`record_parent` = '" . intval($iParentId) . "') ORDER BY `record_index` ASC, `record_id` ASC;";
 			$aIds = clsDatabase::getValues($sql);
@@ -169,7 +169,7 @@
 			return $iRecordIndex;
 		}
 
-		public static function deleteById($sTableName, $iTableId, $bSoftDelete = false, $bIgnoreErrors = true)
+		public static function deleteById(string $sTableName, int $iTableId, bool $bSoftDelete = false, bool $bIgnoreErrors = true)
 		{
 			if($bSoftDelete)
 			{
@@ -183,7 +183,7 @@
 			return self::delete($sql, $bIgnoreErrors);
 		}
 
-		public static function deleteByIds($sTableName, $aTableIds, $bSoftDelete = false, $bIgnoreErrors = true)
+		public static function deleteByIds(string $sTableName, array $aTableIds, bool $bSoftDelete = false, bool $bIgnoreErrors = true)
 		{
 			if($bSoftDelete)
 			{
@@ -202,7 +202,7 @@
 			}
 		}
 
-		public static function deleteByQuery($sTableName, $sQueryFilter, $bSoftDelete = false, $bIgnoreErrors = true)
+		public static function deleteByQuery(string $sTableName, string $sQueryFilter, bool $bSoftDelete = false, bool $bIgnoreErrors = true)
 		{
 			if($bSoftDelete)
 			{
@@ -221,7 +221,7 @@
 			}
 		}
 
-		public static function insertById($sTableName, $iTableId, $aRecordData = null, $bIgnoreErrors = true)
+		public static function insertById(string $sTableName, array|string|int|null $iTableId, ?array $aRecordData = null, bool $bIgnoreErrors = true)
 		{
 			if(is_array($iTableId))
 			{
@@ -250,13 +250,13 @@
 			self::$oDatabase->reloadTables();
 		}
 
-		public static function selectById($sTableName, $iTableId, $bIgnoreErrors = true)
+		public static function selectById(string $sTableName, int $iTableId, bool $bIgnoreErrors = true)
 		{
 			$sql = "SELECT * FROM `" . self::escapeName($sTableName) . "` WHERE (`record_id` = '" . intval($iTableId) . "') LIMIT 1;";
 			return self::getRecord($sql, $bIgnoreErrors);
 		}
 
-		public static function selectByIds($sTableName, $aTableIds, $bRecordIdAsKey = false, $bIgnoreErrors = true)
+		public static function selectByIds(string $sTableName, array $aTableIds, bool $bRecordIdAsKey = false, bool $bIgnoreErrors = true)
 		{
 			if($aTableIds = array_filter($aTableIds, 'is_numeric'))
 			{
@@ -274,7 +274,7 @@
 			return [];
 		}
 
-		public static function selectByQuery($sTableName, $sQueryFilter = null, $sQuerySort = null, $iQueryLimit = 0, $iQueryOffset = 0, $bRecordIdAsKey = false, $bIgnoreErrors = true)
+		public static function selectByQuery(string $sTableName, ?string $sQueryFilter = null, ?string $sQuerySort = null, int $iQueryLimit = 0, int $iQueryOffset = 0, bool $bRecordIdAsKey = false, bool $bIgnoreErrors = true)
 		{
 			$sql = "SELECT * FROM `" . self::escapeName($sTableName) . "` WHERE (" . $sQueryFilter . ") ORDER BY " . $sQuerySort . ($iQueryLimit ? " LIMIT " . $iQueryLimit : "") . ($iQueryOffset ? " OFFSET " . $iQueryOffset : "") . ";";
 
@@ -288,7 +288,7 @@
 			}
 		}
 
-		public static function selectColumnsByQuery($aColumns, $sTableName, $sQueryFilter, $sQuerySort, $iQueryLimit = 0, $iQueryOffset = 0, $bRecordIdAsKey = false, $bIgnoreErrors = true)
+		public static function selectColumnsByQuery(array|string $aColumns, string $sTableName, string $sQueryFilter, string $sQuerySort, int $iQueryLimit = 0, int $iQueryOffset = 0, bool $bRecordIdAsKey = false, bool $bIgnoreErrors = true)
 		{
 			$sQueryColumns = '';
 
@@ -314,7 +314,7 @@
 			}
 		}
 
-		public static function updateById($sTableName, $iTableId, $aRecordData, $bIgnoreErrors = true)
+		public static function updateById(string $sTableName, ?int $iTableId, array $aRecordData, bool $bIgnoreErrors = true)
 		{
 			if(is_null($iTableId) || is_false($iTableId))
 			{
@@ -325,19 +325,19 @@
 			return self::update($sql, $bIgnoreErrors);
 		}
 
-		public static function updateByIds($sTableName, $aTableIds, $aRecordData, $bIgnoreErrors = true)
+		public static function updateByIds(string $sTableName, array $aTableIds, array $aRecordData, bool $bIgnoreErrors = true)
 		{
 			$sql = "UPDATE `" . self::escapeName($sTableName) . "` SET " . self::getQueryValues($aRecordData) . " WHERE (`record_id` IN ('" . implode("', '", $aTableIds) . "'));";
 			return self::update($sql, $bIgnoreErrors);
 		}
 
-		public static function updateByQuery($sTableName, $sQueryFilter, $aRecordData, $bIgnoreErrors = true)
+		public static function updateByQuery(string $sTableName, string $sQueryFilter, array $aRecordData, bool $bIgnoreErrors = true)
 		{
 			$sql = "UPDATE `" . self::escapeName($sTableName) . "` SET " . self::getQueryValues($aRecordData) . " WHERE (" . $sQueryFilter . ");";
 			return self::update($sql, $bIgnoreErrors);
 		}
 
-		public static function fetch($oResults)
+		public static function fetch(object $oResults)
 		{
 			if($oResults)
 			{
@@ -347,7 +347,7 @@
 			return null;
 		}
 
-		public static function formatQuery($sQuery, $bHtml = false)
+		public static function formatQuery(string $sQuery, bool $bHtml = false)
 		{
 			if($bHtml)
 			{
@@ -469,7 +469,7 @@
 			return $sQueryFormatted . $sQueryKeyword;
 		}
 
-		public static function getRestrictedKeywords($sQuery)
+		public static function getRestrictedKeywords(string $sQuery)
 		{
 			$aQuery = str_split(clsString::fixLF($sQuery));
 
@@ -537,13 +537,13 @@
 			return $aKeywords;
 		}
 
-		public static function setAutoIncrement($sTableName, $iValue)
+		public static function setAutoIncrement(string $sTableName, int $iValue)
 		{
 			$sql = "ALTER TABLE `" . clsDatabase::escapeName($sTableName) . "` AUTO_INCREMENT=" . intval($iValue) . ";";
 			clsDatabase::execute($sql);
 		}
 
-		public static function truncate($sTableName)
+		public static function truncate(string $sTableName)
 		{
 			$sql = "TRUNCATE TABLE `" . clsDatabase::escapeName($sTableName) . "`;";
 			clsDatabase::execute($sql);

@@ -80,7 +80,7 @@ class zFormEntry extends oResource
 		}
 	}
 
-	public static function formatCompanyName($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+	public static function formatCompanyName(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 	{
 		if($sColumnValue)
 		{
@@ -90,7 +90,7 @@ class zFormEntry extends oResource
 		return '-';
 	}
 
-	public static function formatContactName($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+	public static function formatContactName(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 	{
 		if($sColumnValue)
 		{
@@ -120,7 +120,7 @@ class zFormEntry extends oResource
 		return '-';
 	}
 
-	public static function formatEntryState($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+	public static function formatEntryState(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 	{
 		if($sColumnValue)
 		{
@@ -143,7 +143,7 @@ class zFormEntry extends oResource
 		return '-';
 	}
 
-	public function getExportData($aParams = [])
+	public function getExportData(array $aParams = [])
 	{
 		return [
 			$this->d('record_created', 'd-m-Y, H:i:s'),
@@ -208,7 +208,7 @@ class zFormEntry extends oResource
 		];
 	}
 
-	public static function getExportHeader($aParams = [])
+	public static function getExportHeader(array $aParams = [])
 	{
 		return [
 			// Form Data
@@ -272,7 +272,7 @@ class zFormEntry extends oResource
 		];
 	}
 
-	public static function getEntryCheckOptions($aParams = [])
+	public static function getEntryCheckOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -284,7 +284,7 @@ class zFormEntry extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public static function getEntryStateOptions($aParams = [])
+	public static function getEntryStateOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -306,7 +306,7 @@ class zFormEntry extends oResource
 		return clsArray::toOptions($aOptions, $aParams);
 	}
 
-	public static function getStatusOptions($aParams = [])
+	public static function getStatusOptions(array $aParams = [])
 	{
 		$aOptions = [];
 
@@ -416,7 +416,7 @@ class zFormEntry extends oResource
 	}
 */
 
-	public static function loadGraph($oForm, $aParams = [])
+	public static function loadGraph(object $oForm, array $aParams = [])
 	{
 		global $oHtmlBuilder;
 		$oHtmlBuilder->addJsFile('https://cdn.jsdelivr.net/npm/chart.js@3.2.1/dist/chart.min.js');
@@ -490,7 +490,7 @@ class zFormEntry extends oResource
 	}
 
 	// Create a clsResourceList object
-	public static function loadResourceList($aParams = [])
+	public static function loadResourceList(array $aParams = [])
 	{
 		$aSettings = [
 			'add' => false,
@@ -532,7 +532,7 @@ class zFormEntry extends oResource
 		return parent::loadResourceList(array_merge($aSettings, $aParams));
 	}
 
-	public static function loadResourceListBefore($aParams = [])
+	public static function loadResourceListBefore(array $aParams = [])
 	{
 		$oForm = null;
 		$sHtml = '';
@@ -556,19 +556,19 @@ class zFormEntry extends oResource
 		return $sHtml;
 	}
 
-	public static function _saveResourceAdd($oResourceForm, $oInsert, $aParams = [])
+	public static function _saveResourceAdd(object $oResourceForm, object $oInsert, array $aParams = [])
 	{
 		$aRecordData = ['record_code' => clsRandom::getCode(50)];
 		$oInsert->updateData($aRecordData);
 	}
 
-	public static function _saveResourceCopy($oResourceForm, $oInsert, $aParams = [])
+	public static function _saveResourceCopy(object $oResourceForm, object $oInsert, array $aParams = [])
 	{
 		$aRecordData = ['record_code' => clsRandom::getCode(50)];
 		$oInsert->updateData($aRecordData);
 	}
 
-	public static function _saveResourceEdit($oResourceForm, $oResource, $aParams = [])
+	public static function _saveResourceEdit(object $oResourceForm, object $oResource, array $aParams = [])
 	{
 		if(!$oResource->s('record_code'))
 		{
@@ -577,7 +577,7 @@ class zFormEntry extends oResource
 		}
 	}
 
-	public static function _setResourceFields($oForm, $oResource = null, $aParams = [], $bEdit = false)
+	public static function _setResourceFields(object $oForm, ?object $oResource = null, array $aParams = [], bool $bEdit = false)
 	{
 		$oParentForm = oForm::getResourceByGET(['form', 'id']);
 

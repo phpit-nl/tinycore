@@ -71,7 +71,7 @@
 
         private static $aWeatherImages = ['bewolkt', 'bliksem', 'buien', 'hagel', 'halfbewolkt', 'halfbewolkt_regen', 'helderenacht', 'lichtbewolkt', 'mist', 'nachtbewolkt', 'nachtmist', 'regen', 'sneeuw', 'zonnig', 'zwaarbewolkt'];
 
-        public function __construct($sLocation = null, $bUseCache = true)
+        public function __construct(?string $sLocation = null, bool $bUseCache = true)
         {
             $this->sLocation = $sLocation;
             $this->bUseCache = $bUseCache;
@@ -92,7 +92,7 @@
             }
         }
 
-        public function getData($sLocation = null)
+        public function getData(?string $sLocation = null)
         {
             $sLocation = ($sLocation ?? $this->sLocation);
 
@@ -280,7 +280,7 @@
             return $aScheme;
         }
 
-        public function getHourData($iHour, $sLocation = null)
+        public function getHourData(int $iHour, ?string $sLocation = null)
         {
             if(clsSyntax::isTime($iHour)) // hh:mm(:ss)
             {
@@ -295,7 +295,7 @@
             return null;
         }
 
-        public function getDayData($sLocation = null)
+        public function getDayData(?string $sLocation = null)
         {
             if($aResponse = $this->getData($sLocation))
             {
@@ -305,7 +305,7 @@
             return null;
         }
 
-        public function getLiveData($sLocation = null)
+        public function getLiveData(?string $sLocation = null)
         {
             if($aResponse = $this->getData($sLocation))
             {
@@ -315,7 +315,7 @@
             return null;
         }
 
-        public function getWeekData($sLocation = null)
+        public function getWeekData(?string $sLocation = null)
         {
             if($aResponse = $this->getData($sLocation))
             {
@@ -338,7 +338,7 @@
             return null;
         }
 
-        public static function getImagePath($sImage)
+        public static function getImagePath(string $sImage)
         {
             if(in_array($sImage, static::$aWeatherImages))
             {
@@ -348,7 +348,7 @@
             return null;
         }
 
-        public static function getImageUrl($sImage)
+        public static function getImageUrl(string $sImage)
         {
             if(in_array($sImage, static::$aWeatherImages))
             {

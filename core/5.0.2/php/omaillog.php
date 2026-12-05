@@ -44,7 +44,7 @@ class oMailLog extends oResource
 		}
 	}
 
-	public static function getPriorityOptions($aParams = [])
+	public static function getPriorityOptions(array $aParams = [])
 	{
 		$aOptions = [
 			['label' => t('High'), 'value' => 1],
@@ -57,7 +57,7 @@ class oMailLog extends oResource
 
 
 	// Create a clsResourceList object
-	public static function loadResourceList($aParams = [])
+	public static function loadResourceList(array $aParams = [])
 	{
 		$aSettings = [
 			'add' => true,
@@ -108,7 +108,7 @@ class oMailLog extends oResource
 		return parent::loadResourceList(array_merge($aSettings, $aParams));
 	}
 
-	protected static function _setResourceConfigFields($oForm, $aParams = [])
+	protected static function _setResourceConfigFields(object $oForm, array $aParams = [])
 	{
 		$oForm->addTab(['label' => t('General'), 'value' => 'general']);
 
@@ -132,7 +132,7 @@ class oMailLog extends oResource
 		static::_setResourceButtons($oForm, null, $aParams, ['SAVE', 'CANCEL']);
 	}
 
-	protected static function _setResourceFields($oForm, $oResource = null, $aParams = [], $bEdit = false)
+	protected static function _setResourceFields(object $oForm, ?object $oResource = null, array $aParams = [], bool $bEdit = false)
 	{
 		$oForm->addTab(['label' => t('General'), 'value' => 'general']);
 

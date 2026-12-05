@@ -74,7 +74,7 @@
 			$_SESSION['session']['HTTP_X_FORWARDED_FOR'] = (isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? $_SERVER['HTTP_X_FORWARDED_FOR'] : false);
 		}
 
-		public static function renewId($sRedirectUrl = false)
+		public static function renewId(string|false $sRedirectUrl = false)
 		{
 			// Save old session data
 			$aSessionData = $_SESSION;
@@ -99,7 +99,7 @@
 		}
 
 		// Lookup session id (or generate a new one)
-		public static function getId($bRestoreSession = true)
+		public static function getId(array|bool $bRestoreSession = true)
 		{
 			$sSessionName = session_name();
 
@@ -159,7 +159,7 @@
 			return $sSessionId;
 		}
 
-		public static function isDataSend($sWarning = 'Headers/Data already sent.')
+		public static function isDataSend(string $sWarning = 'Headers/Data already sent.')
 		{
 			$bDebug = (defined('DEBUG_MODE') && (DEBUG_MODE > 0));
 
@@ -186,7 +186,7 @@
 			}
 		}
 
-		public static function hasCookie($bFileCheck = true)
+		public static function hasCookie(bool $bFileCheck = true)
 		{
 			$sSessionName = session_name();
 

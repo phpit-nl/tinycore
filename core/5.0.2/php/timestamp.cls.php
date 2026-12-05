@@ -3,7 +3,7 @@
 	class clsTimestamp
 	{
 		// Get days since 01-01-2000
-		public static function daysInDate($xTimestamp, $iOffsetYear = 2000)
+		public static function daysInDate($xTimestamp, int $iOffsetYear = 2000)
 		{
 			$aTimestamp = static::toArray($xTimestamp);
 
@@ -62,7 +62,7 @@
 			return clsInt::daysInYear($aTimestamp['year']);
 		}
 
-		public static function dayToString($xTimestamp, $bShort = false)
+		public static function dayToString($xTimestamp, bool $bShort = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp);
 
@@ -74,7 +74,7 @@
 			return clsInt::dayToString($aTimestamp['day'], $bShort);
 		}
 
-		public static function format($xTimestamp, $sFormat = 'd-m-Y, H:i:s')
+		public static function format($xTimestamp, array|string $sFormat = 'd-m-Y, H:i:s')
 		{
 			if($aTimestamp = static::toArray($xTimestamp))
 			{
@@ -148,7 +148,7 @@
 			return clsInt::getCopyrightYear($aTimestamp['year']);
 		}
 
-		public static function getDay($xTimestamp, $bLeadingZeros = false)
+		public static function getDay($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -160,12 +160,12 @@
 			return $aTimestamp['day'];
 		}
 
-		public static function getDayName($xTimestamp, $bShort = false)
+		public static function getDayName($xTimestamp, bool $bShort = false)
 		{
 			return static::getWeekdayName($xTimestamp, $bShort);
 		}
 
-		public static function getDays($xTimestamp, $bLeadingZeros = false)
+		public static function getDays($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -177,7 +177,7 @@
 			return $aTimestamp['day'];
 		}
 		
-		public static function getHour($xTimestamp, $bLeadingZeros = false)
+		public static function getHour($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -189,7 +189,7 @@
 			return $aTimestamp['hour'];
 		}
 
-		public static function getHours($xTimestamp, $bLeadingZeros = false)
+		public static function getHours($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -201,7 +201,7 @@
 			return $aTimestamp['hour'];
 		}
 
-		public static function getIntervals($bPlural = null)
+		public static function getIntervals(?bool $bPlural = null)
 		{
 			if(is_null($bPlural))
 			{
@@ -263,7 +263,7 @@
 		}
 
 		// Parse microtime
-		public static function getMicrotime($sMicrotime = false)
+		public static function getMicrotime(string|false $sMicrotime = false)
 		{
 			if($sMicrotime === false)
 			{
@@ -274,7 +274,7 @@
 			return ((float) $usec + (float) $sec);
 		}
 
-		public static function getMinute($xTimestamp, $bLeadingZeros = false)
+		public static function getMinute($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -286,7 +286,7 @@
 			return $aTimestamp['minute'];
 		}
 
-		public static function getMinutes($xTimestamp, $bLeadingZeros = false)
+		public static function getMinutes($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -298,7 +298,7 @@
 			return $aTimestamp['minute'];
 		}
 
-		public static function getMonth($xTimestamp, $bLeadingZeros = false)
+		public static function getMonth($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -310,7 +310,7 @@
 			return $aTimestamp['month'];
 		}
 
-		public static function getMonthName($xTimestamp, $bShort = false)
+		public static function getMonthName($xTimestamp, bool $bShort = false)
 		{
 			if($iMonth = static::getMonth($xTimestamp))
 			{
@@ -320,7 +320,7 @@
 			return null;
 		}
 
-		public static function getMonths($xTimestamp, $bLeadingZeros = false)
+		public static function getMonths($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -369,7 +369,7 @@
 			return clsInt::getSchoolYear($aTimestamp['month'], $aTimestamp['year']);
 		}
 
-		public static function getSecond($xTimestamp, $bLeadingZeros = false)
+		public static function getSecond($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -381,7 +381,7 @@
 			return $aTimestamp['second'];
 		}
 
-		public static function getSeconds($xTimestamp, $bLeadingZeros = false)
+		public static function getSeconds($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -393,7 +393,7 @@
 			return $aTimestamp['second'];
 		}
 
-		public static function getTranslation($xTimestamp, $sFormat = 'l j F Y')
+		public static function getTranslation($xTimestamp, string $sFormat = 'l j F Y')
 		{
 			$aTimestamp = static::toArray($xTimestamp);
 
@@ -447,7 +447,7 @@
 		}
 
 		// 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday, 7 = Sunday
-		public static function getWeekdayName($xTimestamp, $bShort = false)
+		public static function getWeekdayName($xTimestamp, bool $bShort = false)
 		{
 			if($iWeekday = static::getWeekday($xTimestamp))
 			{
@@ -457,7 +457,7 @@
 			return null;
 		}
 
-		public static function getYear($xTimestamp, $bLeadingZeros = false)
+		public static function getYear($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -469,7 +469,7 @@
 			return $aTimestamp['year'];
 		}
 
-		public static function getYears($xTimestamp, $bLeadingZeros = false)
+		public static function getYears($xTimestamp, bool $bLeadingZeros = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, $bLeadingZeros);
 
@@ -481,7 +481,7 @@
 			return $aTimestamp['year'];
 		}
 
-		public static function sortAsc($aInput)
+		public static function sortAsc(mixed $aInput)
 		{
 			$aTimestamps = [];
 
@@ -506,13 +506,13 @@
 			return $aTimestamps;
 		}
 
-		public static function sortDesc($aInput)
+		public static function sortDesc(array $aInput)
 		{
 			$aTimestamps = clsDate::sortAsc($aInput);
 			return array_reverse($aTimestamps);
 		}
 
-		public static function toArray($xTimestamp, $bLeadingZeros = false)
+		public static function toArray($xTimestamp, bool $bLeadingZeros = false)
 		{
 			if(is_empty($xTimestamp))
 			{
@@ -687,7 +687,7 @@
 			return static::toTimestamp($xTimestamp);
 		}
 
-		public static function toMinutes($xTimestamp, $bRound = false)
+		public static function toMinutes($xTimestamp, bool $bRound = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, true);
 
@@ -699,7 +699,7 @@
 			return ($aTimestamp['hour'] * 60) + ($aTimestamp['minute']) + ($aTimestamp['second'] / 60);
 		}
 
-		public static function toSeconds($xTimestamp, $bRound = false)
+		public static function toSeconds($xTimestamp, bool $bRound = false)
 		{
 			$aTimestamp = static::toArray($xTimestamp, true);
 
@@ -712,7 +712,7 @@
 		}
 
 		// Convert timestamp to DD-MM-YYYY, HH:II(:SS)
-		public static function toString($xTimestamp, $bShowSeconds = false)
+		public static function toString($xTimestamp, bool $bShowSeconds = false)
 		{
 			$sFormat = 'd-m-Y, H:i' . ($bShowSeconds ? ':s' : '');
 			return static::format($xTimestamp, $sFormat);

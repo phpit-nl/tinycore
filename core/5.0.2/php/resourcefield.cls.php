@@ -303,7 +303,7 @@
 		];
 		protected $bInputValid = null;
 
-		public function __construct($oForm, $aOptions = [], $xValue = null)
+		public function __construct(object $oForm, array $aOptions = [], $xValue = null)
 		{
 			$this->oForm = $oForm;
 
@@ -497,7 +497,7 @@
 			ksort($this->aSettings);
 		}
 
-		public function addMessage($sType, $sMessage, $sFile = false, $iLine = false)
+		public function addMessage(string $sType, string $sMessage, string|false $sFile = false, int|false $iLine = false)
 		{
 			$this->aMessages[] = ['type' => $sType, 'text' => $sMessage, 'file' => $sFile, 'line' => $iLine];
 		}
@@ -759,7 +759,7 @@
 			return $this->aBreakpoints;
 		}
 
-		public function getImageAlignOptions($sEmptyLabel = false)
+		public function getImageAlignOptions(string|false $sEmptyLabel = false)
 		{
 			$aImageAlignOptions = [
 				['label' => t('Top / Left'), 'value' => 'left top'],
@@ -781,7 +781,7 @@
 			return $aImageAlignOptions;
 		}
 
-		public function getImageRatioOptions($sEmptyLabel = false)
+		public function getImageRatioOptions(string|false $sEmptyLabel = false)
 		{
 			$aImageRatioOptions = [
 				['label' => '1:1', 'value' => '1x1', 'group' => 'Ratio (w:h)'],
@@ -832,7 +832,7 @@
 			return $aImageRatioOptions;
 		}
 
-		public function getImageSizeOptions($sEmptyLabel = false)
+		public function getImageSizeOptions(string|false $sEmptyLabel = false)
 		{
 			$aImageSizeOptions = [
 				// ['label' => 'Auto', 'value' => 'auto'],
@@ -849,7 +849,7 @@
 			return $aImageSizeOptions;
 		}
 
-		public function getSetting($sKey, $xDefault = null)
+		public function getSetting(string $sKey, $xDefault = null)
 		{
 			if(array_key_exists($sKey, $this->aSettings))
 			{
@@ -879,7 +879,7 @@
 			return !empty($this->aSettings['display']);
 		}
 
-		public function isGroup($sGroupName)
+		public function isGroup(mixed $sGroupName)
 		{
 			if(is_string($sGroupName))
 			{
@@ -904,7 +904,7 @@
 			return false;
 		}
 
-		public function isLanguage($sLanguageCode)
+		public function isLanguage(mixed $sLanguageCode)
 		{
 			if($this->hasTranslationValue($sLanguageCode))
 			{
@@ -930,12 +930,12 @@
 			return false;
 		}
 
-		public function isTab($sTabValue)
+		public function isTab(string $sTabValue)
 		{
 			return !empty($this->aSettings['tab']) && ($this->aSettings['tab'] == $sTabValue);
 		}
 
-		public function isTranslation($sLanguageCode)
+		public function isTranslation(?string $sLanguageCode)
 		{
 			if(empty($sLanguageCode))
 			{
@@ -945,7 +945,7 @@
 			return in_array($this->aSettings['input_type'], ['textarea_multilanguage', 'textfield_multilanguage']);
 		}
 
-		public function isValid($bRevalidate = false)
+		public function isValid(bool $bRevalidate = false)
 		{
 			if($bRevalidate || is_null($this->bInputValid))
 			{
@@ -1010,7 +1010,7 @@
 			return $this->bInputValid;
 		}
 
-		protected function _isValid($sValue, $aOptions)
+		protected function _isValid(string $sValue, array $aOptions)
 		{
 			if(is_empty($sValue))
 			{
@@ -1325,7 +1325,7 @@
 			return $xDefault;
 		}
 
-		public function getLabel($bRequired = false)
+		public function getLabel(array|bool $bRequired = false)
 		{
 			$sLabel = '';
 
@@ -1563,7 +1563,7 @@
 			return '';
 		}
 
-		private function _getUnitsHtml($iInputIndex = 1)
+		private function _getUnitsHtml(int $iInputIndex = 1)
 		{
 			$sInputUnits = '';
 
@@ -1592,7 +1592,7 @@
 			}
 		}
 
-		public function getInputAttributes($iOptionIndex = null, $aCustomOptions = [])
+		public function getInputAttributes(string|int|null $iOptionIndex = null, array $aCustomOptions = [])
 		{
 			if(is_numeric($iOptionIndex) && !empty($this->aSettings['_index_options'][$iOptionIndex]))
 			{
@@ -5248,7 +5248,7 @@ if(!isset($aOptions['_array']))
 			$this->_setOptions($aSuggestions, false);
 		}
 
-		protected function _setOption($sKey, $xValue = null, $bForce = true)
+		protected function _setOption(string $sKey, $xValue = null, bool $bForce = true)
 		{
 			if(array_key_exists($sKey, $this->aSettings))
 			{
@@ -5263,7 +5263,7 @@ if(!isset($aOptions['_array']))
 			}
 		}
 
-		protected function _setOptions($aKeyValues, $bForce = true)
+		protected function _setOptions(array $aKeyValues, bool $bForce = true)
 		{
 			foreach($aKeyValues as $k => $v)
 			{
@@ -5456,7 +5456,7 @@ if(!isset($aOptions['_array']))
 			return $sHtml;
 		}
 
-		public static function getSelectOptions($aOptions, $xSelected = null)
+		public static function getSelectOptions(array $aOptions, $xSelected = null)
 		{
 			$sHtml = '';
 			$sLastGroup = '';
@@ -5529,7 +5529,7 @@ if(!isset($aOptions['_array']))
 			return $sHtml;
 		}
 
-		public static function getSelectValues($aOptions, $bSort = false, $bUnique = false, $bEmpty = true)
+		public static function getSelectValues(array $aOptions, bool $bSort = false, bool $bUnique = false, bool $bEmpty = true)
 		{
 			$aValues = [];
 
@@ -5576,7 +5576,7 @@ if(!isset($aOptions['_array']))
 /*
 		Commen REGEX for input validation
 */
-		public static function getRegex($sType)
+		public static function getRegex(string $sType)
 		{
 			return clsSyntax::getRegex($sType);
 		}
@@ -5585,7 +5585,7 @@ if(!isset($aOptions['_array']))
 /*
 		Common units for date, time, distance, volume and weight
 */
-		public static function getUnits($sUnitType)
+		public static function getUnits(string $sUnitType)
 		{
 			$aUnits = [];
 
@@ -5649,7 +5649,7 @@ if(!isset($aOptions['_array']))
 			return $aUnits;
 		}
 
-		public static function getUnitsDefault($sUnitType)
+		public static function getUnitsDefault(string $sUnitType)
 		{
 			$aUnitType = explode(':', $sUnitType);
 
@@ -5685,7 +5685,7 @@ if(!isset($aOptions['_array']))
 			return $aUnits;
 		}
 
-		public static function getContentsUnits($sGroup = 'units')
+		public static function getContentsUnits(string $sGroup = 'units')
 		{
 			return array(
 				// array('label' => clsLanguage::getText($sGroup, 'CONTENTS:µm3'), 'value' => 'CONTENTS:µm3'),
@@ -5699,7 +5699,7 @@ if(!isset($aOptions['_array']))
 			);
 		}
 
-		public static function getDateUnits($sGroup = 'units')
+		public static function getDateUnits(string $sGroup = 'units')
 		{
 			return array(
 				array('label' => clsLanguage::getText($sGroup, 'DATE:days'), 'value' => 'DATE:days'),
@@ -5709,7 +5709,7 @@ if(!isset($aOptions['_array']))
 			);
 		}
 
-		public static function getDistanceUnits($sGroup = 'units')
+		public static function getDistanceUnits(string $sGroup = 'units')
 		{
 			return array(
 				array('label' => clsLanguage::getText($sGroup, 'DISTANCE:µm'), 'value' => 'DISTANCE:µm'), // 0.000001 M
@@ -5723,7 +5723,7 @@ if(!isset($aOptions['_array']))
 			);
 		}
 
-		public static function getSurfaceUnits($sGroup = 'units')
+		public static function getSurfaceUnits(string $sGroup = 'units')
 		{
 			return array(
 				// array('label' => clsLanguage::getText($sGroup, 'SURFACE:µm2'), 'value' => 'SURFACE:µm2'),
@@ -5737,7 +5737,7 @@ if(!isset($aOptions['_array']))
 			);
 		}
 
-		public static function getTimeUnits($sGroup = 'units')
+		public static function getTimeUnits(string $sGroup = 'units')
 		{
 			return array(
 				array('label' => clsLanguage::getText($sGroup, 'TIME:seconds'), 'value' => 'TIME:seconds'),
@@ -5746,7 +5746,7 @@ if(!isset($aOptions['_array']))
 			);
 		}
 
-		public static function getVolumeUnits($sGroup = 'units')
+		public static function getVolumeUnits(string $sGroup = 'units')
 		{
 			return array(
 				array('label' => clsLanguage::getText($sGroup, 'VOLUME:µl'), 'value' => 'VOLUME:µl'), // 0.000001 L
@@ -5757,7 +5757,7 @@ if(!isset($aOptions['_array']))
 			);
 		}
 
-		public static function getWeightUnits($sGroup = 'units')
+		public static function getWeightUnits(string $sGroup = 'units')
 		{
 			return array(
 				array('label' => clsLanguage::getText($sGroup, 'WEIGHT:µg'), 'value' => 'WEIGHT:µg'), // 0.000001 KG
@@ -5799,7 +5799,7 @@ if(!isset($aOptions['_array']))
 			$this->_setValue($xValue);
 		}
 
-		public function setValues($aValues)
+		public function setValues(array $aValues)
 		{
 			$this->_setValue($aValues);
 		}
@@ -5834,7 +5834,7 @@ if(!isset($aOptions['_array']))
 			return self::sortByValueAsc($a, $b) * -1;
 		}
 
-		public static function getOptionsByValues($aOptions, $aValues)
+		public static function getOptionsByValues(array $aOptions, array $aValues)
 		{
 			$aFilteredOptions = [];
 

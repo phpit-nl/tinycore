@@ -8,7 +8,7 @@
 
 
 		// Constructor
-		public function __construct($sData = '', $sElement = null)
+		public function __construct(string $sData = '', ?string $sElement = null)
 		{
 			$this->sData = preg_replace('/[\s]*[\r\n][\s]*/', CRLF, $sData);
 			// $this->sData = $sData;
@@ -38,7 +38,7 @@
 			}
 		}
 
-		public function getBlock($sBlockName, $bResetOffset = false)
+		public function getBlock(string $sBlockName, bool $bResetOffset = false)
 		{
 			if($aBlocks = $this->getBlocks($sBlockName, 1, $bResetOffset))
 			{
@@ -48,7 +48,7 @@
 			return null;
 		}
 
-		public function getBlocks($sBlockName, $iLimit = false, $bResetOffset = false)
+		public function getBlocks(string $sBlockName, int|false $iLimit = false, bool $bResetOffset = false)
 		{
 			if($bResetOffset)
 			{
@@ -110,7 +110,7 @@
 		}
 
 		// Fetch first matching ElementNode
-		public function getElementNode($sNodeName)
+		public function getElementNode(string $sNodeName)
 		{
 			$this->parseNodes();
 
@@ -129,7 +129,7 @@
 		}
 
 		// Fetch all matching ElementNode
-		public function getElementNodes($sNodeName)
+		public function getElementNodes(string $sNodeName)
 		{
 			$this->parseNodes();
 
@@ -173,7 +173,7 @@
 		}
 
 		// Fetch first matching TextNode
-		public function getTextNode($sNodeName)
+		public function getTextNode(string $sNodeName)
 		{
 			$this->parseNodes();
 
@@ -192,7 +192,7 @@
 		}
 
 		// Fetch all matching TextNodes, if no $sNodeName is given, return all TextNodes as key/value pairs
-		public function getTextNodes($sNodeName)
+		public function getTextNodes(string $sNodeName)
 		{
 			$this->parseNodes();
 
@@ -214,7 +214,7 @@
 
 		// Fetch all TextNodes as key/value pairs
 		// 0 = no capture, 1 = capture as array, 2 = capture as indexed value, 3 = capture as indexed value but ignore empty values
-		public function getValues($sNodeName = null, $iCaptureDuplicates = 0, $bRecursive = false)
+		public function getValues(?string $sNodeName = null, string|int $iCaptureDuplicates = 0, bool $bRecursive = false)
 		{
 			$this->parseNodes();
 
@@ -311,12 +311,12 @@
 			return $aValues;
 		}
 
-		public static function isElementNode(&$sElementContent)
+		public static function isElementNode(mixed &$sElementContent)
 		{
 			return is_string($sElementContent) && preg_match('/^<[a-zA-Z]/', $sElementContent);
 		}
 
-		public static function isTextNode(&$sElementContent)
+		public static function isTextNode(mixed &$sElementContent)
 		{
 			return is_string($sElementContent) && !preg_match('/^<[a-zA-Z]/', $sElementContent);
 		}

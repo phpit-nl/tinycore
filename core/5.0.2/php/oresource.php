@@ -21,7 +21,7 @@
 		protected static $sResourceValueColumn = 'record_id';
 
 
-		public function __construct($aRecord, $aParams = [])
+		public function __construct(mixed $aRecord, array $aParams = [])
 		{
 			if(is_array($aRecord))
 			{
@@ -69,7 +69,7 @@
 		}
 
 		// Retrieve setting as an array
-		public function a($sKey, $xDefault = [])
+		public function a(string $sKey, $xDefault = [])
 		{
 			if($sValue = $this->v($sKey, $xDefault))
 			{
@@ -85,73 +85,73 @@
 		}
 
 		// Can you add a resource
-		public static function allowResourceAdd($oResource = null, $aParams = [])
+		public static function allowResourceAdd(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you backup resources
-		public static function allowResourceBackup($oResource = null, $aParams = [])
+		public static function allowResourceBackup(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you configurate a resource
-		public static function allowResourceConfig($aParams = [])
+		public static function allowResourceConfig(array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you copy a resource
-		public static function allowResourceCopy($oResource = null, $aParams = [])
+		public static function allowResourceCopy(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you delete a resource
-		public static function allowResourceDelete($oResource = null, $aParams = [])
+		public static function allowResourceDelete(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you edit a resource
-		public static function allowResourceEdit($oResource = null, $aParams = [])
+		public static function allowResourceEdit(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you export a resource
-		public static function allowResourceExport($oResource = null, $aParams = [])
+		public static function allowResourceExport(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you import a resource
-		public static function allowResourceImport($oResource = null, $aParams = [])
+		public static function allowResourceImport(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you list resources
-		public static function allowResourceList($aParams = [])
+		public static function allowResourceList(array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you restore resources
-		public static function allowResourceRestore($oResource = null, $aParams = [])
+		public static function allowResourceRestore(?object $oResource = null, array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you view resources
-		public static function allowResourceView($aParams = [])
+		public static function allowResourceView(array $aParams = [])
 		{
 			return true;
 		}
 
 		// Can you search resources
-		public static function allowResourceSearch($aParams = [])
+		public static function allowResourceSearch(array $aParams = [])
 		{
 			$sDefaultFile = clsFile::getAbsolutePath('/snippets/search/default.php');
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/search/' . static::getResourceType() . '.php');
@@ -177,7 +177,7 @@
 			return false;
 		}
 
-		public function backupData($bForce = false)
+		public function backupData(bool $bForce = false)
 		{
 			if(static::allowResourceBackup($this))
 			{
@@ -199,7 +199,7 @@
 			return null;
 		}
 
-		public static function bulkResourceDelete($aRecordIds = [], $sValue = null, $aParams = [])
+		public static function bulkResourceDelete(array $aRecordIds = [], ?string $sValue = null, array $aParams = [])
 		{
 			foreach($aRecordIds as $iRecordId)
 			{
@@ -220,7 +220,7 @@
 			return true;
 		}
 
-		public static function bulkResourceExport($aRecordIds = [], $sValue = null, $aParams = [])
+		public static function bulkResourceExport(array $aRecordIds = [], ?string $sValue = null, array $aParams = [])
 		{
 			$aExportData = [];
 
@@ -272,7 +272,7 @@
 			}
 		}
 
-		public static function bulkResourceUpdateRecordStatus($aRecordIds = [], $sValue = null, $aParams = [])
+		public static function bulkResourceUpdateRecordStatus(array $aRecordIds = [], ?string $sValue = null, array $aParams = [])
 		{
 			if(is_numeric($sValue))
 			{
@@ -296,7 +296,7 @@
 			return true;
 		}
 
-		public static function bulkResourceUpdateRecordType($aRecordIds = [], $sValue = null, $aParams = [])
+		public static function bulkResourceUpdateRecordType(array $aRecordIds = [], ?string $sValue = null, array $aParams = [])
 		{
 			foreach($aRecordIds as $iRecordId)
 			{
@@ -317,7 +317,7 @@
 			return true;
 		}
 
-		public static function bulkResourceUpdateStatus($aRecordIds = [], $sValue = null, $aParams = [])
+		public static function bulkResourceUpdateStatus(array $aRecordIds = [], ?string $sValue = null, array $aParams = [])
 		{
 			if(is_numeric($sValue))
 			{
@@ -342,7 +342,7 @@
 		}
 
 		// Parse to content
-		public function c($sKey, $aParams = [])
+		public function c(string $sKey, array $aParams = [])
 		{
 			if($sText = $this->v($sKey, ''))
 			{
@@ -487,7 +487,7 @@
 		}
 
 		// add, edit, copy
-		public function cleanupData($sMethod = null)
+		public function cleanupData(?string $sMethod = null)
 		{
 			if(method_exists(static::getResourceClass(), '_cleanupData'))
 			{
@@ -498,7 +498,7 @@
 			}
 		}
 
-		public static function clearResource($iRecordId)
+		public static function clearResource(int $iRecordId)
 		{
 			$sResourceClass = get_called_class();
 
@@ -514,7 +514,7 @@
 			return false;
 		}
 
-		public static function clearResources($aRecordIds = null)
+		public static function clearResources(?array $aRecordIds = null)
 		{
 			if(is_array($aRecordIds))
 			{
@@ -539,7 +539,7 @@
 			}
 		}
 
-		public function copyData($aParams = [])
+		public function copyData(array $aParams = [])
 		{
 			if($oInsert = $this->copyResource($aParams))
 			{
@@ -549,7 +549,7 @@
 			return null;
 		}
 
-		public function copyResource($aParams = [])
+		public function copyResource(array $aParams = [])
 		{
 			$aRecordData = $this->getRecordData();
 
@@ -580,7 +580,7 @@
 		}
 
 		// Retrieve setting as csv
-		public function csv($sKey, $sSeperator = false)
+		public function csv(string $sKey, string|false $sSeperator = false)
 		{
 			if($sData = $this->v($sKey))
 			{
@@ -591,12 +591,12 @@
 		}
 
 		// Retrieve setting as a date
-		public function d($sKey, $sFormat = false, $xDefault = null)
+		public function d(string $sKey, string|false $sFormat = false, $xDefault = null)
 		{
 			return $this->date($sKey, $sFormat, $xDefault);
 		}
 
-		public function date($sKey, $sFormat = false, $xDefault = null)
+		public function date(string $sKey, string|false $sFormat = false, $xDefault = null)
 		{
 			if($sValue = $this->v($sKey))
 			{
@@ -616,7 +616,7 @@
 			return $xDefault;
 		}
 
-		public function deleteData($bHardDelete = false)
+		public function deleteData(bool $bHardDelete = false)
 		{
 			if($bHardDelete) // Hard Delete
 			{
@@ -650,7 +650,7 @@
 			}
 		}
 
-		public static function exportCSV($aResources, $aParams = [])
+		public static function exportCSV(array $aResources, array $aParams = [])
 		{
 			$aParams = array_merge([
 				'columns' => [],
@@ -699,7 +699,7 @@
 			clsArray::toCsv($aCsv, $aParams['file'], $aParams['seperator']);
 		}
 
-		public static function exportXLS($aResources, $aParams = [])
+		public static function exportXLS(array $aResources, array $aParams = [])
 		{
 			$aParams = array_merge([
 				'columns' => [],
@@ -748,7 +748,7 @@
 		}
 
 		// Retrieve setting as a floating decimal number
-		public function f($sKey, $iDecimals = false, $xDefault = null)
+		public function f(string $sKey, int|false $iDecimals = false, $xDefault = null)
 		{
 			$sValue = $this->v($sKey);
 
@@ -760,7 +760,7 @@
 			return $xDefault;
 		}
 
-		public static function formatArray($oResourceList, $aRecord, $aColumn, $aColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatArray(clsResourceList $oResourceList, array $aRecord, array $aColumn, mixed $aColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($aColumnValue)
 			{
@@ -785,7 +785,7 @@
 			return '';
 		}
 
-		public static function formatArrayCount($oResourceList, $aRecord, $aColumn, $aColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatArrayCount(clsResourceList $oResourceList, array $aRecord, array $aColumn, mixed $aColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($aColumnValue)
 			{
@@ -810,7 +810,7 @@
 			return '0x';
 		}
 
-		public static function formatArrayValue($oResourceList, $aRecord, $aColumn, $aColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatArrayValue(clsResourceList $oResourceList, array $aRecord, array $aColumn, mixed $aColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sDefault = '';
 
@@ -842,7 +842,7 @@
 			return $sDefault;
 		}
 
-		public static function formatCountry($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatCountry(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -852,7 +852,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatDate($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatDate(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -862,7 +862,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatDateTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatDateTime(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -872,7 +872,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatDateTimeDate($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatDateTimeDate(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -882,7 +882,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatDateTimeTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatDateTimeTime(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -892,7 +892,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatEmail($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatEmail(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -912,7 +912,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatEuro($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatEuro(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -924,7 +924,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatFileSize($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatFileSize(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if(is_numeric($sColumnValue))
 			{
@@ -947,7 +947,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatFloat($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatFloat(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -957,7 +957,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatFloat1($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatFloat1(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -967,7 +967,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatFloat2($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatFloat2(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -977,7 +977,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatFloat3($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatFloat3(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -987,7 +987,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatIcon($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatIcon(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -1061,13 +1061,13 @@
 			return '';
 		}
 
-		public static function formatIconCheck($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatIconCheck(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			echo "\r\n<br>DEBUG | FILE: " . basename(__FILE__) . ", LINE: " . __LINE__ . "<br>\r\n";
 			return static::formatIcon($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer);
 		}
 
-		public static function formatInt($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatInt(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -1077,7 +1077,7 @@
 			return '';
 		}
 
-		public static function formatLabel($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLabel(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1090,7 +1090,7 @@
 			return '';
 		}
 
-		public static function formatLabelAndId($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLabelAndId(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1103,7 +1103,7 @@
 			return '';
 		}
 
-		public static function formatLabels($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLabels(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1133,7 +1133,7 @@
 			return '';
 		}
 
-		public static function formatLanguage($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatLanguage(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1143,7 +1143,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatLink($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatLink(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1164,7 +1164,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatLowercase($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLowercase(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1174,7 +1174,7 @@
 			return '';
 		}
 
-		public static function formatName($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatName(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1187,7 +1187,7 @@
 			return '';
 		}
 
-		public static function formatNameAndId($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatNameAndId(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1200,7 +1200,7 @@
 			return '';
 		}
 
-		public static function formatNames($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatNames(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1230,7 +1230,7 @@
 			return '';
 		}
 
-		public static function formatOption($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatOption(clsResourceList $oResourceList, array $aRecord, array $aColumn, ?string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_null($sColumnValue) && !empty($aRecord['record_id']))
 			{
@@ -1243,7 +1243,7 @@
 			return '';
 		}
 
-		public static function formatOptions($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatOptions(clsResourceList $oResourceList, array $aRecord, array $aColumn, ?string $sColumnValue, int $iRecordIndex)
 		{
 			if(!is_null($sColumnValue) && !empty($aRecord['record_id']))
 			{
@@ -1256,7 +1256,7 @@
 			return '';
 		}
 
-		public static function formatPeriod($oResourceList, $aRecord, $aColumn, $aColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatPeriod(clsResourceList $oResourceList, array $aRecord, array $aColumn, array $aColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(empty($aRecord['date_end']))
 			{
@@ -1277,7 +1277,7 @@
 			return clsDate::format($aRecord['date_start']) . ' ' . t('t/m') . ' ' . clsDate::format($aRecord['date_end']);
 		}
 
-		public static function formatPhone($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatPhone(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1297,7 +1297,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatRecordIcon($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatRecordIcon(clsResourceList $oResourceList, array $aRecord, array $aColumn, ?string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sIcon = '';
 
@@ -1318,7 +1318,7 @@
 			return $sColumnValue;
 		}
 
-		public static function formatRecordStatus($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatRecordStatus(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1328,7 +1328,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatRecordType($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatRecordType(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1343,7 +1343,7 @@
 			return '-';
 		}
 
-		public static function formatStatus($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatStatus(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(is_numeric($sColumnValue))
 			{
@@ -1356,7 +1356,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatText($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatText(clsResourceList $oResourceList, array $aRecord, array $aColumn, array|string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(is_strnum($sColumnValue))
 			{
@@ -1370,7 +1370,7 @@
 			return '';
 		}
 
-		public static function formatTimestamp($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatTimestamp(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1380,7 +1380,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatTimestampDate($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatTimestampDate(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1390,7 +1390,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatTimestampTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatTimestampTime(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1400,7 +1400,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatTitle($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTitle(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1413,7 +1413,7 @@
 			return '';
 		}
 
-		public static function formatTitleAndId($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTitleAndId(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1426,7 +1426,7 @@
 			return '';
 		}
 
-		public static function formatTitles($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTitles(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1456,7 +1456,7 @@
 			return '';
 		}
 
-		public static function formatTranslation($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTranslation(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1466,7 +1466,7 @@
 			return '';
 		}
 
-		public static function formatTranslationUcfirst($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex)
+		public static function formatTranslationUcfirst(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex)
 		{
 			if($sColumnValue)
 			{
@@ -1476,7 +1476,7 @@
 			return '&nbsp;';
 		}
 
-		public static function formatUppercase($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUppercase(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1486,7 +1486,7 @@
 			return '';
 		}
 
-		public static function formatUppercaseFirst($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUppercaseFirst(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1496,7 +1496,7 @@
 			return '';
 		}
 
-		public static function formatUppercaseWords($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUppercaseWords(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1506,7 +1506,7 @@
 			return '';
 		}
 
-		public static function formatUrl($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUrl(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1527,7 +1527,7 @@
 			return '';
 		}
 
-		public static function formatYesNo($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatYesNo(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -1548,7 +1548,7 @@
 			return t('No');
 		}
 
-		public function getAddress($sPrefix = false)
+		public function getAddress(string|false $sPrefix = false)
 		{
 			if($sPrefix && substr($sPrefix, -1) != '_')
 			{
@@ -1624,7 +1624,7 @@
 			return $aAddress;
 		}
 
-		public static function getConfig($sKey = null, $xDefault = null)
+		public static function getConfig(?string $sKey = null, $xDefault = null)
 		{
 			if(is_null(static::$aResourceConfig))
 			{
@@ -1653,7 +1653,7 @@
 			return static::$aResourceConfig;
 		}
 
-		public function getCountryCode($sKey)
+		public function getCountryCode(string $sKey)
 		{
 			if($sCode = $this->v($sKey))
 			{
@@ -1663,7 +1663,7 @@
 			return null;
 		}
 
-		public function getCountryName($sKey)
+		public function getCountryName(string $sKey)
 		{
 			if($sCode = $this->getCountryCode($sKey))
 			{
@@ -1673,7 +1673,7 @@
 			return null;
 		}
 
-		public function getDebugLink($sLinkPrefix = '', $bLinkShow = null)
+		public function getDebugLink(string $sLinkPrefix = '', ?bool $bLinkShow = null)
 		{
 			if(is_null($bLinkShow))
 			{
@@ -1689,17 +1689,17 @@
 			return '';
 		}
 
-		public function getExportData($aParams = [])
+		public function getExportData(array $aParams = [])
 		{
 			return [];
 		}
 
-		public static function getExportHeader($aParams = [])
+		public static function getExportHeader(array $aParams = [])
 		{
 			return [];
 		}
 
-		public static function getIconClass($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function getIconClass(clsResourceList $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sIconClass = 'color-blue';
 
@@ -1728,12 +1728,12 @@
 			return $this->getRecordId();
 		}
 
-		public static function getInlineMenu($oResource = null, $aParams = [])
+		public static function getInlineMenu(?object $oResource = null, array $aParams = [])
 		{
 			return null;
 		}
 
-		public function getLabel($aParams = [])
+		public function getLabel(array $aParams = [])
 		{
 			$sColumn = (static::getResourceLabelColumn() ?: 'label');
 
@@ -1768,7 +1768,7 @@
 			return $sLabel;
 		}
 
-		public static function getLanguageOptions($aParams = [])
+		public static function getLanguageOptions(array $aParams = [])
 		{
 			if(clsDatabase::isTable('#_languages'))
 			{
@@ -1794,7 +1794,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public function getImageData($sColumnName)
+		public function getImageData(string $sColumnName)
 		{
 			if($sImage = $this->s($sColumnName))
 			{
@@ -1815,7 +1815,7 @@
 			return null;
 		}
 
-		public function getMediaData($sColumnName, $aSeoData = [], $bForceSeoData = true)
+		public function getMediaData(string $sColumnName, array $aSeoData = [], bool $bForceSeoData = true)
 		{
 			$aMediaData = null;
 
@@ -1894,12 +1894,12 @@
 			return $aMediaData;
 		}
 
-		public function getName($aParams = [])
+		public function getName(array $aParams = [])
 		{
 			return $this->v('name');
 		}
 
-		public function getNextId($aParams = [])
+		public function getNextId(array $aParams = [])
 		{
 			if(empty($aParams['filters']))
 			{
@@ -1931,7 +1931,7 @@
 			return null;
 		}
 
-		public function getOption($sKey, $aParams = [])
+		public function getOption(string $sKey, array $aParams = [])
 		{
 			$sColumn = ($aParams['setting'] ?? $aParams['column'] ?? $sKey);
 			$sValue = ($aParams['value'] ?? $this->s($sKey));
@@ -1974,7 +1974,7 @@
 			return null;
 		}
 
-		public function getOptionLabel($sKey, $aParams = [])
+		public function getOptionLabel(string $sKey, array $aParams = [])
 		{
 			if($aOption = $this->getOption($sKey, $aParams))
 			{
@@ -1984,7 +1984,7 @@
 			return null;
 		}
 
-		public function getOptionLabels($sKey, $aParams = [])
+		public function getOptionLabels(string $sKey, array $aParams = [])
 		{
 			if($aOptions = $this->getOptions($sKey, $aParams))
 			{
@@ -1994,7 +1994,7 @@
 			return [];
 		}
 
-		public function getOptions($sKey, $aParams = [])
+		public function getOptions(string $sKey, array $aParams = [])
 		{
 			$a = [];
 			$sColumn = ($aParams['column'] ?? $sKey);
@@ -2044,7 +2044,7 @@
 			return $a;
 		}
 
-		public function getOptionValue($sKey, $aParams = [])
+		public function getOptionValue(string $sKey, array $aParams = [])
 		{
 			if($aOption = $this->getOption($sKey, $aParams))
 			{
@@ -2054,7 +2054,7 @@
 			return null;
 		}
 
-		public function getOptionValues($sKey, $aParams = [])
+		public function getOptionValues(string $sKey, array $aParams = [])
 		{
 			if($aOptions = $this->getOptions($sKey, $aParams))
 			{
@@ -2064,7 +2064,7 @@
 			return [];
 		}
 
-		public function getPrevId($aParams = [])
+		public function getPrevId(array $aParams = [])
 		{
 			if(empty($aParams['filters']))
 			{
@@ -2101,7 +2101,7 @@
 			return $this->aRecord;
 		}
 
-		public function getRecordAncestorIds($aParams = [])
+		public function getRecordAncestorIds(array $aParams = [])
 		{
 			$aAncestorIds = [];
 			$oResource = $this;
@@ -2115,7 +2115,7 @@
 			return $aAncestorIds;
 		}
 
-		public function getRecordAncestors($aParams = [])
+		public function getRecordAncestors(array $aParams = [])
 		{
 			$aAncestors = [];
 			$oResource = $this;
@@ -2129,7 +2129,7 @@
 			return $aAncestors;
 		}
 
-		public function getBackup($iDate = null)
+		public function getBackup(string|int|null $iDate = null)
 		{
 			if($iDate && !is_numeric($iDate))
 			{
@@ -2145,7 +2145,7 @@
 			return null;
 		}
 
-		public function getBackupOptions($aParams = [])
+		public function getBackupOptions(array $aParams = [])
 		{
 			$sql = "SELECT `resource_date` AS `label`, `record_id` AS `value`, `record_created` FROM `#_resource_backups` WHERE (`resource_class` = '" . clsDatabase::escapeSql(static::getResourceClass()) . "') AND (`resource_id` = '" . clsDatabase::escapeSql($this->getId()) . "') ORDER BY `resource_date` DESC, `resource_id` DESC;";
 			if($aOptions = clsDatabase::getRecords($sql))
@@ -2179,7 +2179,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public function getBreadcrumb($aParams = [])
+		public function getBreadcrumb(array $aParams = [])
 		{
 			$aParams = array_merge([
 				'after' => false, 
@@ -2218,7 +2218,7 @@
 			return $sBreadcrumbs;
 		}
 
-		public function getRecordChildren($aParams = [], $bAutoIndex = null)
+		public function getRecordChildren(array $aParams = [], ?bool $bAutoIndex = null)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -2233,7 +2233,7 @@
 			return [];
 		}
 
-		public function getRecordChildrenIds($aParams = [])
+		public function getRecordChildrenIds(array $aParams = [])
 		{
 			if(static::isColumn('record_children'))
 			{
@@ -2312,7 +2312,7 @@
 			return $this->s('record_code');
 		}
 
-		public function getRecordCreated($sFormat = false, $xDefault = null)
+		public function getRecordCreated(string|false $sFormat = false, $xDefault = null)
 		{
 			return $this->d('record_created', $sFormat, $xDefault);
 		}
@@ -2369,7 +2369,7 @@
 			return $this->i('record_locked', 0);
 		}
 
-		public function getRecordParent($aParams = [])
+		public function getRecordParent(array $aParams = [])
 		{
 			if($iParentId = $this->s('record_parent'))
 			{
@@ -2384,7 +2384,7 @@
 			return $this->s('record_parent');
 		}
 
-		public function getRecordPublished($sFormat = false, $xDefault = null)
+		public function getRecordPublished(string|false $sFormat = false, $xDefault = null)
 		{
 			return $this->d('record_published', $sFormat, $xDefault);
 		}
@@ -2394,12 +2394,12 @@
 			return $this->aRecordSettings;
 		}
 
-		public function getRecordStatus($iDefaultStatus = null)
+		public function getRecordStatus(?int $iDefaultStatus = null)
 		{
 			return $this->s('record_status', $iDefaultStatus);
 		}
 
-		public function getRecordStatusLabel($aParams = [])
+		public function getRecordStatusLabel(array $aParams = [])
 		{
 			$iStatus = $this->s('record_status');
 
@@ -2414,7 +2414,7 @@
 			return null;
 		}
 
-		public function getRecordStatusOption($aParams = [])
+		public function getRecordStatusOption(array $aParams = [])
 		{
 			$iStatus = $this->s('record_status');
 
@@ -2429,7 +2429,7 @@
 			return null;
 		}
 	
-		public static function getRecordStatusOptions($aStatusses = [0, 1, 2, 9], $aParams = [])
+		public static function getRecordStatusOptions(array $aStatusses = [0, 1, 2, 9], array $aParams = [])
 		{
 			$aOptions = [];
 
@@ -2441,7 +2441,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public function getRecordStatusValue($aParams = [])
+		public function getRecordStatusValue(array $aParams = [])
 		{
 			$iStatus = $this->s('record_status');
 
@@ -2459,7 +2459,7 @@
 			return null;
 		}
 
-		public function getRecordTags($aParams = [])
+		public function getRecordTags(mixed $aParams = [])
 		{
 			if(empty($aParams))
 			{
@@ -2499,7 +2499,7 @@
 			return $sHtml;
 		}
 
-		public function getRecordTouched($sFormat = false, $xDefault = null)
+		public function getRecordTouched(string|false $sFormat = false, $xDefault = null)
 		{
 			return $this->d('record_touched', $sFormat, $xDefault);
 		}
@@ -2519,7 +2519,7 @@
 			return $this->a('record_types');
 		}
 
-		public function getRecordTypeLabel($aParams = [])
+		public function getRecordTypeLabel(array $aParams = [])
 		{
 			$sType = $this->s('record_type');
 
@@ -2534,7 +2534,7 @@
 			return null;
 		}
 
-		public function getRecordTypeOption($aParams = [])
+		public function getRecordTypeOption(array $aParams = [])
 		{
 			$sType = $this->s('record_type');
 
@@ -2549,7 +2549,7 @@
 			return null;
 		}
 
-		public static function getRecordTypeOptions($aParams = [], $aSelectedIds = [])
+		public static function getRecordTypeOptions(array $aParams = [], array $aSelectedIds = [])
 		{
 			$aOptions = [];
 
@@ -2561,7 +2561,7 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public function getRecordTypeValue($aParams = [])
+		public function getRecordTypeValue(array $aParams = [])
 		{
 			$sType = $this->s('record_type');
 
@@ -2579,12 +2579,12 @@
 			return null;
 		}
 
-		public function getRecordUpdated($sFormat = false, $xDefault = null)
+		public function getRecordUpdated(string|false $sFormat = false, $xDefault = null)
 		{
 			return $this->d('record_updated', $sFormat, $xDefault);
 		}
 
-		public function getRecordUrl($bAbsoluteUrl = false, $aParams = [])
+		public function getRecordUrl(string|bool $bAbsoluteUrl = false, mixed $aParams = [])
 		{
 			$sUrl = $this->s('record_url');
 
@@ -2613,12 +2613,12 @@
 			return $this->s('record_version', $xDefault);
 		}
 
-		public static function getResourceAddedUrl($oResource = null, $aParams = [])
+		public static function getResourceAddedUrl(?object $oResource = null, array $aParams = [])
 		{
 			return false;
 		}
 
-		public static function getResourceByCode($sRecordCode, $aParams = [])
+		public static function getResourceByCode(string $sRecordCode, array $aParams = [])
 		{
 			$sql = "SELECT `r`.`record_id` FROM `" . clsDatabase::escapeName(static::getResourceTable()) . "` AS `r` WHERE (" . (empty($aParams['casesensitive']) ? "" : "BINARY ")  . "`r`.`record_code` = '" . clsDatabase::escapeSql($sRecordCode) . "')" . static::_getResourceFilter($aParams) . static::_getResourceSort($aParams) . " LIMIT 1;";
 			if($iRecordId = clsDatabase::getValue($sql))
@@ -2629,7 +2629,7 @@
 			return null;
 		}
 
-		public static function getResourceByColumn($sColumn, $xValue, $aParams = [])
+		public static function getResourceByColumn(string $sColumn, $xValue, array $aParams = [])
 		{
 			$aResources = [];
 			$sResourceTable = static::getResourceTable();
@@ -2666,7 +2666,7 @@
 			return $aResources;
 		}
 
-		public static function getResourceByGET($aKeys, $aParams = [])
+		public static function getResourceByGET(array $aKeys, array $aParams = [])
 		{
 			if($iRecordId = clsGet::getId($aKeys))
 			{
@@ -2676,7 +2676,7 @@
 			return null;
 		}
 
-		public static function getResourceById($iRecordId, $aParams = [])
+		public static function getResourceById(string|int $iRecordId, array $aParams = [])
 		{
 			if(!is_numeric($iRecordId) || ($iRecordId < 0))
 			{
@@ -2712,7 +2712,7 @@
 			return static::$aResources[$sResourceClass][$iRecordId];
 		}
 
-		public static function getResourceByKey($sRecordKey, $aParams = [])
+		public static function getResourceByKey(string $sRecordKey, array $aParams = [])
 		{
 			if(clsDatabase::isColumn(static::getResourceTable(), 'record_id')) // Use caching
 			{
@@ -2736,7 +2736,7 @@
 			return null;
 		}
 
-		public static function getResourceByParams($aParams = [])
+		public static function getResourceByParams(array $aParams = [])
 		{
 			$sql = "SELECT `r`.`record_id` FROM `" . clsDatabase::escapeName(static::getResourceTable()) . "` AS `r` WHERE " . static::_getResourceFilter($aParams, false) . static::_getResourceSort($aParams) . " LIMIT 1;";
 			if($iRecordId = clsDatabase::getValue($sql))
@@ -2747,7 +2747,7 @@
 			return null;
 		}
 
-		public static function getResourceByPath($sPath, $aParams = [])
+		public static function getResourceByPath(string $sPath, array $aParams = [])
 		{
 			if(clsString::startsWith($sPath, ROOT_PATH))
 			{
@@ -2763,7 +2763,7 @@
 			return null;
 		}
 
-		public static function getResourceByPOST($aKeys, $aParams = [])
+		public static function getResourceByPOST(array $aKeys, array $aParams = [])
 		{
 			if($iRecordId = clsPost::getId($aKeys))
 			{
@@ -2785,7 +2785,7 @@
 			return null;
 		}
 
-		public static function getResourceByQuery($sQuery, $aParams = [])
+		public static function getResourceByQuery(string $sQuery, array $aParams = [])
 		{
 			if($iRecordId = clsDatabase::getValue($sQuery, 'record_id'))
 			{
@@ -2795,12 +2795,12 @@
 			return null;
 		}
 
-		public static function getResourceByTitle($sTitle, $aParams = [])
+		public static function getResourceByTitle(string $sTitle, array $aParams = [])
 		{
 			return static::getResourceByColumn('title', $sTitle, $aParams);
 		}
 
-		public static function getResourceByUrl($sUrl, $aParams = [])
+		public static function getResourceByUrl(string $sUrl, array $aParams = [])
 		{
 			if(clsString::startsWith($sUrl, ROOT_URL))
 			{
@@ -2859,22 +2859,22 @@
 			return null;
 		}
 
-		public static function getResourceConfiguratedUrl($oResource = null, $aParams = [])
+		public static function getResourceConfiguratedUrl(?object $oResource = null, array $aParams = [])
 		{
 			return false;
 		}
 
-		public static function getResourceCopiedUrl($oResource = null, $aParams = [])
+		public static function getResourceCopiedUrl(?object $oResource = null, array $aParams = [])
 		{
 			return false;
 		}
 
-		public static function getResourceDeletedUrl($oResource = null, $aParams = [])
+		public static function getResourceDeletedUrl(?object $oResource = null, array $aParams = [])
 		{
 			return false;
 		}
 
-		protected static function _getResourceFilter($aParams, $bOperator = true)
+		protected static function _getResourceFilter(array $aParams, bool $bOperator = true)
 		{
 			$sQueryFilter = '';
 
@@ -3005,7 +3005,7 @@
 			return static::$aResourceLanguages ?: [];
 		}
 
-		protected static function _getResourceLimit($aParams = [], $bOperator = true)
+		protected static function _getResourceLimit(array $aParams = [], bool $bOperator = true)
 		{
 			$sQueryLimit = '';
 
@@ -3044,7 +3044,7 @@
 			return null;
 		}
 
-		protected static function _getResourceSort($aParams = [], $bOperator = true)
+		protected static function _getResourceSort(array $aParams = [], bool $bOperator = true)
 		{
 			$sResourceTable = static::getResourceTable();
 			$sTranslationTable = static::getTranslationTable();
@@ -3132,7 +3132,7 @@
 			return $sQuerySort;
 		}
 
-		public function getResourceUrl($sType, $aParams = [])
+		public function getResourceUrl(string $sType, array $aParams = [])
 		{
 			$sUrl = VIEW_URL . '/resource/' . $sType . '?core[resource]=' . static::getResourceClass() . '&resource[id]=' . $this->getId();
 
@@ -3149,7 +3149,7 @@
 			return $sUrl; 
 		}
 
-		public static function getResourcesByColumn($sColumn, $xValue, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByColumn(string $sColumn, $xValue, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3239,7 +3239,7 @@
 			return $aResources;
 		}
 
-		public static function __getResourcesByColumn($sTableName, $sColumn, $xValue, $bCaseSensitive = false)
+		public static function __getResourcesByColumn(string $sTableName, string $sColumn, $xValue, bool $bCaseSensitive = false)
 		{
 			$sQueryFilter = "";
 
@@ -3264,7 +3264,7 @@
 			return $sQueryFilter;
 		}
 
-		public static function getResourcesByCode($sRecordCode, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByCode(string $sRecordCode, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3306,7 +3306,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByGET($aKeys, $aParams = [], $bAutoIndex = false)
+		public static function getResourcesByGET(array $aKeys, array $aParams = [], bool $bAutoIndex = false)
 		{
 			if($aRecordIds = clsGet::getIds($aKeys))
 			{
@@ -3316,7 +3316,7 @@
 			return [];
 		}
 
-		public static function getResourcesByIds($aRecordIds, $aParams = [], $bAutoIndex = false)
+		public static function getResourcesByIds(array $aRecordIds, array $aParams = [], bool $bAutoIndex = false)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3343,7 +3343,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByKeyword($sKeyword, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByKeyword(string $sKeyword, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3385,7 +3385,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByParams($aParams = [], $bAutoIndex = true)
+		public static function getResourcesByParams(array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3427,7 +3427,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByParentId($iParentId = 0, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByParentId(int $iParentId = 0, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3482,7 +3482,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByPOST($aKeys, $aParams = [], $bAutoIndex = false)
+		public static function getResourcesByPOST(array $aKeys, array $aParams = [], bool $bAutoIndex = false)
 		{
 			if($aRecordIds = clsPost::getIds($aKeys))
 			{
@@ -3492,7 +3492,7 @@
 			return [];
 		}
 
-		public static function getResourcesByQuery($sQuery, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByQuery(string $sQuery, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if($aRecordIds = clsDatabase::getValues($sQuery, 'record_id'))
 			{
@@ -3502,7 +3502,7 @@
 			return [];
 		}
 
-		public static function getResourcesBySearch($aKeywords, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesBySearch(array|string $aKeywords, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3552,7 +3552,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByTag($sTag, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByTag(string $sTag, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3594,7 +3594,7 @@
 			return $aResources;
 		}
 
-		public static function getResourcesByType($sRecordType, $aParams = [], $bAutoIndex = true)
+		public static function getResourcesByType(string $sRecordType, array $aParams = [], bool $bAutoIndex = true)
 		{
 			if(array_key_exists('autoindex', $aParams) && is_bool($aParams['autoindex']))
 			{
@@ -3652,7 +3652,7 @@
 			return static::$aResourceSearchColumns ?: [];
 		}
 
-		protected function _getResourceSearchKeywords($aColums = null, $aKeywords = [])
+		protected function _getResourceSearchKeywords(?array $aColums = null, array $aKeywords = [])
 		{
 			if(!is_array($aColums))
 			{
@@ -3734,7 +3734,7 @@
 			return $aKeywords;
 		}
 
-		public static function getResourceSearchOptions($aParams = [], $aSelectedIds = [], $aSearchKeywords = [], $iSearchLimit = 50, $bIncludeSelectedValues = true)
+		public static function getResourceSearchOptions(array $aParams = [], array $aSelectedIds = [], array $aSearchKeywords = [], int $iSearchLimit = 50, bool $bIncludeSelectedValues = true)
 		{
 			if($bIncludeSelectedValues)
 			{
@@ -3760,7 +3760,7 @@
 			return static::getResourceSelectOptions($aParams, $aSelectedIds);
 		}
 
-		public static function getResourceSelectOptions($aParams = [], $aSelectedIds = [])
+		public static function getResourceSelectOptions(array $aParams = [], array $aSelectedIds = [])
 		{
 			$sResourceTable = static::getResourceTable();
 
@@ -3951,7 +3951,7 @@
 		}
 
 		// Convert resource class/code/name/object/slug/title/type to "Resource Class Name(s)" (name)
-		public static function getResourceTitle($xResource = null, $bPlural = false)
+		public static function getResourceTitle($xResource = null, bool $bPlural = false)
 		{
 			if(is_bool($xResource))
 			{
@@ -3972,7 +3972,7 @@
 			return null;
 		}
 
-		public static function getResourceTreeOptions($aParams = [], $aSelectedIds = [])
+		public static function getResourceTreeOptions(array $aParams = [], array $aSelectedIds = [])
 		{
 			$sResourceTable = static::getResourceTable();
 
@@ -4188,12 +4188,12 @@
 			return $aOptions;
 		}
 
-		public static function getResourceUpdatedUrl($oResource = null, $aParams = [])
+		public static function getResourceUpdatedUrl(?object $oResource = null, array $aParams = [])
 		{
 			return false;
 		}
 
-		public function getStatusLabel($aParams = [])
+		public function getStatusLabel(array $aParams = [])
 		{
 			$iStatus = $this->s('status');
 
@@ -4208,7 +4208,7 @@
 			return null;
 		}
 
-		public function getStatusOption($aParams = [])
+		public function getStatusOption(array $aParams = [])
 		{
 			$iStatus = $this->s('status');
 
@@ -4223,7 +4223,7 @@
 			return null;
 		}
 
-		public static function getStatusOptions($aParams = [])
+		public static function getStatusOptions(array $aParams = [])
 		{
 			$sPrefix = strtoupper(static::getResourceClass()) . '_STATUS:';
 			$iMin = (empty($aParams['min']) ? 0 : $aParams['min']);
@@ -4281,7 +4281,7 @@
 			return $aOptions;
 		}
 
-		public function getStatusValue($aParams = [])
+		public function getStatusValue(array $aParams = [])
 		{
 			$iStatus = $this->s('status');
 
@@ -4299,12 +4299,12 @@
 			return null;
 		}
 
-		public function getTitle($aParams = [])
+		public function getTitle(array $aParams = [])
 		{
 			return $this->v('title');
 		}
 
-		public static function getTranslationTable($bValidate = true)
+		public static function getTranslationTable(bool $bValidate = true)
 		{
 			$sTranslationTable = static::$sResourceTable . '_translations';
 
@@ -4327,7 +4327,7 @@
 			return static::$sResourceValueColumn;
 		}
 
-		public function getTypeLabel($aParams = [])
+		public function getTypeLabel(array $aParams = [])
 		{
 			$sType = $this->s('type');
 
@@ -4342,7 +4342,7 @@
 			return null;
 		}
 
-		public function getTypeOption($aParams = [])
+		public function getTypeOption(array $aParams = [])
 		{
 			$sType = $this->s('type');
 
@@ -4357,7 +4357,7 @@
 			return null;
 		}
 
-		public function getTypeValue($aParams = [])
+		public function getTypeValue(array $aParams = [])
 		{
 			$sType = $this->s('type');
 
@@ -4375,18 +4375,18 @@
 			return null;
 		}
 
-		public function getValue($aParams = [])
+		public function getValue(array $aParams = [])
 		{
 			return $this->v(static::getResourceValueColumn() ?: 'record_id');
 		}
 
-		public function h($sKey, $sLanguageCode = null)
+		public function h(string $sKey, ?string $sLanguageCode = null)
 		{
 			$sValue = $this->v($sKey, null, $sLanguageCode);
 			return clsString::escapeHtml($sValue ?? '');
 		}
 
-		public function hasBackup($iDate = true)
+		public function hasBackup(string|int|true $iDate = true)
 		{
 			if($iDate && !is_numeric($iDate))
 			{
@@ -4402,7 +4402,7 @@
 			return method_exists(static::getResourceClass(), '_setResourceConfigFields');
 		}
 
-		public static function hasTranslations($bCheckTable = null)
+		public static function hasTranslations(?bool $bCheckTable = null)
 		{
 			if($bCheckTable === false) // Check translation column
 			{
@@ -4417,13 +4417,13 @@
 			return clsDatabase::isColumn(static::getResourceTable(), 'record_translations') || clsDatabase::isTable(static::getResourceTable() . '_translations');
 		}
 
-		public function h_br($sKey, $sLanguageCode = null)
+		public function h_br(string $sKey, ?string $sLanguageCode = null)
 		{
 			$sValue = $this->v($sKey, null, $sLanguageCode);
 			return clsString::escapeHtmlBR($sValue ?? '');
 		}
 
-		public function i($sKey, $xDefault = null)
+		public function i(string $sKey, $xDefault = null)
 		{
 			$sValue = $this->v($sKey);
 
@@ -4435,7 +4435,7 @@
 			return $xDefault;
 		}
 
-		public function in($sKey, $aValues, $bStrict = false)
+		public function in(string $sKey, mixed $aValues, bool $bStrict = false)
 		{
 			if(!is_array($aValues))
 			{
@@ -4458,7 +4458,7 @@
 			return false;
 		}
 
-		public static function insertData($aData, $bIgnoreErrors = true)
+		public static function insertData(array $aData, bool $bIgnoreErrors = true)
 		{
 			$aRecordData = [];
 			$aTranslations = [];
@@ -4561,7 +4561,7 @@
 			return false;
 		}
 
-		public static function insertResource($aData, $bIgnoreErrors = true)
+		public static function insertResource(array $aData, bool $bIgnoreErrors = true)
 		{
 			if($iInsertId = static::insertData($aData, $bIgnoreErrors))
 			{
@@ -4571,7 +4571,7 @@
 			return null;
 		}
 
-		public function is($sKey, $xValue, $bStrict = false)
+		public function is(string $sKey, $xValue, bool $bStrict = false)
 		{
 			if($bStrict)
 			{
@@ -4581,7 +4581,7 @@
 			return ($this->s($sKey) == $xValue);
 		}
 
-		public static function isColumn($sColumnName)
+		public static function isColumn(mixed $sColumnName)
 		{
 			if(is_string($sColumnName))
 			{
@@ -4645,7 +4645,7 @@
 			return $this->isStatus([0]);
 		}
 
-		public function isEmpty($sKey)
+		public function isEmpty(string $sKey)
 		{
 			return is_empty($this->v($sKey));
 		}
@@ -4663,7 +4663,7 @@
 		}
 
 		// Is the record locked for editing
-		public function isListed($bListHidden = false)
+		public function isListed(bool $bListHidden = false)
 		{
 			if($bListHidden)
 			{
@@ -4673,7 +4673,7 @@
 			return $this->isStatus([0, 1, 3, 4, 5, 6, 7, 8]);
 		}
 
-		public function isLocked($iLockedStatus = 1)
+		public function isLocked(array|int $iLockedStatus = 1)
 		{
 			$iRecordLocked = $this->i('record_locked', 0);
 
@@ -4691,7 +4691,7 @@
 			return $this->isStatus([3, 4, 5, 6, 7, 8]);
 		}
 
-		public static function isResource($sResourceName)
+		public static function isResource(string $sResourceName)
 		{
 			if(in_array($sResourceName, static::getResourceClasses()))
 			{
@@ -4704,7 +4704,7 @@
 			return true;
 		}
 
-		public function isStatus($aRecordStatuses, $bDefault = false)
+		public function isStatus(mixed $aRecordStatuses, bool $bDefault = false)
 		{
 			if(is_numeric($aRecordStatuses))
 			{
@@ -4719,7 +4719,7 @@
 			return $bDefault;
 		}
 
-		public function isValue($sKey)
+		public function isValue(string $sKey)
 		{
 			if(clsString::startsWith($sKey, 'r.'))
 			{
@@ -4760,7 +4760,7 @@
 			return false;
 		}
 
-		public function keywordsToHtml($aParams = [])
+		public function keywordsToHtml(array $aParams = [])
 		{
 			$sHtml = '';
 
@@ -4786,7 +4786,7 @@
 			return $sHtml;
 		}
 
-		protected static function _labelToSearchColumns($sLabelColumn)
+		protected static function _labelToSearchColumns(array|string $sLabelColumn)
 		{
 			$aSearchColumns = [];
 
@@ -4817,7 +4817,7 @@
 			return $aSearchColumns;
 		}
 
-		protected static function _labelToQuerySelect($sLabelColumn)
+		protected static function _labelToQuerySelect(array|string $sLabelColumn)
 		{
 			if(is_array($sLabelColumn))
 			{
@@ -4852,7 +4852,7 @@
 			return "`" . clsDatabase::escapeName($sLabelColumn) . "`";
 		}
 
-		protected static function _labelToQuerySort($sLabelColumn)
+		protected static function _labelToQuerySort(array|string $sLabelColumn)
 		{
 			$sQuerySort = "";
 
@@ -4884,7 +4884,7 @@
 		}
 
 		// Load form to add a new resource
-		public static function loadResourceAdd($oResource = null, $aParams = [])
+		public static function loadResourceAdd(?object $oResource = null, array $aParams = [])
 		{
 			$aSettings = [
 				'buttons-class' => 'panel-buttons',
@@ -4907,7 +4907,7 @@
 		}
 
 		// Load form to add a new resource
-		public static function loadResourceConfig($aParams = [])
+		public static function loadResourceConfig(array $aParams = [])
 		{
 			if(!clsDatabase::isTable('#_modules'))
 			{
@@ -4946,7 +4946,7 @@
 		}
 
 		// Load form to copy a new resource
-		public static function loadResourceCopy($oResource = null, $aParams = [])
+		public static function loadResourceCopy(?object $oResource = null, array $aParams = [])
 		{
 			$aSettings = [
 				'buttons-class' => 'panel-buttons',
@@ -4969,13 +4969,13 @@
 		}
 
 		// Load form to delete an existing resource
-		public static function loadResourceDelete($oResource = null, $aParams = [])
+		public static function loadResourceDelete(?object $oResource = null, array $aParams = [])
 		{
 			return null; // No delete options/steps required
 		}
 
 		// Load form to edit an existing resource
-		public static function loadResourceEdit($oResource = null, $aParams = [])
+		public static function loadResourceEdit(?object $oResource = null, array $aParams = [])
 		{
 			$aSettings = [
 				'buttons-class' => 'panel-buttons',
@@ -4997,7 +4997,7 @@
 			return $oResourceForm;
 		}
 
-		public static function loadResourceList($aParams = [])
+		public static function loadResourceList(array $aParams = [])
 		{
 			$aParams = array_merge([
 				'add' => false, // record-add link (true|false|url)
@@ -5032,13 +5032,13 @@
 			return new clsResourceList($aParams);
 		}
 
-		public static function loadResourceView($oResource = null, $aParams = [])
+		public static function loadResourceView(?object $oResource = null, array $aParams = [])
 		{
 			return $oResource->toView($aParams);
 		}
 
 		// Fetch text with simple markup for: _italic_, *bold*, ~strikethrough~, `code`
-		public function markup($sKey, $aParams = [])
+		public function markup(string $sKey, array $aParams = [])
 		{
 			if($sHtml = $this->h($sKey, ($aParams['language'] ?? null)))
 			{
@@ -5066,7 +5066,7 @@
 			return $sHtml;
 		}
 
-		public function mergeData($aData, $bUpdateData = true, $bIgnoreErrors = true)
+		public function mergeData(array $aData, bool $bUpdateData = true, bool $bIgnoreErrors = true)
 		{
 			if($sResourceTable = static::getResourceTable())
 			{
@@ -5105,7 +5105,7 @@
 			return true;
 		}
 
-		public static function getNextCode($sCode, $sColumn = 'record_code')
+		public static function getNextCode(?string $sCode, string $sColumn = 'record_code')
 		{
 			if(!empty($sCode) && strpos($sCode, '{'))
 			{
@@ -5130,13 +5130,13 @@
 		}
 
 		// Get selected $aOption
-		public function o($sKey, $xDefault = null)
+		public function o(string $sKey, $xDefault = null)
 		{
 			return $this->getOption($sKey) ?? $xDefault;
 		}
 
 		// Get the label for the selected option
-		public function ol($sKey, $aParams = [])
+		public function ol(string $sKey, array $aParams = [])
 		{
 			return $this->getOptionLabel($sKey, $aParams);
 		}
@@ -5159,7 +5159,7 @@
 		}
 
 		// Get selected $aOption
-		public function ov($sKey, $aParams = [])
+		public function ov(string $sKey, array $aParams = [])
 		{
 			return $this->getOptionValue($sKey, $aParams);
 		}
@@ -5167,7 +5167,7 @@
 		/*
 			Fetch value from ancestor
 		*/
-		public function p($sKey, $xDefault = null, $bArrayMerge = false)
+		public function p(string $sKey, $xDefault = null, bool $bArrayMerge = false)
 		{
 			$xValue = null;
 
@@ -5218,7 +5218,7 @@
 			return ($xValue ?? $xDefault);
 		}
 
-		public function pa($sKey, $xDefault = [])
+		public function pa(string $sKey, $xDefault = [])
 		{
 			$oResource = $this;
 
@@ -5239,7 +5239,7 @@
 			return $xDefault;
 		}
 		
-		public function pd($sKey, $sFormat = false, $xDefault = null)
+		public function pd(string $sKey, string|false $sFormat = false, $xDefault = null)
 		{
 			$oResource = $this;
 
@@ -5261,7 +5261,7 @@
 		}
 
 		// Retrieve setting as a floating decimal number
-		public function pf($sKey, $iDecimals = false, $xDefault = null)
+		public function pf(string $sKey, int|false $iDecimals = false, $xDefault = null)
 		{
 			$oResource = $this;
 
@@ -5282,7 +5282,7 @@
 			return $xDefault;
 		}
 		
-		public function ph($sKey, $sLanguageCode = null)
+		public function ph(string $sKey, ?string $sLanguageCode = null)
 		{
 			$oResource = $this;
 
@@ -5303,7 +5303,7 @@
 			return '';
 		}
 
-		public function pi($sKey, $xDefault = null)
+		public function pi(string $sKey, $xDefault = null)
 		{
 			$oResource = $this;
 
@@ -5324,7 +5324,7 @@
 			return $xDefault;
 		}
 
-		public function po($sKey, $xDefault = null)
+		public function po(string $sKey, $xDefault = null)
 		{
 			$oResource = $this;
 
@@ -5346,7 +5346,7 @@
 		}
 
 		// Get setting
-		public function ps($sKey, $xDefault = null)
+		public function ps(string $sKey, $xDefault = null)
 		{
 			$oResource = $this;
 
@@ -5368,7 +5368,7 @@
 		}
 
 		// Get translation
-		public function pt($sKey, $sLanguageCode = null)
+		public function pt(string $sKey, ?string $sLanguageCode = null)
 		{
 			$oResource = $this;
 
@@ -5389,7 +5389,7 @@
 			return '';
 		}
 
-		public function pv($sKey, $xDefault = null, $sLanguageCode = null)
+		public function pv(string $sKey, $xDefault = null, ?string $sLanguageCode = null)
 		{
 			$oResource = $this;
 
@@ -5447,7 +5447,7 @@
 		}
 
 		// Get setting
-		public function s($sKey, $xDefault = null)
+		public function s(string $sKey, $xDefault = null)
 		{
 			if(is_array($this->aRecord) && array_key_exists($sKey, $this->aRecord) && !is_null($this->aRecord[$sKey]))
 			{
@@ -5475,7 +5475,7 @@
 			return $xDefault;
 		}
 
-		public function saveData($bIgnoreErrors = true)
+		public function saveData(bool $bIgnoreErrors = true)
 		{
 			if($sResourceTable = static::getResourceTable())
 			{
@@ -5573,7 +5573,7 @@
 		}
 
 		// Default callback for creating new resources
-		public static function saveResourceAdd($oResourceForm = null, $oResource = null, $aParams = [])
+		public static function saveResourceAdd(?clsResourceForm $oResourceForm = null, ?object $oResource = null, array $aParams = [])
 		{
 			$aRecordData = $oResourceForm->getQueryValues();
 
@@ -5601,7 +5601,7 @@
 		}
 
 		// Default callback for updating existing resources
-		public static function saveResourceConfig($oResourceForm = null, $aParams = [])
+		public static function saveResourceConfig(?clsResourceForm $oResourceForm = null, array $aParams = [])
 		{
 			$sql = "SELECT * FROM `#_modules` WHERE (`resource` = '" . clsString::escapeHtml(static::getResourceClass()) . "') LIMIT 1;";
 			$aModuleData = $oResourceForm->getQueryValues();
@@ -5644,7 +5644,7 @@
 		}
 
 		// Default callback for creating new resources
-		public static function saveResourceCopy($oResourceForm = null, $oResource = null, $aParams = [])
+		public static function saveResourceCopy(?clsResourceForm $oResourceForm = null, ?object $oResource = null, array $aParams = [])
 		{
 			$aRecordData = $oResourceForm->getQueryValues();
 
@@ -5691,7 +5691,7 @@
 		}
 
 		// Default callback for deleting existing resources
-		public static function saveResourceDelete($oResourceForm = null, $oResource = null, $aParams = [])
+		public static function saveResourceDelete(?clsResourceForm $oResourceForm = null, ?object $oResource = null, array $aParams = [])
 		{
 			$bHardDelete = false;
 
@@ -5711,7 +5711,7 @@
 		}
 
 		// Default callback for updating existing resources
-		public static function saveResourceEdit($oResourceForm = null, $oResource = null, $aParams = [])
+		public static function saveResourceEdit(?clsResourceForm $oResourceForm = null, object|string|int|float|null $oResource = null, array $aParams = [])
 		{
 			$aRecordData = $oResourceForm->getQueryValues();
 
@@ -5752,7 +5752,7 @@
 		}
 
 		// Default callback for bulkactions
-		public static function saveResourceList($sBulkactionName, $aRecordIds = [], $sValue = null)
+		public static function saveResourceList(string $sBulkactionName, array $aRecordIds = [], ?string $sValue = null)
 		{
 			return false;
 		}
@@ -5765,7 +5765,7 @@
 				2: Copy/Cancel
 				3: Continue/Cancel
 		*/
-		protected static function _setResourceButtons($oResourceForm, $oResource = null, $aParams = [], $aButtons = true)
+		protected static function _setResourceButtons(clsResourceForm $oResourceForm, ?object $oResource = null, array $aParams = [], mixed $aButtons = true)
 		{
 			$sSaveUrl = VIEW_URL . '/resource/list?core[resource]=' . static::getResourceClass();
 			$sCancelUrl = VIEW_URL . '/resource/list?core[resource]=' . static::getResourceClass();
@@ -5927,7 +5927,7 @@
 			}
 		}
 
-		protected static function _setResourceConfigButtons($oResourceForm, $aParams = [], $aButtons = true)
+		protected static function _setResourceConfigButtons(clsResourceForm $oResourceForm, array $aParams = [], array|true $aButtons = true)
 		{
 			if($aButtons === true)
 			{
@@ -5937,7 +5937,7 @@
 			static::_setResourceButtons($oResourceForm, null, $aParams, $aButtons);
 		}
 
-		public static function setResourceLanguages($aLanguageCodes = ['en-us', 'nl-nl'])
+		public static function setResourceLanguages(array $aLanguageCodes = ['en-us', 'nl-nl'])
 		{
 			static::$aResourceLanguages = [];
 
@@ -5955,7 +5955,7 @@
 			}
 		}
 
-		public function setValue($sKey, $xValue, $bSetRecordUpdated = true)
+		public function setValue(string $sKey, $xValue, bool $bSetRecordUpdated = true)
 		{
 			$aRecordData = [
 				$sKey => $xValue,
@@ -6159,7 +6159,7 @@
 		}
 
 		// Get translation
-		public function t($sKey, $sLanguageCode = null)
+		public function t(string $sKey, ?string $sLanguageCode = null)
 		{
 			if(!is_string($sLanguageCode))
 			{
@@ -6187,7 +6187,7 @@
 			return '';
 		}
 
-		public function time($sKey, $sFormat = false, $xDefault = null)
+		public function time(string $sKey, string|false $sFormat = false, $xDefault = null)
 		{
 			if($sValue = $this->v($sKey))
 			{
@@ -6202,7 +6202,7 @@
 			return $xDefault;
 		}
 
-		public function toAttr($aParams = [])
+		public function toAttr(array $aParams = [])
 		{
 			$sName = (empty($aParams['name']) ? 'data-' . $this::getResourceName() : $aParams['name']); 
 			$aRecordData = $this->getRecordData();
@@ -6218,7 +6218,7 @@
 			return ' ' . clsString::escapeHtml($sName) . '="' . clsString::escapeHtml(json_encode($aRecordData, JSON_UNESCAPED_UNICODE)) . '"';
 		}
 
-		public function toAttribute($aParams = [])
+		public function toAttribute(array $aParams = [])
 		{
 			$aRecordData = $this->getRecordData();
 
@@ -6233,7 +6233,7 @@
 			return clsString::escapeHtml(json_encode($aRecordData, JSON_UNESCAPED_UNICODE));
 		}
 
-		public function toBlock($aParams = [])
+		public function toBlock(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/blocks/' . static::getResourceType() . '.php');
@@ -6246,7 +6246,7 @@
 			clsDebug::quit('Unknown /snippet/blocks/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toCard($aParams = [])
+		public function toCard(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/cards/' . static::getResourceType() . '.php');
@@ -6259,7 +6259,7 @@
 			clsDebug::quit('Unknown /snippet/cards/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toContent($aParams = [])
+		public function toContent(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/contents/' . static::getResourceType() . '.php');
@@ -6272,7 +6272,7 @@
 			clsDebug::quit('Unknown /snippet/contents/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toHtml($aParams = [])
+		public function toHtml(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/html/' . static::getResourceType() . '.php');
@@ -6285,7 +6285,7 @@
 			clsDebug::quit('Unknown /snippet/html/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toPage($aParams = [])
+		public function toPage(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/pages/' . static::getResourceType() . '.php');
@@ -6298,7 +6298,7 @@
 			clsDebug::quit('Unknown /snippet/pages/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toRow($aParams = [])
+		public function toRow(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/rows/' . static::getResourceType() . '.php');
@@ -6311,7 +6311,7 @@
 			clsDebug::quit('Unknown /snippet/rows/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toSearch($aParams = [])
+		public function toSearch(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 
@@ -6330,7 +6330,7 @@
 			clsDebug::quit('Unknown /snippet/search/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toSection($aParams = [])
+		public function toSection(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/sections/' . static::getResourceType() . '.php');
@@ -6343,7 +6343,7 @@
 			clsDebug::quit('Unknown /snippet/sections/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toSlide($aParams = [])
+		public function toSlide(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/slides/' . static::getResourceType() . '.php');
@@ -6361,7 +6361,7 @@
 			return clsArray::toTable($this->getRecordData(), true);
 		}
 
-		public function toTile($aParams = [])
+		public function toTile(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/tiles/' . static::getResourceType() . '.php');
@@ -6374,7 +6374,7 @@
 			clsDebug::quit('Unknown /snippet/tiles/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function toView($aParams = [])
+		public function toView(array $aParams = [])
 		{
 			$sResourceClass = static::getResourceClass();
 			$sSnippetFile = clsFile::getAbsolutePath('/snippets/views/' . static::getResourceType() . '.php');
@@ -6387,7 +6387,7 @@
 			clsDebug::quit('Unknown /snippet/views/' . static::getResourceType() . '.php', __FILE__, __LINE__);
 		}
 
-		public function updateData($aData, $bIgnoreErrors = true)
+		public function updateData(array $aData, bool $bIgnoreErrors = true)
 		{
 			if($sResourceTable = static::getResourceTable())
 			{
@@ -6408,7 +6408,7 @@
 			return $this->mergeData($aData, true, $bIgnoreErrors);
 		}
 
-		public function updateSearch($aAdditionalKeywords = [], $bCreateColumn = false)
+		public function updateSearch(array $aAdditionalKeywords = [], bool $bCreateColumn = false)
 		{
 			if($sResourceTable = static::getResourceTable())
 			{
@@ -6431,7 +6431,7 @@
 			return false;
 		}
 
-		public function v($sKey, $xDefault = null, $sLanguageCode = null)
+		public function v(string $sKey, $xDefault = null, ?string $sLanguageCode = null)
 		{
 			if($sTranslationTable = static::getTranslationTable())
 			{
@@ -6444,7 +6444,7 @@
 			return $this->s($sKey, $xDefault);
 		}
 
-		public function wysiwyg($sKey, $xDefault = null, $sLanguageCode = null)
+		public function wysiwyg(string $sKey, $xDefault = null, ?string $sLanguageCode = null)
 		{
 			if($sHtml = $this->v($sKey, null, $sLanguageCode))
 			{

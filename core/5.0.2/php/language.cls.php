@@ -53,7 +53,7 @@
 			return null;
 		}
 
-		public static function getCode($bShort = false)
+		public static function getCode(bool $bShort = false)
 		{
 			if(empty(self::$sLanguageCode))
 			{
@@ -86,13 +86,13 @@
 			return strtoupper(substr(self::getCode(false), 3, 2));
 		}
 
-		public static function getHtml($sGroup, $sName = [], $aParams = [])
+		public static function getHtml(string $sGroup, array|string $sName = [], array $aParams = [])
 		{
 			$sText = self::getText($sGroup, $sName, $aParams);
 			return clsHtml::escapeHtml($sText, false);
 		}
 
-		public static function getLanguageCode($sLanguageCode, $bShort = false)
+		public static function getLanguageCode(string $sLanguageCode, bool $bShort = false)
 		{
 			$sLanguageCode = str_replace('_', '-', strtolower($sLanguageCode));
 
@@ -140,7 +140,7 @@
 			return self::$aLanguageOptions;
 		}
 
-		public static function getLanguageSlug($sLanguageCode = null)
+		public static function getLanguageSlug(?string $sLanguageCode = null)
 		{
 			$sSlug = '';
 
@@ -177,7 +177,7 @@
 			return $sSlug;
 		}
 
-		public static function getText($sGroup, $sName = [], $aParams = [])
+		public static function getText(array|string $sGroup, array|string $sName = [], array $aParams = [])
 		{
 			if(is_array($sGroup))
 			{
@@ -202,7 +202,7 @@
 			return self::getTranslation($sGroup, $sName, $aParams);
 		}
 
-		public static function getTranslation($sGroup, $sName, $aParams = [])
+		public static function getTranslation(?string $sGroup, string $sName, array $aParams = [])
 		{
 			if(empty(self::$sLanguageCode))
 			{
@@ -252,7 +252,7 @@
 			return $sText;
 		}
 
-		public static function getTranslations($sGroup = false)
+		public static function getTranslations(string|false $sGroup = false)
 		{
 			if(empty(self::$sLanguageCode))
 			{
@@ -277,13 +277,13 @@
 			return self::$aTranslations[self::$sLanguageCode][$sGroup];
 		}
 
-		public static function getUbb($sGroup, $sName = [], $aParams = [])
+		public static function getUbb(string $sGroup, array|string $sName = [], array $aParams = [])
 		{
 			$sUbb = self::getText($sGroup, $sName, $aParams);
 			return clsUbb::toHtml($sUbb, 'span', false, 'm');
 		}
 
-		public static function load($sGroup)
+		public static function load(mixed $sGroup)
 		{
 			if(empty(self::$sLanguageCode))
 			{
@@ -343,27 +343,27 @@
 			}
 		}
 
-		public static function setCode($sCode)
+		public static function setCode(string $sCode)
 		{
 			self::setLanguageCode($sCode);
 		}
 
-		public static function setLanguage($sCode)
+		public static function setLanguage(string $sCode)
 		{
 			self::setLanguageCode($sCode);
 		}
 
-		public static function setLanguageCode($sCode)
+		public static function setLanguageCode(string $sCode)
 		{
 			self::$sLanguageCode = $sCode;
 		}
 
-		public static function setLanguageOptions($aLanguageOptions)
+		public static function setLanguageOptions(array $aLanguageOptions)
 		{
 			self::$aLanguageOptions = $aLanguageOptions;
 		}
 
-		public static function setMissingTranslation($sGroup, $sName)
+		public static function setMissingTranslation(mixed $sGroup, string $sName)
 		{
 			if(clsUrl::isLocalhost(ROOT_URL))
 			{
@@ -427,7 +427,7 @@
 			}
 		}
 		
-		public static function swap($sLanguageCode)
+		public static function swap(string $sLanguageCode)
 		{
 			if(empty(static::$aSwapped))
 			{

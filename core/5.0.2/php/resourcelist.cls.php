@@ -6,7 +6,7 @@
 		protected $aRecords = null;
 		protected $aSettings = null;
 
-		public function __construct($aSettings = [])
+		public function __construct(array $aSettings = [])
 		{
 			$aDefaultSettings = [
 				'add' => false,
@@ -46,7 +46,7 @@
 			}
 		}
 
-		public static function formatArray($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatArray(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -56,7 +56,7 @@
 			return '';
 		}
 
-		public static function formatArrayCount($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatArrayCount(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -67,7 +67,7 @@
 			return '0x';
 		}
 
-		public static function formatArrayValue($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatArrayValue(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue && !empty($aColumn['array_key']))
 			{
@@ -83,7 +83,7 @@
 			return '';
 		}
 
-		public static function formatCount($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatCount(object $oResourceList, array $aRecord, array $aColumn, ?string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(!is_null($sColumnValue))
 			{
@@ -93,7 +93,7 @@
 			return '';
 		}
 
-		public static function formatColor($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatColor(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -106,7 +106,7 @@
 			return '';
 		}
 
-		public static function formatDate($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatDate(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -116,7 +116,7 @@
 			return '';
 		}
 
-		public static function formatDateMonthYear($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatDateMonthYear(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -126,7 +126,7 @@
 			return '';
 		}
 
-		public static function formatDateWeekday($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatDateWeekday(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -136,7 +136,7 @@
 			return '';
 		}
 
-		public static function formatDateTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatDateTime(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -146,7 +146,7 @@
 			return '';
 		}
 
-		public static function formatDateTimeDate($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatDateTimeDate(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -156,7 +156,7 @@
 			return '';
 		}
 
-		public static function formatDateTimeTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatDateTimeTime(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -166,7 +166,7 @@
 			return '';
 		}
 
-		public static function formatEmail($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatEmail(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -176,7 +176,7 @@
 			return '';
 		}
 
-		public static function formatIcon($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatIcon(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -246,7 +246,7 @@
 			return '';
 		}
 
-		public static function formatIconYesNo($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatIconYesNo(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(is_one($sColumnValue))
 			{
@@ -264,7 +264,7 @@
 			return '';
 		}
 
-		public static function formatInt($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatInt(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -274,7 +274,7 @@
 			return '';
 		}
 
-		public static function formatLanguage($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLanguage(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -284,7 +284,7 @@
 			return '';
 		}
 
-		public static function formatLanguageName($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLanguageName(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(!is_empty($sColumnValue))
 			{
@@ -294,7 +294,7 @@
 			return '';
 		}
 
-		public static function formatLowercase($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatLowercase(object $oResourceList, array $aRecord, array $aColumn, mixed $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -306,12 +306,12 @@
 			return $sResult;
 		}
 
-		public static function formatMail($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatMail(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			return static::formatEmail($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer);
 		}
 
-		public static function formatModerator($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatModerator(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -326,7 +326,7 @@
 			return $sResult;
 		}
 
-		public static function formatModeratorEmail($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatModeratorEmail(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -341,7 +341,7 @@
 			return $sResult;
 		}
 
-		public static function formatModeratorName($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatModeratorName(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -356,7 +356,7 @@
 			return $sResult;
 		}
 
-		public static function formatModeratorNameAndId($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatModeratorNameAndId(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -371,7 +371,7 @@
 			return $sResult;
 		}
 
-		public static function formatModeratorRole($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatModeratorRole(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -393,7 +393,7 @@
 			return $sResult;
 		}
 
-		public static function formatPercentage($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatPercentage(object $oResourceList, array $aRecord, array $aColumn, ?string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(!is_null($sColumnValue))
 			{
@@ -412,7 +412,7 @@
 			return '';
 		}
 
-		public static function formatPhone($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatPhone(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -422,12 +422,12 @@
 			return '';
 		}
 
-		public static function formatRecordStatus($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatRecordStatus(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			return t('RECORD_STATUS:' . $sColumnValue);
 		}
 
-		public static function formatText($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatText(object $oResourceList, array $aRecord, array $aColumn, array|string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if(is_strnum($sColumnValue))
 			{
@@ -441,7 +441,7 @@
 			return '';
 		}
 
-		public static function formatTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTime(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -451,7 +451,7 @@
 			return '';
 		}
 
-		public static function formatTimestamp($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTimestamp(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -461,7 +461,7 @@
 			return '';
 		}
 
-		public static function formatTimestampDate($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTimestampDate(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -471,7 +471,7 @@
 			return '';
 		}
 
-		public static function formatTimestampTime($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTimestampTime(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -481,7 +481,7 @@
 			return '';
 		}
 
-		public static function formatTranslation($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatTranslation(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -491,7 +491,7 @@
 			return '';
 		}
 
-		public static function formatUcfirst($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUcfirst(object $oResourceList, array $aRecord, array $aColumn, mixed $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -503,7 +503,7 @@
 			return $sResult;
 		}
 
-		public static function formatUcwords($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUcwords(object $oResourceList, array $aRecord, array $aColumn, mixed $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -515,7 +515,7 @@
 			return $sResult;
 		}
 
-		public static function formatUrl($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUrl(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -536,7 +536,7 @@
 			return '';
 		}
 
-		public static function formatUser($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUser(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -551,7 +551,7 @@
 			return $sResult;
 		}
 
-		public static function formatUserEmail($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUserEmail(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -566,7 +566,7 @@
 			return $sResult;
 		}
 
-		public static function formatUserName($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUserName(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -581,7 +581,7 @@
 			return $sResult;
 		}
 
-		public static function formatUserRole($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUserRole(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -603,7 +603,7 @@
 			return $sResult;
 		}
 
-		public static function formatUppercase($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUppercase(object $oResourceList, array $aRecord, array $aColumn, mixed $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -615,7 +615,7 @@
 			return $sResult;
 		}
 
-		public static function formatUserNameAndId($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatUserNameAndId(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			$sResult = '';
 
@@ -630,7 +630,7 @@
 			return $sResult;
 		}
 
-		public static function formatYesNo($oResourceList, $aRecord, $aColumn, $sColumnValue, $iRecordIndex, $iLayer = 0)
+		public static function formatYesNo(object $oResourceList, array $aRecord, array $aColumn, string $sColumnValue, int $iRecordIndex, int $iLayer = 0)
 		{
 			if($sColumnValue)
 			{
@@ -651,7 +651,7 @@
 			return t('No');
 		}
 
-		public function getAfter($aParams = [])
+		public function getAfter(array $aParams = [])
 		{
 			if(!empty($this->aSettings['after_callback']))
 			{
@@ -683,7 +683,7 @@
 			return '';
 		}
 
-		public function getAppend($aParams = [])
+		public function getAppend(array $aParams = [])
 		{
 			if(!empty($this->aSettings['append_callback']))
 			{
@@ -715,7 +715,7 @@
 			return '';
 		}
 
-		public function getBefore($aParams = [])
+		public function getBefore(array $aParams = [])
 		{
 			if(!empty($this->aSettings['before_callback']))
 			{
@@ -747,7 +747,7 @@
 			return '';
 		}
 
-		protected function _getColumnData(&$aColumn, &$aRecord, $iRecordIndex, $iLayer = null)
+		protected function _getColumnData(array &$aColumn, array &$aRecord, int $iRecordIndex, ?int $iLayer = null)
 		{
 			$sColumnData = null;
 			$iColumnDecimals = (empty($aColumn['decimals']) ? false : intval($aColumn['decimals']));
@@ -884,7 +884,7 @@
 			return '';
 		}
 
-		public function getPrepend($aParams = [])
+		public function getPrepend(array $aParams = [])
 		{
 			if(!empty($this->aSettings['prepend_callback']))
 			{
@@ -1065,7 +1065,7 @@
 			return $sHtml;
 		}
 
-		public function getTablePagination($iActiveIndex = false, $bRecordCount = false)
+		public function getTablePagination(int|false $iActiveIndex = false, bool $bRecordCount = false)
 		{
 			$sPaginationHtml = '';
 
@@ -2035,7 +2035,7 @@
 			return $this->_getQueryLimit();
 		}
 
-		protected function _getRecordTree($iParent = 0, $iIndent = 0)
+		protected function _getRecordTree(int $iParent = 0, int $iIndent = 0)
 		{
 			$aRecords = $this->getRecords();
 			$sHtml = '';
@@ -2140,7 +2140,7 @@
 		}
 
 		// Return asc, desc or null
-		protected function isFilteredByColumn($sColumnName)
+		protected function isFilteredByColumn(string $sColumnName)
 		{
 			foreach($this->aSettings['filters'] as $sFilter)
 			{
@@ -2154,7 +2154,7 @@
 		}
 
 		// Return asc, desc or null
-		protected function isSortedByColumn($sColumnName)
+		protected function isSortedByColumn(string $sColumnName)
 		{
 			$aSortColumns = [];
 
@@ -2195,13 +2195,13 @@
 			return false;
 		}
 
-		public function set($sKey, $xValue = null)
+		public function set(string $sKey, $xValue = null)
 		{
 			echo "\r\n<br>DEBUG | FILE: " . basename(__FILE__) . ", LINE: " . __LINE__ . "<br>\r\n";
 			$this->aSettings[$sKey] = $xValue;
 		}
 
-		public function setSearchFilter($aSearchFilter)
+		public function setSearchFilter(mixed $aSearchFilter)
 		{
 			$aGlobalSearchColumns = $this->aSettings['resource']::getResourceSearchColumns();
 			$sResourceTable = $this->aSettings['resource']::getResourceTable();
@@ -2419,7 +2419,7 @@
 			}
 		}
 
-		public function setSearchSort($aSearchSort)
+		public function setSearchSort(mixed $aSearchSort)
 		{
 			$this->aSettings['search_sort'] = [];
 
@@ -2429,7 +2429,7 @@
 			}
 		}
 
-		public function toHtml($aParams = [])
+		public function toHtml(array $aParams = [])
 		{
 			$sHtml = '';
 

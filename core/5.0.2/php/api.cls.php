@@ -8,7 +8,7 @@ class clsApi
     protected $aResponse;
     protected $sToken;
 
-    public function __construct($sHost, $sUser, $sPass, $bLogin = false)
+    public function __construct(string $sHost, string $sUser, string $sPass, bool $bLogin = false)
     {
         $this->sHost = $sHost;
         $this->sUser = $sUser;
@@ -20,7 +20,7 @@ class clsApi
         }
     }
 
-    public function create($sResourceName, $aResourceData = [], $aParams = [])
+    public function create(string $sResourceName, array $aResourceData = [], array $aParams = [])
     {
         $sRequestUrl = $this->sHost . '/api/' . $sResourceName;
         $aRequestData = [
@@ -44,7 +44,7 @@ class clsApi
     }
 
     // Delete a resource
-    public function delete($sResourceName, $sResourceId, $aParams = [])
+    public function delete(string $sResourceName, string $sResourceId, array $aParams = [])
     {
         $sRequestUrl = $this->sHost . '/api/' . $sResourceName . '/' . $sResourceId;
         $aRequestData = [
@@ -124,7 +124,7 @@ class clsApi
     }
 
     // Login to the API and retrieve a token
-    public function login($aParams = [])
+    public function login(array $aParams = [])
     {
         $sRequestUrl = $this->sHost . '/api/login';
         $aRequestData = [
@@ -149,7 +149,7 @@ class clsApi
     }
 
     // Execute a query
-    public function query($sQuery, $aParams = [])
+    public function query(string $sQuery, array $aParams = [])
     {
         $sRequestUrl = $this->sHost . '/api/query';
         $aRequestData = [
@@ -174,7 +174,7 @@ class clsApi
         return false;
     }
 
-    public function read($sResourceName, $sResourceId, $aParams = [])
+    public function read(string $sResourceName, string $sResourceId, array $aParams = [])
     {
         $sRequestUrl = $this->sHost . '/api/' . $sResourceName . '/' . $sResourceId;
         $aRequestData = [
@@ -196,7 +196,7 @@ class clsApi
         return false;
     }
 
-    public function update($sResourceName, $sResourceId, $aResourceData = [], $aParams = [])
+    public function update(string $sResourceName, string $sResourceId, array $aResourceData = [], array $aParams = [])
     {
         $sRequestUrl = $this->sHost . '/api/' . $sResourceName . '/' . $sResourceId;
         $aRequestData = [

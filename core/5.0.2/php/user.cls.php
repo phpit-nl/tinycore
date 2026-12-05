@@ -9,7 +9,7 @@
 		protected static $sUserTable = '#_users';
 		protected static $oUser = null;
 
-		public static function debug($sText, $sFile = false, $iLine = false)
+		public static function debug(string $sText, string|false $sFile = false, int|false $iLine = false)
 		{
 			return static::message('debug', $sText, $sFile, $iLine);
 		}
@@ -89,7 +89,7 @@
 			}
 		}
 
-		public static function doLoginByEmail($sEmail, $sPassword = false, $bCheckStatus = true)
+		public static function doLoginByEmail(string $sEmail, string|false $sPassword = false, bool $bCheckStatus = true)
 		{
 			static::doInstall();
 
@@ -123,7 +123,7 @@
 			return 0;
 		}
 
-		public static function doLoginById($iId, $bCheckStatus = true)
+		public static function doLoginById(int $iId, bool $bCheckStatus = true)
 		{
 			static::doInstall();
 
@@ -139,7 +139,7 @@
 			return 0;
 		}
 
-		public static function doLoginByUsername($sUsername, $sPassword = false, $bCheckStatus = true)
+		public static function doLoginByUsername(string $sUsername, string|false $sPassword = false, bool $bCheckStatus = true)
 		{
 			static::doInstall();
 
@@ -183,7 +183,7 @@
 			return true;
 		}
 
-		public static function doRecover($sEmail)
+		public static function doRecover(string $sEmail)
 		{
 			$sql = "SELECT `record_id` FROM `" . clsDatabase::escapeName(static::$sUserTable) . "` WHERE (`email` = '" . clsDatabase::escapeSql($sEmail) . "') AND (`record_status` IN ('1', '2', '3', '4', '5', '6', '7')) LIMIT 1;";
 			$iUserId = clsDatabase::getValue($sql);
@@ -210,7 +210,7 @@
 			return $iUserId;
 		}
 
-		public static function doRegister($sEmail, $sPassword = false, $sName = false, $bEmailValidation = true)
+		public static function doRegister(string $sEmail, string|false|null $sPassword = false, string|false|null $sName = false, bool $bEmailValidation = true)
 		{
 			$sql = "SELECT `record_id` FROM `" . clsDatabase::escapeName(static::$sUserTable) . "` WHERE (`email` = '" . clsDatabase::escapeSql($sEmail) . "') LIMIT 1;";
 			if(clsDatabase::isRecord($sql))
@@ -264,7 +264,7 @@
 			return $iInsertId;
 		}
 
-		public static function error($sText, $sFile = false, $iLine = false)
+		public static function error(string $sText, string|false $sFile = false, int|false $iLine = false)
 		{
 			return static::message('error', $sText, $sFile, $iLine);
 		}
@@ -274,7 +274,7 @@
 			$_SESSION[static::$sUserSession]['messages'] = [];
 		}
 
-		public static function get($sKey)
+		public static function get(array|string $sKey)
 		{
 			if(empty($_SESSION[static::$sUserSession]))
 			{
@@ -310,7 +310,7 @@
 			return null;
 		}
 
-		public static function getContentLanguage($bFallback = false)
+		public static function getContentLanguage(bool $bFallback = false)
 		{
 			if(!empty($_SESSION[static::$sUserSession]['settings']['content_language']))
 			{
@@ -326,7 +326,7 @@
 		}
 
 		// Cookie preferences
-		public static function getCookie($sName)
+		public static function getCookie(string $sName)
 		{
 			if(empty($_SESSION[static::$sUserSession]['cookies']))
 			{
@@ -341,7 +341,7 @@
 			return null;
 		}
 
-		public static function getCookies($aNames = null)
+		public static function getCookies(array|string|null $aNames = null)
 		{
 			$aCookies = [];
 
@@ -375,7 +375,7 @@
 			];
 		}
 
-		public static function getEditLanguage($bFallback = false)
+		public static function getEditLanguage(bool $bFallback = false)
 		{
 			if(!empty($_SESSION[static::$sUserSession]['settings']['content_language']))
 			{
@@ -404,7 +404,7 @@
 			return '';
 		}
 
-		public static function getFavorite($sTableName, $iTableId)
+		public static function getFavorite(string $sTableName, int $iTableId)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName) && ($iTableId = intval($iTableId)))
 			{
@@ -415,7 +415,7 @@
 			return [];
 		}
 
-		public static function getFavoriteIds($sTableName, $aTableIds = null)
+		public static function getFavoriteIds(string $sTableName, ?array $aTableIds = null)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName))
 			{
@@ -426,7 +426,7 @@
 			return [];
 		}
 
-		public static function getFavorites($sTableName, $aTableIds = null)
+		public static function getFavorites(string $sTableName, ?array $aTableIds = null)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName))
 			{
@@ -456,7 +456,7 @@
 			return '';
 		}
 
-		public static function getMessages($bFlushMessages = false)
+		public static function getMessages(bool $bFlushMessages = false)
 		{
 			$aMessages = [];
 
@@ -473,7 +473,7 @@
 			return $aMessages;
 		}
 
-		public static function getMessagesHtml($bFlushMessages = true)
+		public static function getMessagesHtml(bool $bFlushMessages = true)
 		{
 			$sHtml = '';
 
@@ -509,7 +509,7 @@
 		// 0: Disabled MFA
 		// 1: Enabled MFA (Required)
 		// 2: Enabled MFA (Optional)
-		public static function isMFA($aParams = [])
+		public static function isMFA(array $aParams = [])
 		{
 			if(defined('MFA_MODE') && !is_null(MFA_MODE))
 			{
@@ -569,7 +569,7 @@
 			return '';
 		}
 
-		public static function getPhone($sFormat = false)
+		public static function getPhone(string|false $sFormat = false)
 		{
 			$sPhone = '';
 
@@ -614,7 +614,7 @@
 			return (static::getId() ? 'U' : null);
 		}
 
-		public static function getRoleName($sRole = false)
+		public static function getRoleName(array|string|false $sRole = false)
 		{
 			if($sRole === false)
 			{
@@ -639,7 +639,7 @@
 			return '';
 		}
 
-		public static function getRoleOptions($aRoles = null, $bRequired = true, $bSortByLabel = false)
+		public static function getRoleOptions(?array $aRoles = null, bool $bRequired = true, bool $bSortByLabel = false)
 		{
 			$aOptions = [];
 
@@ -681,7 +681,7 @@
 			return (empty($_SESSION[static::$sUserSession]['settings']) ? [] : $_SESSION[static::$sUserSession]['settings']);
 		}
 
-		public static function getSystemLanguage($bFallback = false)
+		public static function getSystemLanguage(bool $bFallback = false)
 		{
 			if(!empty($_SESSION[static::$sUserSession]['settings']['system_language']))
 			{
@@ -736,7 +736,7 @@
 			return sizeof($_SESSION[static::$sUserSession]['messages']);
 		}
 
-		public static function isFailed($sUsername, $iCount = 5)
+		public static function isFailed(string $sUsername, int $iCount = 5)
 		{
 			$iRecordId = false;
 
@@ -757,7 +757,7 @@
 			return $iRecordId;
 		}
 
-		public static function isFavorite($sTableName, $iTableId)
+		public static function isFavorite(string $sTableName, int $iTableId)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName) && ($iTableId = intval($iTableId)))
 			{
@@ -770,7 +770,7 @@
 			return false;
 		}
 
-		public static function isFavoriteUrl($sUrl)
+		public static function isFavoriteUrl(string $sUrl)
 		{
 			if(clsString::startsWith($sUrl, ROOT_URL))
 			{
@@ -786,13 +786,13 @@
 			return false;
 		}
 
-		public static function isRegistered($sEmail)
+		public static function isRegistered(string $sEmail)
 		{
 			$sql = "SELECT `record_id` FROM `" . clsDatabase::escapeName(static::$sUserTable) . "` WHERE (`email` = '" . clsString::escapeSql($sEmail) . "') LIMIT 1;";
 			return clsDatabase::getValue($sql);
 		}
 
-		public static function isRole($aRoles, $bMatchAll = false)
+		public static function isRole(array|string $aRoles, bool $bMatchAll = false)
 		{
 			if(is_string($aRoles))
 			{
@@ -827,7 +827,7 @@
 			return false;
 		}
 
-		public static function message($sType, $sText, $sFile = false, $iLine = false)
+		public static function message(string $sType, object|array|string $sText, string|false $sFile = false, int|false $iLine = false)
 		{
 			if(DEBUG_MODE || ($sType != 'debug'))
 			{
@@ -848,17 +848,17 @@
 			}
 		}
 
-		public static function notice($sText, $sFile = false, $iLine = false)
+		public static function notice(string $sText, string|false $sFile = false, int|false $iLine = false)
 		{
 			return static::message('notice', $sText, $sFile, $iLine);
 		}
 
-		public static function query($sQuery, $sFile = false, $iLine = false)
+		public static function query(string $sQuery, string|false $sFile = false, int|false $iLine = false)
 		{
 			return static::message('debug', clsDatabase::formatQuery($sQuery, true), $sFile, $iLine);
 		}
 
-		public static function removeFavorite($sTableName, $iTableId)
+		public static function removeFavorite(string $sTableName, int $iTableId)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName) && ($iTableId = intval($iTableId)))
 			{
@@ -873,12 +873,12 @@
 			return false;
 		}
 
-		public static function set($sKey, $xValue = null)
+		public static function set(string $sKey, $xValue = null)
 		{
 			$_SESSION[static::$sUserSession]['settings'][$sKey] = $xValue;
 		}
 
-		public static function setAccessLog($aUser)
+		public static function setAccessLog(array $aUser)
 		{
 			$aRecordData = [];
 
@@ -916,7 +916,7 @@
 			return false;
 		}
 
-		public static function setFailed($sUsername)
+		public static function setFailed(mixed $sUsername)
 		{
 			if(!empty($sUsername) && clsDatabase::isColumn(static::$sUserTable, 'failed_count') && clsDatabase::isColumn(static::$sUserTable, 'failed_timestamp'))
 			{
@@ -933,12 +933,12 @@
 			}
 		}
 
-		public static function setContentLanguage($sContentLanguage)
+		public static function setContentLanguage(mixed $sContentLanguage)
 		{
 			$_SESSION[static::$sUserSession]['settings']['content_language'] = (is_string($sContentLanguage) ? clsString::toSlug($sContentLanguage) : null);
 		}
 
-		public static function setCookie($sName, $xValue = null)
+		public static function setCookie(string $sName, $xValue = null)
 		{
 			if(empty($_SESSION[static::$sUserSession]['cookies']))
 			{
@@ -948,7 +948,7 @@
 			$_SESSION[static::$sUserSession]['cookies'][$sName] = $bCookies;
 		}
 
-		public static function setFavorite($sTableName, $iTableId)
+		public static function setFavorite(string $sTableName, int $iTableId)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName) && ($iTableId = intval($iTableId)))
 			{
@@ -969,7 +969,7 @@
 			return false;
 		}
 
-		public static function setLanguage($sSytemLanguage = 'en-us', $sContentLanguage = false)
+		public static function setLanguage(mixed $sSytemLanguage = 'en-us', string|bool $sContentLanguage = false)
 		{
 			$_SESSION[static::$sUserSession]['settings']['language'] = (is_string($sSytemLanguage) ? clsString::toSlug($sSytemLanguage) : null);
 			$_SESSION[static::$sUserSession]['settings']['system_language'] = (is_string($sSytemLanguage) ? clsString::toSlug($sSytemLanguage) : null);
@@ -984,7 +984,7 @@
 			}
 		}
 
-		public static function setModel($sModel = 'oUser')
+		public static function setModel(string $sModel = 'oUser')
 		{
 			if(class_exists($sModel, false))
 			{
@@ -1003,7 +1003,7 @@
 			}
 		}
 
-		public static function setRoleOptions($aRoleOptions)
+		public static function setRoleOptions(mixed $aRoleOptions)
 		{
 			if($aRoleOptions && is_array($aRoleOptions))
 			{
@@ -1016,18 +1016,18 @@
 			}
 		}
 
-		public static function setRoleValues($aRoles)
+		public static function setRoleValues(array $aRoles)
 		{
 			static::$aUserRoles = $aRoles;
 		}
 
-		public static function setSystemLanguage($sSystemLanguage)
+		public static function setSystemLanguage(mixed $sSystemLanguage)
 		{
 			$_SESSION[static::$sUserSession]['settings']['language'] = (is_string($sSystemLanguage) ? clsString::toSlug($sSystemLanguage) : null);
 			$_SESSION[static::$sUserSession]['settings']['system_language'] = (is_string($sSystemLanguage) ? clsString::toSlug($sSystemLanguage) : null);
 		}
 
-		public static function setTextSize($iTextSize)
+		public static function setTextSize(int $iTextSize)
 		{
 			if($oUser = static::getUser())
 			{
@@ -1035,12 +1035,12 @@
 			}
 		}
 
-		public static function success($sText, $sFile = false, $iLine = false)
+		public static function success(string $sText, string|false $sFile = false, int|false $iLine = false)
 		{
 			return static::message('success', $sText, $sFile, $iLine);
 		}
 
-		public static function testLoginByEmail($sEmail, $sPassword = false, $bCheckStatus = true)
+		public static function testLoginByEmail(string $sEmail, string|false $sPassword = false, bool $bCheckStatus = true)
 		{
 			if($sPassword === false)
 			{
@@ -1060,7 +1060,7 @@
 			return 0;
 		}
 
-		public static function testLoginByUsername($sUsername, $sPassword = false, $bCheckStatus = true)
+		public static function testLoginByUsername(string $sUsername, string|false $sPassword = false, bool $bCheckStatus = true)
 		{
 			if($sPassword === false)
 			{
@@ -1080,7 +1080,7 @@
 			return 0;
 		}
 
-		public static function toggleFavorite($sTableName, $iTableId)
+		public static function toggleFavorite(string $sTableName, int $iTableId)
 		{
 			if(static::getId() && clsDatabase::isTable('#_user_favorites') && clsDatabase::isTable($sTableName) && ($iTableId = intval($iTableId)))
 			{
@@ -1105,7 +1105,7 @@
 			return false;
 		}
 
-		public static function warning($sText, $sFile = false, $iLine = false)
+		public static function warning(string $sText, string|false $sFile = false, int|false $iLine = false)
 		{
 			return static::message('warning', $sText, $sFile, $iLine);
 		}

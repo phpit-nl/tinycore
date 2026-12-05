@@ -36,7 +36,7 @@ class clsSentry {
         return null;
     }
 
-    public static function debug($sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    public static function debug(string $sMessage, ?string $sFile = null, ?int $iLine = null, array $aContext = []) {
 
         if(self::getDebugMode())
         {
@@ -50,7 +50,7 @@ class clsSentry {
     /**
      * Send error to Sentry
      */
-    public static function error($sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    public static function error(string $sMessage, ?string $sFile = null, ?int $iLine = null, array $aContext = []) {
         $aPayload = self::buildPayload('error', $sMessage, $sFile, $iLine, $aContext);
         self::sendToSentry($aPayload);
 
@@ -60,14 +60,14 @@ class clsSentry {
     /**
      * Alias for error() to support exception objects
      */
-    public static function exception($oException, $aContext = []) {
+    public static function exception(object $oException, array $aContext = []) {
         return self::error($oException, $oException->getFile(), $oException->getLine(), $aContext);
     }
     
     /**
      * Send notice to Sentry
      */
-    public static function notice($sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    public static function notice(string $sMessage, ?string $sFile = null, ?int $iLine = null, array $aContext = []) {
         $aPayload = self::buildPayload('info', $sMessage, $sFile, $iLine, $aContext);
         self::sendToSentry($aPayload);
 
@@ -77,7 +77,7 @@ class clsSentry {
     /**
      * Send quit message to Sentry
      */
-    public static function quit($sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    public static function quit(array|string $sMessage, ?string $sFile = null, string|int|null $iLine = null, array|false $aContext = []) {
         $aPayload = self::buildPayload('fatal', $sMessage, $sFile, $iLine, $aContext);
         self::sendToSentry($aPayload);
 
@@ -87,7 +87,7 @@ class clsSentry {
     /**
      * Send success message to Sentry
      */
-    public static function success($sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    public static function success(string $sMessage, ?string $sFile = null, ?int $iLine = null, array $aContext = []) {
         $aPayload = self::buildPayload('info', $sMessage, $sFile, $iLine, $aContext);
         self::sendToSentry($aPayload);
 
@@ -98,7 +98,7 @@ class clsSentry {
      * Send warning to Sentry
      */
 
-    public static function warning($sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    public static function warning(string $sMessage, ?string $sFile = null, ?int $iLine = null, array $aContext = []) {
         $aPayload = self::buildPayload('warning', $sMessage, $sFile, $iLine, $aContext);
         self::sendToSentry($aPayload);
 
@@ -108,7 +108,7 @@ class clsSentry {
     /**
      * Build Sentry payload
      */
-    private static function buildPayload($sLevel, $sMessage, $sFile = null, $iLine = null, $aContext = []) {
+    private static function buildPayload(string $sLevel, mixed $sMessage, array|string|null $sFile = null, ?int $iLine = null, array $aContext = []) {
 
         if(is_array($sFile)) {
             $aContext = $sFile;
@@ -221,7 +221,7 @@ class clsSentry {
     /**
      * Get stacktrace frames from exception
      */
-    private static function getStacktraceFrames($oException) {
+    private static function getStacktraceFrames(object $oException) {
         $aFrames = [];
         $aTrace = $oException->getTrace();
         
@@ -317,7 +317,7 @@ class clsSentry {
     /**
      * Send data to Sentry using clsHttp
      */
-    private static function sendToSentry($aPayload) {
+    private static function sendToSentry(array $aPayload) {
 
         $aDsn = self::getParsedDSN();
 
@@ -364,7 +364,7 @@ class clsSentry {
     /**
      * Set environment name
      */
-    public static function setEnvironment($sEnvironment) {
+    public static function setEnvironment(string $sEnvironment) {
         self::$sEnvironment = $sEnvironment;
     }
 }

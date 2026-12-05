@@ -6,7 +6,7 @@
 		public static $_DISTRIBUTE_VALUES = [];
 
 		// Add a value to an array
-		public static function addValue($aArray, $xValue, $bUnique = false, $bSort = false)
+		public static function addValue(array $aArray, $xValue, bool $bUnique = false, callable|bool $bSort = false)
 		{
 			if(!$bUnique || !in_array($xValue, $aArray, true))
 			{
@@ -34,13 +34,13 @@
 		}
 
 		// Add a value to the end of an array
-		public static function appendValue($aArray, $xValue)
+		public static function appendValue(array $aArray, $xValue)
 		{
 			array_push($aArray, $xValue);
 			return $aArray;
 		}
 
-		public static function cleanupUTF8($aArray)
+		public static function cleanupUTF8(array $aArray)
 		{
 			foreach($aArray as $k => $v)
 			{
@@ -58,19 +58,19 @@
 		}
 
 		// Count empty values in an array (null or '')
-		public static function countEmptyValues($aArray, $aEmptyValues = [null, ''])
+		public static function countEmptyValues(array $aArray, array $aEmptyValues = [null, ''])
 		{
 			return self::countValue($aArray, $aEmptyValues, true);
 		}
 
 		// Count non-empty values in an array (NOT null or '')
-		public static function countNonEmptyValues($aArray, $aEmptyValues = [null, ''])
+		public static function countNonEmptyValues(array $aArray, array $aEmptyValues = [null, ''])
 		{
 			return self::countNotValue($aArray, $aEmptyValues, true);
 		}
 
 		// Count occurences of values not equal to given value(s)
-		public static function countNotValue($aArray, $xValue, $bStrict = true)
+		public static function countNotValue(array $aArray, $xValue, bool $bStrict = true)
 		{
 			$iCount = 0;
 
@@ -160,7 +160,7 @@
 		}
 
 		// Count occurences of values equal to given value(s)
-		public static function countValue($aArray, $xValue, $bStrict = true)
+		public static function countValue(array $aArray, $xValue, bool $bStrict = true)
 		{
 			$iCount = 0;
 
@@ -228,7 +228,7 @@
 			return $iCount;
 		}
 
-		public static function distributeValues($aValues)
+		public static function distributeValues(?array $aValues)
 		{
 			if(empty($aValues))
 			{
@@ -275,7 +275,7 @@
 			return $aResult;
 		}
 
-		public static function escapeHtml($aArray)
+		public static function escapeHtml(array|string $aArray)
 		{
 			foreach($aArray as $k => $v)
 			{
@@ -296,7 +296,7 @@
 			return $aArray;
 		}
 
-		public static function escapeHtmlBR($aArray)
+		public static function escapeHtmlBR(array|string $aArray)
 		{
 			foreach($aArray as $k => $v)
 			{
@@ -317,7 +317,7 @@
 			return $aArray;
 		}
 
-		public static function flatten($aArray, $sKeys = '')
+		public static function flatten(mixed $aArray, string $sKeys = '')
 		{
 			$aReturn = [];
 
@@ -339,7 +339,7 @@
 			return $aReturn;
 		}
 
-		public static function filterByLabel($aOptions, $aValues)
+		public static function filterByLabel(array $aOptions, array $aValues)
 		{
 			$aResult = [];
 
@@ -354,7 +354,7 @@
 			return $aResult;
 		}
 
-		public static function filterByValue($aOptions, $aValues)
+		public static function filterByValue(array $aOptions, array $aValues)
 		{
 			$aResult = [];
 
@@ -370,7 +370,7 @@
 		}
 
 		// For array of integers or floats, get closest bounds
-		public static function getClosestBounds($aArray, $xValue, $bReturnArrayKeyValue = false)
+		public static function getClosestBounds(array $aArray, $xValue, bool $bReturnArrayKeyValue = false)
 		{
 			$aResponse = self::getClosestMatchingBounds($aArray, $xValue);
 
@@ -378,7 +378,7 @@
 		}
 
 		// For array of integers or floats, get closest bounds and matching bounds if there are multiple bounds on one side
-		public static function getClosestMatchingBounds($aArray, $xValue)
+		public static function getClosestMatchingBounds(array $aArray, $xValue)
 		{
 			// Sort the array, keep keys
 			$aCheckArray = $aArray;
@@ -440,7 +440,7 @@
 		}
 
 		// For array of integers or floats, get closest value
-		public static function getClosestValue($aArray, $xValue, $iRoundingDirection = 0, $bReturnArrayKeyValue = false)
+		public static function getClosestValue(array $aArray, $xValue, int|true $iRoundingDirection = 0, bool $bReturnArrayKeyValue = false)
 		{
 			$bReturnArrayKeyValue = ($iRoundingDirection === true) ? $iRoundingDirection : $bReturnArrayKeyValue;
 			$aResponse = self::getClosestValues($aArray, $xValue, $iRoundingDirection);
@@ -449,7 +449,7 @@
 		}
 
 		// For array of integers or floats, get closest value with matching key => values if there are multiple keys with the same value
-		public static function getClosestValues($aArray, $xValue, $iRoundingDirection = 0)
+		public static function getClosestValues(array $aArray, $xValue, int $iRoundingDirection = 0)
 		{
 			$aResponse = self::getClosestMatchingBounds($aArray, $xValue);
 			$aBounds = $aResponse['bounds'];
@@ -467,7 +467,7 @@
 		}
 
 		// Get the key for a given value
-		public static function getKey($aArray, $xValue)
+		public static function getKey(array $aArray, $xValue)
 		{
 			foreach($aArray as $k => $v)
 			{
@@ -481,12 +481,12 @@
 		}
 
 		// Find the number of indexes in the given array
-		public static function getLength($aArray)
+		public static function getLength(array|string $aArray)
 		{
 			return sizeof($aArray);
 		}
 
-		public static function getRandomValue($aArray)
+		public static function getRandomValue(array $aArray)
 		{
 			if($a = static::randomPick($aArray, 1))
 			{
@@ -496,13 +496,13 @@
 			return null;
 		}
 
-		public static function getRandomValues($aArray, $iCount = 1)
+		public static function getRandomValues(array $aArray, int $iCount = 1)
 		{
 			return static::randomPick($aArray, $iCount);
 		}
 
 		// Find the values for the given keys
-		public static function getValueByKey($aArray, $sKey)
+		public static function getValueByKey(array $aArray, mixed $sKey)
 		{
 			if(is_numeric($sKey) || is_string($sKey))
 			{
@@ -516,7 +516,7 @@
 		}
 
 		// Find the values for the given keys
-		public static function getValuesByKeys($aArray, $aKeys, $bPreserveKeys = false)
+		public static function getValuesByKeys(array $aArray, array $aKeys, bool $bPreserveKeys = false)
 		{
 			$aResults = [];
 
@@ -542,19 +542,19 @@
 		}
 
 		// See if array contains empty values (null or '')
-		public static function hasEmptyValues($aArray, $aEmptyValues = [null, ''])
+		public static function hasEmptyValues(array $aArray, array $aEmptyValues = [null, ''])
 		{
 			return self::hasValue($aArray, $aEmptyValues, true);
 		}
 
 		// See if array contains non-empty values (NOT null or '')
-		public static function hasNonEmptyValues($aArray, $aEmptyValues = [null, ''])
+		public static function hasNonEmptyValues(array $aArray, array $aEmptyValues = [null, ''])
 		{
 			return self::hasNotValue($aArray, $aEmptyValues, true);
 		}
 
 		// See if a value exists other then given values
-		public static function hasNotValue($aArray, $xValue, $bStrict = true)
+		public static function hasNotValue(array $aArray, $xValue, bool $bStrict = true)
 		{
 			if(is_array($xValue))
 			{
@@ -642,7 +642,7 @@
 		}
 
 		// Count occurences of a given values
-		public static function hasValue($aArray, $xValue, $bStrict = true)
+		public static function hasValue(array $aArray, $xValue, bool $bStrict = true)
 		{
 			$iCount = 0;
 
@@ -710,7 +710,7 @@
 			return false;
 		}
 
-		public static function hasKeys($aArray)
+		public static function hasKeys(array $aArray)
 		{
 			$iIndex = 0;
 
@@ -728,13 +728,13 @@
 		}
 
 		// Preserve all values that exist in $aArray1 and $aArray2
-		public static function intersect($aArray1, $aArray2)
+		public static function intersect(array $aArray1, array $aArray2)
 		{
 			return clsArray::rebuild(array_intersect($aArray1, $aArray2));
 		}
 
 		// See if array has valid indexes (0-N) and all values are strings and/or numbers
-		public static function isCompatibleForCsv($aArray)
+		public static function isCompatibleForCsv(array $aArray)
 		{
 			$iIndex = 0;
 
@@ -752,7 +752,7 @@
 		}
 
 		// See if a specific key exists in an array
-		public static function isKey($aArray, $xKey, $bCheckNotNull = false)
+		public static function isKey(array $aArray, $xKey, bool $bCheckNotNull = false)
 		{
 			if(array_key_exists($xKey, $aArray))
 			{
@@ -768,7 +768,7 @@
 		}
 
 		// See if a specific key exists in an array and has a NON-null value
-		public static function isValue($aArray, $xKey, $bCheckNotEmpty = false)
+		public static function isValue(array $aArray, $xKey, bool $bCheckNotEmpty = false)
 		{
 			if(array_key_exists($xKey, $aArray))
 			{
@@ -784,12 +784,12 @@
 		}
 
 		// Join an array to a string.
-		public static function join($aArray, $sGlue = '')
+		public static function join(array $aArray, string $sGlue = '')
 		{
 			return implode($sGlue, $aArray);
 		}
 
-		public static function joinKeys($aArray, $sGlue = '')
+		public static function joinKeys(array $aArray, string $sGlue = '')
 		{
 			return implode($sGlue, array_keys($aArray));
 		}
@@ -797,7 +797,7 @@
 		// Join key value pairs and then join all pairs of an array to a string.
 		// Example: joinMapped([key => value, key2 => value2], ',', '=')
 		// Result: key=value,key2=value2
-		public static function joinKeyValues($aArray, $sGlue = '', $sKeyValueGlue = '')
+		public static function joinKeyValues(array $aArray, string $sGlue = '', string $sKeyValueGlue = '')
 		{
 			return implode($sGlue, array_map(
 				function($k, $v) use($sKeyValueGlue) {
@@ -809,13 +809,13 @@
 			);
 		}
 
-		public static function joinValues($aArray, $sGlue = '')
+		public static function joinValues(array $aArray, string $sGlue = '')
 		{
 			return static::join($aArray, $sGlue);
 		}
 
 		// $aMappedIds = ['old-id' => 'new-id', ..], $iIds = 'old-id'
-		public static function mapId($aMappedIds, $iId = 0)
+		public static function mapId(array $aMappedIds, string|int $iId = 0)
 		{
 			if($iId && is_string($iId))
 			{
@@ -831,7 +831,7 @@
 		}
 
 		// $aMappedIds = ['old-id' => 'new-id', ..], $aIds = ['old-id', 'old-id']
-		public static function mapIds($aMappedIds, $aIds = [], $bPreserveKeys = false)
+		public static function mapIds(mixed $aMappedIds, mixed $aIds = [], bool $bPreserveKeys = false)
 		{
 			$aReturn = [];
 
@@ -864,7 +864,7 @@
 			return $aReturn;
 		}
 
-		public static function mapKeys($aArray, $aKeys)
+		public static function mapKeys(array $aArray, array $aKeys)
 		{
 			$aReturn = [];
 
@@ -876,7 +876,7 @@
 			return $aReturn;
 		}
 
-		public static function max($aArray)
+		public static function max(array $aArray)
 		{
 			$fMax = null;
 
@@ -897,7 +897,7 @@
 		}
 
 		// Merge 2 arrays together (keys from $aArray1 will be overwriten when the key exists in $aArray2)
-		public static function merge($aArray1, $aArray2, $bOverrideIndex = false)
+		public static function merge(mixed $aArray1, mixed $aArray2, bool $bOverrideIndex = false)
 		{
 			if(is_array($aArray1))
 			{
@@ -930,7 +930,7 @@
 			return [];
 		}
 
-		public static function min($aArray)
+		public static function min(array $aArray)
 		{
 			$fMin = null;
 
@@ -950,7 +950,7 @@
 			return $fMin;
 		}
 
-		public static function output($aArray)
+		public static function output(array|string $aArray)
 		{
 			if(headers_sent() || ob_get_contents())
 			{
@@ -965,7 +965,7 @@
 			}
 		}
 
-		public static function parseNumbers($aArray, $bRemoveLeadingZeros = false)
+		public static function parseNumbers(array $aArray, bool $bRemoveLeadingZeros = false)
 		{
 			foreach($aArray as $k => $v)
 			{
@@ -996,7 +996,7 @@
 		}
 
 		// Parse array values to dates (yyyymmdd), and remove invalid values
-		public static function parseToDates($aArray, $bDateAsString = false)
+		public static function parseToDates(mixed $aArray, bool $bDateAsString = false)
 		{
 			$aResult = [];
 
@@ -1022,7 +1022,7 @@
 		}
 
 		// Parse array values to datetimes (yyyymmddhhiiss), and remove invalid values
-		public static function parseToDateTimes($aArray, $bDateTimeAsString = false, $bHideSeconds = true)
+		public static function parseToDateTimes(mixed $aArray, bool $bDateTimeAsString = false, bool $bHideSeconds = true)
 		{
 			$aResult = [];
 
@@ -1048,7 +1048,7 @@
 		}
 
 		// Parse array values to emailadresses (john@example.com), and remove invalid values
-		public static function parseToEmails($aArray)
+		public static function parseToEmails(mixed $aArray)
 		{
 			$aResult = [];
 
@@ -1067,7 +1067,7 @@
 		}
 
 		// Parse array values to float values, and remove invalid values
-		public static function parseToFloats($aArray, $iDecimals = false)
+		public static function parseToFloats(mixed $aArray, int|false $iDecimals = false)
 		{
 			$aResult = [];
 
@@ -1086,7 +1086,7 @@
 		}
 
 		// Parse array values to integer values, and remove invalid values
-		public static function parseToIntegers($aArray)
+		public static function parseToIntegers(mixed $aArray)
 		{
 			$aResult = [];
 
@@ -1105,7 +1105,7 @@
 		}
 
 		// Parse array values to times (hhiiss), and remove invalid values
-		public static function parseToTimes($aArray, $bTimeAsString = false, $bHideSeconds = false)
+		public static function parseToTimes(mixed $aArray, bool $bTimeAsString = false, bool $bHideSeconds = false)
 		{
 			$aResult = [];
 
@@ -1131,14 +1131,14 @@
 		}
 
 		// Add a value to the start of an an array
-		public static function prependValue($aArray, $xValue)
+		public static function prependValue(array $aArray, $xValue)
 		{
 			array_unshift($aArray, $xValue);
 			return $aArray;
 		}
 
 		// Remove values that don't exist in $aValues
-		public static function preserve($aArray, $aValues, $bPreserveKeys = false)
+		public static function preserve(mixed $aArray, mixed $aValues, bool $bPreserveKeys = false)
 		{
 			if(!is_array($aValues))
 			{
@@ -1172,12 +1172,12 @@
 		}
 
 		// Remove items that exist in $aValues
-		public static function remove($aArray, $aValues = [], $bPreserveKeys = false)
+		public static function remove(array $aArray, array|string $aValues = [], bool $bPreserveKeys = false)
 		{
 			return static::removeValues($aArray, $aValues, $bPreserveKeys);
 		}
 
-		public static function removeKeys($aArray, $aKeys = [], $bPreserveKeys = true)
+		public static function removeKeys(array $aArray, mixed $aKeys = [], bool $bPreserveKeys = true)
 		{
 			if(!is_array($aKeys))
 			{
@@ -1204,7 +1204,7 @@
 			return $aResult;
 		}
 
-		public static function removeValues($aArray, $aValues = [], $bPreserveKeys = false)
+		public static function removeValues(array $aArray, mixed $aValues = [], bool $bPreserveKeys = false)
 		{
 			if(!is_array($aValues))
 			{
@@ -1233,13 +1233,13 @@
 
 
 		// Reverse an array
-		public static function reverse($aArray, $bPreserveKeys = true)
+		public static function reverse(array $aArray, bool $bPreserveKeys = true)
 		{
 			return array_reverse($aArray, $bPreserveKeys);
 		}
 
 		// Rebuid array so missing indexes are repaired
-		public static function rebuild($aArray, $bRecursive = true)
+		public static function rebuild(array $aArray, bool $bRecursive = true)
 		{
 			$aResult = [];
 
@@ -1274,7 +1274,7 @@
 			return $aResult;
 		}
 
-		public static function setEmpty($aArray, $sEmptyValue = null)
+		public static function setEmpty(mixed $aArray, ?string $sEmptyValue = null)
 		{
 			if(is_array($aArray))
 			{
@@ -1295,21 +1295,21 @@
 		}
 
 		// Sort array values ASCENDING (a-z)
-		public static function sortAsc($aArray)
+		public static function sortAsc(array $aArray)
 		{
 			sort($aArray);
 			return $aArray;
 		}
 
 		// Sort array values DESCENDING (z-a)
-		public static function sortDesc($aArray)
+		public static function sortDesc(array $aArray)
 		{
 			sort($aArray);
 			return array_reverse($aArray);
 		}
 
 		// Parse an array to a string (handy fo debug)
-		public static function toCode($aArray, $iRecursive = 10)
+		public static function toCode(mixed $aArray, int $iRecursive = 10)
 		{
 			$sString = '';
 
@@ -1394,13 +1394,13 @@
 			return $sString;
 		}
 
-		public static function toCsv(&$aArray, $sFileName = false, $sSeperator = ',')
+		public static function toCsv(array &$aArray, string|false $sFileName = false, string $sSeperator = ',')
 		{
 			return clsCollection::toCsv($aArray, $sFileName, $sSeperator);
 		}
 
 		// Parse a 1D array to a csvstring
-		public static function toCsvstring($aArray, $sSeperator = ',', $bStrict = true)
+		public static function toCsvstring(mixed $aArray, string $sSeperator = ',', bool $bStrict = true)
 		{
 			$sData = '';
 
@@ -1453,7 +1453,7 @@
 		}
 
 		// Parse an array to a table
-		public static function toCsvTable($aCsvData, $iHeader = 50, $iMax = 1000, $bEscapeHtml = true)
+		public static function toCsvTable(array $aCsvData, int|false $iHeader = 50, int $iMax = 1000, bool $bEscapeHtml = true)
 		{
 			if($iHeader === false)
 			{
@@ -1532,25 +1532,25 @@
 			return $sData;
 		}
 
-		public static function toExcel(&$aArray, $sFileName = false)
+		public static function toExcel(array &$aArray, string|false $sFileName = false)
 		{
 			return clsCollection::toExcel($aArray, $sFileName);
 		}
 
 		// Build a JSON-string from an array
-		public static function toHash($aArray, $sHashMethod = false, $sHashSalt = false)
+		public static function toHash(array $aArray, string|false $sHashMethod = false, string|false $sHashSalt = false)
 		{
 			return clsString::toHash(clsJson::encode($aArray), $sHashMethod, $sHashSalt);
 		}
 
 		// Build a HTTP Query String from an array
-		public static function toHttpQuery($aArray, $sPrefix = '')
+		public static function toHttpQuery(array $aArray, string $sPrefix = '')
 		{
 			return clsHttpQuery::encode($aArray, $sPrefix);
 		}
 
 		// Build a JSON-string from an array
-		public static function toJson($aArray, $bEscapeHtml = false)
+		public static function toJson(array $aArray, bool $bEscapeHtml = false)
 		{
 			if($bEscapeHtml)
 			{
@@ -1561,7 +1561,7 @@
 		}
 
 		// Build a JSONCSV-string from an array
-		public static function toJsonCsv($aArray, $bStrict = false)
+		public static function toJsonCsv(mixed $aArray, bool $bStrict = false)
 		{
 			$sJsonCsv = '';
 
@@ -1594,7 +1594,7 @@
 			return ($sJsonCsv ? '[' . $sJsonCsv . ']' : null);
 		}
 
-		public static function toLanguageCodes($aLanguageCodes)
+		public static function toLanguageCodes(mixed $aLanguageCodes)
 		{
 			if($aLanguageCodes && is_array($aLanguageCodes))
 			{
@@ -1604,7 +1604,7 @@
 			return [];
 		}
 
-		public static function toOptions($aArray, $aParams = [])
+		public static function toOptions(array $aArray, array $aParams = [])
 		{
 			$aOptions = [];
 			$bDebug = (array_key_exists('debug', $aParams) && $aParams['debug']) || (!array_key_exists('debug', $aParams) && (DEBUG_MODE > 3));
@@ -1781,25 +1781,25 @@
 			return $aOptions;
 		}
 
-		public static function toPsv(&$aArray, $sFileName = false)
+		public static function toPsv(array &$aArray, string|false $sFileName = false)
 		{
 			return clsCollection::toCsv($aArray, $sFileName, '|');
 		}
 
 		// Build a Serialized-string from an array
-		public static function toSerialize($aArray)
+		public static function toSerialize(array $aArray)
 		{
 			die('Never use serialize in UNICODE!');
 			return clsSerialize::encode($aArray);
 		}
 
-		public static function toSsv(&$aArray, $sFileName = false)
+		public static function toSsv(array &$aArray, string|false $sFileName = false)
 		{
 			return clsCollection::toCsv($aArray, $sFileName, ';');
 		}
 
 		// Parse an array to a string (handy fo debug)
-		public static function toString($aArray, $iRecursive = 2)
+		public static function toString(mixed $aArray, int $iRecursive = 2)
 		{
 			$sString = '';
 
@@ -1880,7 +1880,7 @@
 		}
 
 		// Parse an array to a HTML <table> (handy fo debug)
-		public static function toTable($aArray, $bRecursive = true, $iKeyWidth = '100', $bShowNull = true, $bShowHeader = true)
+		public static function toTable(mixed $aArray, bool $bRecursive = true, string|int $iKeyWidth = '100', bool $bShowNull = true, bool $bShowHeader = true)
 		{
 			$sHtml = '<table border="0" cellpadding="3" cellspacing="2" width="100%">';
 
@@ -1951,7 +1951,7 @@
 			return $sHtml;
 		}
 
-		public static function toUnicode($aArray)
+		public static function toUnicode(array $aArray)
 		{
 			foreach($aArray as $k => $v)
 			{
@@ -1969,7 +1969,7 @@
 		}
 
 		// Trim all string values in an array
-		public static function trim($aArray)
+		public static function trim(mixed $aArray)
 		{
 			if(is_array($aArray))
 			{
@@ -1993,7 +1993,7 @@
 			return [];
 		}
 
-		public static function randomPick($aArray, $iCount = 1, $bKeepIndexOrder = false)
+		public static function randomPick(array $aArray, int $iCount = 1, bool $bKeepIndexOrder = false)
 		{
 			$aSelectedIndexes = [];
 			$iArraySize = self::getLength($aArray);
@@ -2029,7 +2029,7 @@
 			return $aSelectedItems;
 		}
 
-		public static function unique($aArray, $bCaseSensitive = false)
+		public static function unique(mixed $aArray, bool $bCaseSensitive = false)
 		{
 			if(is_array($aArray) && (sizeof($aArray) > 1))
 			{
@@ -2062,7 +2062,7 @@
 		/*
 			Special get-and-parse functions for arrays
 		*/
-		public static function get($aArray, $xKey, $bTrim = true, $bInt = false)
+		public static function get(array|string $aArray, $xKey, bool $bTrim = true, bool $bInt = false)
 		{
 			$xValue = self::getValue($aArray, $xKey);
 
@@ -2089,7 +2089,7 @@
 			return $xValue;
 		}
 
-		public static function getAbs($aArray, $xKey, $xDefaultValue = 0)
+		public static function getAbs(array $aArray, $xKey, $xDefaultValue = 0)
 		{
 			$iValue = self::getInteger($aArray, $xKey, $xDefaultValue);
 
@@ -2101,7 +2101,7 @@
 			return $iValue;
 		}
 
-		public static function getArray($aArray, $xKey, $aDefaultValue = [])
+		public static function getArray(array|string $aArray, $xKey, array $aDefaultValue = [])
 		{
 			$aValue = self::get($aArray, $xKey);
 
@@ -2117,12 +2117,12 @@
 			return $aDefaultValue;
 		}
 
-		public static function getBool($aArray, $xKey, $bDefaultValue = false)
+		public static function getBool(array $aArray, $xKey, bool $bDefaultValue = false)
 		{
 			return self::getBoolean($aArray, $xKey, $bDefaultValue);
 		}
 
-		public static function getBoolean($aArray, $xKey, $bDefaultValue = false)
+		public static function getBoolean(array|string $aArray, $xKey, bool $bDefaultValue = false)
 		{
 			if(!self::isEmpty($aArray, $xKey))
 			{
@@ -2144,7 +2144,7 @@
 			return $bDefaultValue;
 		}
 
-		public static function getCsvstring($aArray, $xKey, $bDefaultValue = false)
+		public static function getCsvstring(array $aArray, $xKey, bool $bDefaultValue = false)
 		{
 			$xValue = clsArray::getValue($aArray, $xKey);
 
@@ -2161,7 +2161,7 @@
 		}
 
 		// Fetch YYYYMMDD
-		public static function getDate($aArray, $xKey, $sDefaultValue = null)
+		public static function getDate(array|string $aArray, $xKey, ?string $sDefaultValue = null)
 		{
 			if($sDate = self::getText($aArray, $xKey, $sDefaultValue))
 			{
@@ -2175,7 +2175,7 @@
 		}
 
 		// Fetch YYYYMMDDHHIISS
-		public static function getDateTime($aArray, $xKey, $sDefaultValue = null)
+		public static function getDateTime(array $aArray, $xKey, ?string $sDefaultValue = null)
 		{
 			if($sDateTime = self::getText($aArray, $xKey, $sDefaultValue))
 			{
@@ -2188,7 +2188,7 @@
 			return $sDefaultValue;
 		}
 
-		public static function getFirst($aArray, $xKey, $xDefaultValue = null)
+		public static function getFirst(array $aArray, $xKey, $xDefaultValue = null)
 		{
 			$aValue = self::getArray($aArray, $xKey);
 
@@ -2200,7 +2200,7 @@
 			return $xDefaultValue;
 		}
 
-		public static function getFloat($aArray, $xKey, $iDecimals = 6, $fDefaultValue = 0.000)
+		public static function getFloat(array $aArray, $xKey, int $iDecimals = 6, float $fDefaultValue = 0.000)
 		{
 			$sValue = self::get($aArray, $xKey);
 
@@ -2212,12 +2212,12 @@
 			return $fDefaultValue;
 		}
 
-		public static function getInt($aArray, $xKey, $iDefaultValue = 0)
+		public static function getInt(array|string $aArray, $xKey, ?int $iDefaultValue = 0)
 		{
 			return self::getInteger($aArray, $xKey, $iDefaultValue);
 		}
 
-		public static function getInteger($aArray, $xKey, $iDefaultValue = 0)
+		public static function getInteger(array $aArray, $xKey, ?int $iDefaultValue = 0)
 		{
 			$sValue = self::get($aArray, $xKey);
 
@@ -2229,7 +2229,7 @@
 			return $iDefaultValue;
 		}
 
-		public static function getIntegers($aArray, $aKeys, $aDefaultValue = [])
+		public static function getIntegers(array|string $aArray, array $aKeys, array $aDefaultValue = [])
 		{
 			$xValue = clsArray::getArray($aArray, $aKeys, $aDefaultValue);
 
@@ -2246,7 +2246,7 @@
 			return $a;
 		}
 
-		public static function getLast($aArray, $xKey, $xDefaultValue = null)
+		public static function getLast(array $aArray, $xKey, $xDefaultValue = null)
 		{
 			$aValue = self::getArray($aArray, $xKey);
 
@@ -2258,12 +2258,12 @@
 			return $xDefaultValue;
 		}
 
-		public static function getLowercase($aArray, $xKey, $sDefaultValue = '')
+		public static function getLowercase(array|string $aArray, $xKey, string $sDefaultValue = '')
 		{
 			return clsString::toLowercase(self::getText($aArray, $xKey, $sDefaultValue));
 		}
 
-		public static function getSlug($aArray, $xKey, $sDefaultValue = '')
+		public static function getSlug(array|string $aArray, $xKey, string $sDefaultValue = '')
 		{
 			if(!self::isEmpty($aArray, $xKey))
 			{
@@ -2278,7 +2278,7 @@
 			return $sDefaultValue;
 		}
 
-		public static function getText($aArray, $xKey, $sDefaultValue = '')
+		public static function getText(array|string $aArray, $xKey, array|string|null $sDefaultValue = '')
 		{
 			if(!self::isEmpty($aArray, $xKey))
 			{
@@ -2294,7 +2294,7 @@
 		}
 
 		// Fetch HHIISS
-		public static function getTime($aArray, $xKey, $sDefaultValue = null)
+		public static function getTime(array $aArray, $xKey, ?string $sDefaultValue = null)
 		{
 			if($sTime = self::getText($aArray, $xKey, $sDefaultValue))
 			{
@@ -2308,7 +2308,7 @@
 		}
 
 		// Fetch UNIX TIMESTAMP
-		public static function getTimestamp($aArray, $xKey, $sDefaultValue = null)
+		public static function getTimestamp(array $aArray, $xKey, ?string $sDefaultValue = null)
 		{
 			if($sDateTime = self::getText($aArray, $xKey, $sDefaultValue))
 			{
@@ -2322,7 +2322,7 @@
 		}
 
 		// Fetch translation from array
-		public static function getTranslation($aTranslations, $aLanguageCodes, $sDefaultValue = null)
+		public static function getTranslation(mixed $aTranslations, mixed $aLanguageCodes, ?string $sDefaultValue = null)
 		{
 			if($aTranslations && is_array($aTranslations) && $aLanguageCodes && is_array($aLanguageCodes))
 			{
@@ -2338,13 +2338,13 @@
 			return $sDefaultValue;
 		}
 
-		public static function getUppercase($aArray, $xKey, $sDefaultValue = '')
+		public static function getUppercase(array|string|int $aArray, $xKey, string $sDefaultValue = '')
 		{
 			return clsString::toUppercase(self::getText($aArray, $xKey, $sDefaultValue));
 		}
 
 		// Get the value for a given key; if $xKey = ['k1', 'k2'], it will return $a['k1']['k2']
-		public static function getValue($aArray, $xKey = [])
+		public static function getValue(mixed $aArray, $xKey = [])
 		{
 			$xValue = null;
 
@@ -2382,42 +2382,42 @@
 			return $xValue;
 		}
 
-		public static function is($aArray, $xKey)
+		public static function is(array $aArray, $xKey)
 		{
 			return self::isValue($aArray, $xKey);
 		}
 
-		public static function isEmpty($aArray, $xKey)
+		public static function isEmpty(array $aArray, $xKey)
 		{
 			$xValue = self::get($aArray, $xKey);
 			return is_empty($xValue);
 		}
 
-		public static function isEqual($aArray, $xKey, $xCompare)
+		public static function isEqual(array|string $aArray, $xKey, $xCompare)
 		{
 			$xValue = self::getText($aArray, $xKey);
 			return clsString::isEqual($xValue, $xCompare);
 		}
 
-		public static function isFalse($aArray, $xKey)
+		public static function isFalse(array $aArray, $xKey)
 		{
 			$xValue = self::get($aArray, $xKey);
 			return is_false($xValue);
 		}
 
-		public static function isNull($aArray, $xKey)
+		public static function isNull(array $aArray, $xKey)
 		{
 			$xValue = self::get($aArray, $xKey);
 			return is_null($xValue);
 		}
 
-		public static function isTrue($aArray, $xKey)
+		public static function isTrue(array $aArray, $xKey)
 		{
 			$xValue = self::get($aArray, $xKey);
 			return is_true($xValue);
 		}
 
-		public static function maskData($aArray, $aKeys = ['pass', 'password'])
+		public static function maskData(array $aArray, array|true $aKeys = ['pass', 'password'])
 		{
 			if($aKeys === true)
 			{

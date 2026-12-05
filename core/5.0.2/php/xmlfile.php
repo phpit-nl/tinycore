@@ -7,7 +7,7 @@ class clsXmlFile
     protected $sFilePath = null;
     protected $iFileSize = null;
 
-    public function __construct($sFilePath, $iFileCursor = 0)
+    public function __construct(string $sFilePath, int $iFileCursor = 0)
     {
         $this->sFilePath = $sFilePath;
         $this->iFileCursor = $iFileCursor;
@@ -32,7 +32,7 @@ class clsXmlFile
         }
     }
 
-    public function getBlock($sTagName, $iMaxSize = 5)
+    public function getBlock(string $sTagName, int $iMaxSize = 5)
     {
         $sBuffer = '';
         $sSearch = '</' . $sTagName . '>';
@@ -104,7 +104,7 @@ class clsXmlFile
         return $this->iFileSize;
     }
 
-    public function getParser($sTagName, $iMaxSize = 5)
+    public function getParser(string $sTagName, int $iMaxSize = 5)
     {
         if($sBlock = $this->getBlock($sTagName, $iMaxSize))
         {
@@ -114,7 +114,7 @@ class clsXmlFile
         return null;
     }
 
-    public function getStream($sTagName, $iMaxSize = 5)
+    public function getStream(string $sTagName, int $iMaxSize = 5)
     {
         if($sBlock = $this->getBlock($sTagName, $iMaxSize))
         {

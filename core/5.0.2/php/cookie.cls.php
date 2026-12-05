@@ -20,7 +20,7 @@ advertising, analytics, functionality, personalization, security
 
 	class clsCookie
 	{
-		public static function add($sCookieName, $sCookieValue, $iCookieExpire = 0)
+		public static function add(string $sCookieName, string $sCookieValue, int $iCookieExpire = 0)
 		{
 			// Set cookie lifetime & cookie path
 			$sCookieDomain = clsUrl::getHost(ROOT_URL);
@@ -78,7 +78,7 @@ advertising, analytics, functionality, personalization, security
 			return $bCookie;
 		}
 		
-		public static function allow($bShare = null)
+		public static function allow(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -88,7 +88,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie();
 		}
 
-		public static function allowAdvertising($bShare = null)
+		public static function allowAdvertising(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -98,7 +98,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie('advertising');
 		}
 
-		public static function allowAnalytics($bShare = null)
+		public static function allowAnalytics(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -108,7 +108,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie('analytics');
 		}
 
-		public static function allowData($bShare = null)
+		public static function allowData(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -118,7 +118,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie('data');
 		}
 
-		public static function allowFunctionality($bShare = null)
+		public static function allowFunctionality(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -128,7 +128,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie('functionality');
 		}
 
-		public static function allowPersonalization($bShare = null)
+		public static function allowPersonalization(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -138,7 +138,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie('personalization');
 		}
 
-		public static function allowSecurity($bShare = null)
+		public static function allowSecurity(?bool $bShare = null)
 		{
 			if(is_bool($bShare))
 			{
@@ -148,7 +148,7 @@ advertising, analytics, functionality, personalization, security
 			return clsUser::getCookie('security');
 		}
 
-		public static function get($sCookieName)
+		public static function get(array|string $sCookieName)
 		{
 			if(array_key_exists($sCookieName, $_COOKIE))
 			{
@@ -158,7 +158,7 @@ advertising, analytics, functionality, personalization, security
 			return '';
 		}
 
-		public static function isEmpty($sCookieName)
+		public static function isEmpty(string $sCookieName)
 		{
 			if(array_key_exists($sCookieName, $_COOKIE))
 			{
@@ -168,7 +168,7 @@ advertising, analytics, functionality, personalization, security
 			return true;
 		}
 
-		public static function isEqual($sCookieName, $sCookieValue)
+		public static function isEqual(string $sCookieName, mixed $sCookieValue)
 		{
 			if(array_key_exists($sCookieName, $_COOKIE))
 			{
@@ -189,7 +189,7 @@ advertising, analytics, functionality, personalization, security
 			}
 		}
 
-		public static function isNull($sCookieName, $sCookieValue)
+		public static function isNull(string $sCookieName, string $sCookieValue)
 		{
 			if(array_key_exists($sCookieName, $_COOKIE))
 			{
@@ -199,17 +199,17 @@ advertising, analytics, functionality, personalization, security
 			return true;
 		}
 
-		public static function remove($sCookieName)
+		public static function remove(string $sCookieName)
 		{
 			self::add($sCookieName, '', time() - 3600);
 		}
 
-		public static function set($sCookieName, $sCookieValue, $iCookieExpire = 0)
+		public static function set(string $sCookieName, string $sCookieValue, int $iCookieExpire = 0)
 		{
 			self::add($sCookieName, $sCookieValue, $iCookieExpire);
 		}
 
-		public static function toTable($iLabelWidth = 200)
+		public static function toTable(array|int $iLabelWidth = 200)
 		{
 			$sHtml = '<table border="1" cellpadding="10" cellspacing="0" width="100%">';
 			$sHtml .= '<tbody>';

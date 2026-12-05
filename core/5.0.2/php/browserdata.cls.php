@@ -25,7 +25,7 @@
 		protected static $aAllCrawlers = ['46.163.65.154', '85.17.242.41', '94.23.225.68', '94.236.103.109', '109.71.48.146', '195.64.77.210'];
 		protected static $aIpData = null;
 
-		public function __construct($sBrowserInfo, $aBrowserHeaders = false, $sBrowserIp = false)
+		public function __construct(?string $sBrowserInfo, array|false $aBrowserHeaders = false, string|false $sBrowserIp = false)
 		{
 			$this->sBrowserCode = 'unknown';
 			$this->sBrowserName = 'Unknown';
@@ -295,7 +295,7 @@
 			return $this->sBrowserCode;
 		}
 
-		public function getForwardedIp($bOptimize = true)
+		public function getForwardedIp(bool $bOptimize = true)
 		{
 			return clsString::toIp($this->sBrowserForwardedIp, $bOptimize);
 		}
@@ -319,7 +319,7 @@
 			return 'phone';
 		}
 
-		public function getHeader($sKey, $bLowerCase = false)
+		public function getHeader(string $sKey, bool $bLowerCase = false)
 		{
 			if(array_key_exists($sKey, $this->aBrowserHeaders))
 			{
@@ -344,12 +344,12 @@
 			return $this->sBrowserInfo;
 		}
 
-		public function getIp($bOptimize = true)
+		public function getIp(bool $bOptimize = true)
 		{
 			return clsString::toIp($this->sBrowserIp, $bOptimize);
 		}
 
-		public function getIpCountry($sIp = false)
+		public function getIpCountry(string|false $sIp = false)
 		{
 			if(empty($_SESSION['browser']['ip-data']['country_code']))
 			{
@@ -364,7 +364,7 @@
 			return $_SESSION['browser']['ip-data']['country_code'];
 		}
 
-		public function getIpData($sIp = false)
+		public function getIpData(string|false $sIp = false)
 		{
 			if($sIp === false)
 			{
@@ -467,12 +467,12 @@
 			return $_SESSION['browser']['ip-data'][$sIp];
 		}
 
-		public function getLanguage($bShort = false)
+		public function getLanguage(bool $bShort = false)
 		{
 			return $this->getLanguageCode($bShort);
 		}
 
-		public function getLanguageCode($bShort = false)
+		public function getLanguageCode(bool $bShort = false)
 		{
 			if(empty($this->sBrowserLanguage))
 			{
@@ -562,7 +562,7 @@
 			return !($this->isPhone() || $this->isTablet());
 		}
 
-		public function isCrawler($sIp = false)
+		public function isCrawler(string|false $sIp = false)
 		{
 			if($sIp === false)
 			{
@@ -613,7 +613,7 @@
 			return false;
 		}
 
-		public function isIE($aVersions = false)
+		public function isIE(array|false $aVersions = false)
 		{
 			if($sBrowserCode = $this->getCode())
 			{
@@ -769,7 +769,7 @@
 			return ($this->isPhone() || $this->isTablet());
 		}
 
-		public function toTable($aParams = [])
+		public function toTable(array|int $aParams = [])
 		{
 			$sTable = '<table border="1" cellpadding="10" cellspacing="0">';
 			$sTable .= '<tr><td>COUNTRY</td><td>' . clsString::escapeHtml($this->getIpCountry()) . '</td></tr>';

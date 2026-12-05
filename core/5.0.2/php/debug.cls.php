@@ -12,7 +12,7 @@
 		protected static $aMemoryUsages = [];
 		protected static $aMicroTimes = [];
 
-		public static function add($sType, $sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function add(string $sType, object|array|string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			self::doSetup();
 
@@ -60,7 +60,7 @@
 			return false;
 		}
 
-		public static function banned($sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function banned(object|array|string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			if(is_array($sText) || is_object($sText))
 			{
@@ -79,7 +79,7 @@
 			return self::add('', '', false, false, false);
 		}
 
-		public static function debug($sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function debug(string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			if(self::getDebugMode())
 			{
@@ -104,12 +104,12 @@
 			}
 		}
 
-		public static function error($sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function error(string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			return self::add('error', $sText, $sFile, $iLine, $bPrint);
 		}
 
-		public static function getBacktrace($aBacktrace = false)
+		public static function getBacktrace(array|false $aBacktrace = false)
 		{
 			if($aBacktrace === false)
 			{
@@ -188,7 +188,7 @@
 			return $sHtml;
 		}
 
-		public static function getColors($aBacktrace = false)
+		public static function getColors(array|false $aBacktrace = false)
 		{
 			$aColors = ['theme', 'theme2', 'theme3', 'action', 'green', 'yellow', 'orange', 'red', 'blue', 'purple'];
 
@@ -224,7 +224,7 @@
 			return $sHtml;
 		}
 
-		public static function getConstants($aFilters = false)
+		public static function getConstants(array|bool $aFilters = false)
 		{
 			// Constants
 			$aAllConstants = get_defined_constants(true);
@@ -289,7 +289,7 @@
 			return clsArray::toTable($aSettings);
 		}
 
-		public static function getCounter($iCounter = 10, $bExitOnZero = true)
+		public static function getCounter(int $iCounter = 10, bool $bExitOnZero = true)
 		{
 			if(is_null(static::$iCounter))
 			{
@@ -328,7 +328,7 @@
 			return self::$sFilePath;
 		}
 
-		public static function getFunctions($aFilters = false)
+		public static function getFunctions(array|false $aFilters = false)
 		{
 			// Functions
 			$aFunctions = get_defined_functions();
@@ -346,7 +346,7 @@
 			return clsArray::toTable($aSettings);
 		}
 
-		public static function getHtml($bWrapperClass = false)
+		public static function getHtml(bool $bWrapperClass = false)
 		{
 			$sHtml = '';
 
@@ -366,7 +366,7 @@
 			return $sHtml;
 		}
 
-		public static function getLibraries($aFilters = false)
+		public static function getLibraries(array|false $aFilters = false)
 		{
 			// Functions
 			$aClasses = get_declared_classes();
@@ -385,7 +385,7 @@
 			return clsArray::toTable($aLibraries);
 		}
 
-		public static function getModels($aFilters = false)
+		public static function getModels(array|false $aFilters = false)
 		{
 			// Functions
 			$aClasses = get_declared_classes();
@@ -464,7 +464,7 @@
 			return clsArray::toCsvTable($aTableData);
 		}
 
-		public static function getTimeout($iTimeout = 10, $bQuitOnTimeout = true)
+		public static function getTimeout(int $iTimeout = 10, bool $bQuitOnTimeout = true)
 		{
 			if(is_null(static::$iTimeout))
 			{
@@ -484,7 +484,7 @@
 			return true;
 		}
 
-		public static function getObjectLibraries($aFilters = false)
+		public static function getObjectLibraries(array|false $aFilters = false)
 		{
 			// Functions
 			$aClasses = get_declared_classes();
@@ -503,7 +503,7 @@
 			return clsArray::toTable($aSettings);
 		}
 
-		public static function getStaticLibraries($aFilters = false)
+		public static function getStaticLibraries(array|false $aFilters = false)
 		{
 			// Functions
 			$aClasses = get_declared_classes();
@@ -616,7 +616,7 @@
 			return self::$iIndent;
 		}
 
-		public static function notice($sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function notice(string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			return self::add('notice', $sText, $sFile, $iLine, $bPrint);
 		}
@@ -633,7 +633,7 @@
 			return self::$iIndent;
 		}
 
-		public static function quit($sText, $sFile = false, $iLine = false, $bPrint = false, $sRedirectUrl = false)
+		public static function quit(object|array|string $sText, string|false $sFile = false, string|int|false $iLine = false, bool $bPrint = false, string|false|null $sRedirectUrl = false)
 		{
 			if(is_array($sText) || is_object($sText))
 			{
@@ -685,7 +685,7 @@
 			exit;
 		}
 
-		public static function setMemory($sDescription = null, $sFile = null, $iLine = null)
+		public static function setMemory(string|false|null $sDescription = null, ?string $sFile = null, ?int $iLine = null)
 		{
 			if($sDescription === false) // Reset
 			{
@@ -697,7 +697,7 @@
 			}
 		}
 
-		public static function setMicrotime($sDescription = null)
+		public static function setMicrotime(string|false|null $sDescription = null)
 		{
 			if($sDescription === false) // Reset
 			{
@@ -709,7 +709,7 @@
 			}
 		}
 
-		public static function stopMicrotime($iRemoveLines = 0)
+		public static function stopMicrotime(int|bool $iRemoveLines = 0)
 		{
 			$sMicrotime = microtime();
 
@@ -728,17 +728,17 @@
 			self::$aMicroTimes[] = ['description' => null, 'time' => $sMicrotime, 'stop' => true];
 		}
 
-		public static function success($sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function success(string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			return self::add('success', $sText, $sFile, $iLine, $bPrint);
 		}
 
-		public static function warning($sText, $sFile = false, $iLine = false, $bPrint = false)
+		public static function warning(string $sText, string|false $sFile = false, int|false $iLine = false, bool $bPrint = false)
 		{
 			return self::add('warning', $sText, $sFile, $iLine, $bPrint);
 		}
 
-		public static function _arrayToString($aData, $iIndent = false)
+		public static function _arrayToString(array $aData, int|false $iIndent = false)
 		{
 			$sText = '';
 
@@ -750,7 +750,7 @@
 			return $sText;
 		}
 
-		public static function _writeToFile($sText, $sType = 'notice', $sFile = false, $iLine = false)
+		public static function _writeToFile(object|array|string $sText, ?string $sType = 'notice', string|false $sFile = false, int|false $iLine = false)
 		{
 			if(self::$sFilePath)
 			{
@@ -812,7 +812,7 @@ LINE:       ' . clsString::repeat('    ', self::$iIndent) . $iLine;
 			return false;
 		}
 
-		public static function formatArray($aArray, $sVariableName = false)
+		public static function formatArray(array $aArray, string|false $sVariableName = false)
 		{
 			$s = '';
 
@@ -870,7 +870,7 @@ LINE:       ' . clsString::repeat('    ', self::$iIndent) . $iLine;
 			return $s;
 		}
 
-		public static function _formatArray($aArray)
+		public static function _formatArray(array $aArray)
 		{
 			$s = '';
 			$bHideIndexes = self::_formatArray_hideIndexes($aArray);
@@ -912,7 +912,7 @@ LINE:       ' . clsString::repeat('    ', self::$iIndent) . $iLine;
 			return $s;
 		}
 
-		public static function _formatArray_hideIndexes($aArray)
+		public static function _formatArray_hideIndexes(array $aArray)
 		{
 			$iIndex = 0;
 

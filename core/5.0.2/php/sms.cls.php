@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS `#_sms_logs` (
 			}
 		}
 
-		public static function send($sPhoneNumber, $sMessage, $sSenderName = false)
+		public static function send(string $sPhoneNumber, string $sMessage, string|false $sSenderName = false)
 		{
 			self::doInstall();
 

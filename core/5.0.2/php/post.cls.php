@@ -20,7 +20,7 @@
 			return true;
 		}
 
-		public static function doCapture($sRedirect, $sUploadPath = false)
+		public static function doCapture(string $sRedirect, string|false $sUploadPath = false)
 		{
 			// Setup $_POST cache in session
 			if(empty($_SESSION['__POST']))
@@ -182,19 +182,19 @@
 			}
 		}
 
-		public static function get($aKeys, $bTrim = true, $bInt = false)
+		public static function get(array|string $aKeys, bool $bTrim = true, bool $bInt = false)
 		{
 			$xValue = clsArray::get($_POST, $aKeys, $bTrim, $bInt);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getAbs($aKeys, $iDefaultValue = 0)
+		public static function getAbs(array|string $aKeys, int $iDefaultValue = 0)
 		{
 			$xValue = clsArray::getAbs($_POST, $aKeys, $iDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getArray($aKeys, $aDefaultValue = [], $bRebuild = false)
+		public static function getArray(array|string $aKeys, array $aDefaultValue = [], bool $bRebuild = false)
 		{
 			$xValue = clsArray::getArray($_POST, $aKeys, $aDefaultValue);
 
@@ -206,24 +206,24 @@
 			return clsArray::toUnicode($xValue);
 		}
 
-		public static function getBool($aKeys, $bDefaultValue = false)
+		public static function getBool(array|string $aKeys, bool $bDefaultValue = false)
 		{
 			$xValue = clsArray::getBool($_POST, $aKeys, $bDefaultValue);
 			return $xValue;
 		}
 
-		public static function getBoolean($aKeys, $bDefaultValue = false)
+		public static function getBoolean(array|string $aKeys, bool $bDefaultValue = false)
 		{
 			$xValue = clsArray::getBool($_POST, $aKeys, $bDefaultValue);
 			return $xValue;
 		}
 
-		public static function getButton($sButtonName)
+		public static function getButton(string $sButtonName)
 		{
 			return (array_key_exists($sButtonName, $_POST) || array_key_exists($sButtonName . '_x', $_POST));
 		}
 
-		public static function getCamelCase($aKeys, $sDefaultValue = '')
+		public static function getCamelCase(array|string $aKeys, string $sDefaultValue = '')
 		{
 			if($sValue = clsArray::getSlug($_POST, $aKeys, $sDefaultValue))
 			{
@@ -233,7 +233,7 @@
 			return $sDefaultValue;
 		}
 
-		public static function getCodes($aKeys, $xDefaultValue = [])
+		public static function getCodes(array|string $aKeys, $xDefaultValue = [])
 		{
 			if($xValue = self::getText($aKeys, ''))
 			{
@@ -243,37 +243,37 @@
 			return $xDefaultValue;
 		}
 
-		public static function getCsvstring($aKeys, $sDefaultValue = '')
+		public static function getCsvstring(array|string $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getCsvstring($_POST, $aKeys, $sDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getDate($aKeys, $sDefaultValue = '')
+		public static function getDate(array|string $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getDate($_POST, $aKeys, $sDefaultValue);
 			return $xValue;
 		}
 
-		public static function getDateTime($aKeys, $sDefaultValue = '')
+		public static function getDateTime(array|string $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getDateTime($_POST, $aKeys, $sDefaultValue);
 			return $xValue;
 		}
 
 		// Save file submitted by POST request to a given folder, returns generated file name.
-		public static function getFile($sKey, $sSavePath, $aExtensions = false, $sUploadPath = false)
+		public static function getFile(string $sKey, string $sSavePath, array|false $aExtensions = false, string|false $sUploadPath = false)
 		{
 			return self::saveFile($sKey, $sSavePath, $aExtensions, $sUploadPath);
 		}
 
-		public static function getFirst($aKeys, $xDefaultValue = null)
+		public static function getFirst(array|string $aKeys, $xDefaultValue = null)
 		{
 			$xValue = clsArray::getFirst($_POST, $aKeys, $xDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getFloat($aKeys, $iDecimals = 6, $fDefaultValue = 0.000)
+		public static function getFloat(array|string $aKeys, int $iDecimals = 6, float $fDefaultValue = 0.000)
 		{
 			$xValue = clsArray::getText($_POST, $aKeys, $fDefaultValue);
 
@@ -285,7 +285,7 @@
 			return $fDefaultValue;
 		}
 
-		public static function getFloats($aKeys, $aDefaultValue = [])
+		public static function getFloats(array|string $aKeys, array $aDefaultValue = [])
 		{
 			$xValue = clsArray::getArray($_POST, $aKeys, $aDefaultValue);
 
@@ -302,7 +302,7 @@
 			return $a;
 		}
 
-		public static function getId($aKeys, $iDefaultValue = null)
+		public static function getId(array|string $aKeys, ?int $iDefaultValue = null)
 		{
 			if($iId = self::getInt($aKeys, null))
 			{
@@ -315,7 +315,7 @@
 			return $iDefaultValue;
 		}
 
-		public static function getIds($aKeys, $aDefaultValues = [])
+		public static function getIds(array|string $aKeys, array $aDefaultValues = [])
 		{
 			$aResults = [];
 
@@ -333,17 +333,17 @@
 			return $aResults;
 		}
 
-		public static function getInt($aKeys, $iDefaultValue = 0)
+		public static function getInt(array|string $aKeys, ?int $iDefaultValue = 0)
 		{
 			return clsArray::getInt($_POST, $aKeys, $iDefaultValue);
 		}
 
-		public static function getInteger($aKeys, $iDefaultValue = 0)
+		public static function getInteger(array|string $aKeys, int $iDefaultValue = 0)
 		{
 			return clsArray::getInteger($_POST, $aKeys, $iDefaultValue);
 		}
 
-		public static function getIntegers($aKeys, $aDefaultValues = [])
+		public static function getIntegers(array|string $aKeys, array $aDefaultValues = [])
 		{
 			$xValue = clsArray::getArray($_POST, $aKeys, $aDefaultValues);
 
@@ -360,7 +360,7 @@
 			return $a;
 		}
 
-		public static function getKeywords($aKeys, $iMinKeywordLength = 2, $bStrict = false)
+		public static function getKeywords(array|string $aKeys, int $iMinKeywordLength = 2, bool $bStrict = false)
 		{
 			if($sKeywords = clsArray::getText($_POST, $aKeys))
 			{
@@ -370,19 +370,19 @@
 			return [];
 		}
 
-		public static function getLast($aKeys, $xDefaultValue = null)
+		public static function getLast(array|string $aKeys, $xDefaultValue = null)
 		{
 			$xValue = clsArray::getLast($_POST, $aKeys, $xDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getLowercase($aKeys, $sDefaultValue = '')
+		public static function getLowercase(array|string $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getLowercase($_POST, $aKeys, $sDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getOption($aKeys, $aOptions, $xDefaultValue = null)
+		public static function getOption(array|string $aKeys, array $aOptions, $xDefaultValue = null)
 		{
 			$xValue = clsArray::getText($_POST, $aKeys);
 
@@ -417,7 +417,7 @@
 			return $xDefaultValue;
 		}
 
-		public static function getResource($aKeys, $sResourceClass)
+		public static function getResource(array|string $aKeys, string $sResourceClass)
 		{
 			if($iRecordId = static::getId($aKeys))
 			{
@@ -427,7 +427,7 @@
 			return null;
 		}
 
-		public static function getResources($aKeys, $sResourceClass, $bAutoIndex = false)
+		public static function getResources(array|string $aKeys, string $sResourceClass, bool $bAutoIndex = false)
 		{
 			if($aRecordIds = static::getIds($aKeys))
 			{
@@ -437,31 +437,31 @@
 			return [];
 		}
 
-		public static function getSlug($aKeys, $sDefaultValue = '')
+		public static function getSlug(array|string $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getSlug($_POST, $aKeys, $sDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getText($aKeys, $sDefaultValue = '')
+		public static function getText(array|string $aKeys, ?string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getText($_POST, $aKeys, $sDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function getTime($aKeys, $sDefaultValue = '')
+		public static function getTime(array|string $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getTime($_POST, $aKeys, $sDefaultValue);
 			return $xValue;
 		}
 
-		public static function getUppercase($aKeys, $sDefaultValue = '')
+		public static function getUppercase(array|string|int $aKeys, string $sDefaultValue = '')
 		{
 			$xValue = clsArray::getUppercase($_POST, $aKeys, $sDefaultValue);
 			return clsString::toUnicode($xValue);
 		}
 
-		public static function isButton($sButtonName)
+		public static function isButton(array|string $sButtonName)
 		{
 			if(is_array($sButtonName))
 			{
@@ -479,13 +479,13 @@
 			return self::getButton($sButtonName);
 		}
 
-		public static function isEmpty($aKeys)
+		public static function isEmpty(array|string $aKeys)
 		{
 			$xValue = clsArray::isEmpty($_POST, $aKeys);
 			return $xValue;
 		}
 
-		public static function isForm($sFormName, $bProtection = false)
+		public static function isForm(string $sFormName, bool $bProtection = false)
 		{
 			if(array_key_exists('_form', $_POST) && is_string($_POST['_form']) && (strcasecmp($_POST['_form'], $sFormName) === 0))
 			{
@@ -500,7 +500,7 @@
 			return false;
 		}
 
-		public static function isNull($aKeys)
+		public static function isNull(array|string $aKeys)
 		{
 			$xValue = clsArray::isNull($_POST, $aKeys);
 			return $xValue;
@@ -525,14 +525,14 @@
 			return false;
 		}
 
-		public static function isUnicode($aKeys)
+		public static function isUnicode(array|string $aKeys)
 		{
 			$xValue = clsArray::get($_POST, $aKeys);
 			return clsSyntax::isUnicode($xValue);
 		}
 
 		// Save file submitted by POST request to a given folder, returns generated file name.
-		public static function saveFile($sKey, $sSavePath, $aExtensions = false, $bFullHash = true)
+		public static function saveFile(string $sKey, string $sSavePath, array|false $aExtensions = false, bool $bFullHash = true)
 		{
 			$aData = false;
 
@@ -617,7 +617,7 @@
 			return false;
 		}
 
-		public static function saveSearch($bReset = false)
+		public static function saveSearch(bool $bReset = false)
 		{
 			if($bReset || empty($_SESSION['search']))
 			{
@@ -641,7 +641,7 @@
 			return clsArray::toTable($_POST, true);
 		}
 
-		public static function validateSignature($aJson = null)
+		public static function validateSignature(?array $aJson = null)
 		{
 			// Validate signature
 			$sSignatureDate = clsPost::getText('_signature_date');

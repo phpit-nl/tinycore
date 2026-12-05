@@ -2,7 +2,7 @@
 
 	class clsCsvstring
 	{
-		public static function add($sCsvstring, $sValue, $bUnique = false, $bSort = false, $bCleanup = false)
+		public static function add(string $sCsvstring, string $sValue, bool $bUnique = false, bool $bSort = false, bool $bCleanup = false)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::add($aCsvstring, $sValue, $bUnique, $bSort);
@@ -15,7 +15,7 @@
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function addIndex($sCsvstring, $sValue, $iIndex = false)
+		public static function addIndex(string $sCsvstring, string $sValue, int|false $iIndex = false)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 
@@ -41,35 +41,35 @@
 			return clsArray::toCsvstring($a);
 		}
 
-		public static function cleanup($sCsvstring, $aCleanupValues = [''])
+		public static function cleanup(string $sCsvstring, array $aCleanupValues = [''])
 		{
 			return self::remove($sCsvstring, $aCleanupValues, false);
 		}
 
-		public static function find($sCsvstring, $sValue)
+		public static function find(string $sCsvstring, string $sValue)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			return clsArray::find($aCsvstring, $sValue);
 		}
 
-		public static function countEmptyValues($sCsvstring, $aEmptyValues = [''])
+		public static function countEmptyValues(string $sCsvstring, array $aEmptyValues = [''])
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			return clsArray::countEmptyValues($aCsvstring, $aEmptyValues);
 		}
 
-		public static function countNonEmptyValues($sCsvstring, $aEmptyValues = [''])
+		public static function countNonEmptyValues(string $sCsvstring, array $aEmptyValues = [''])
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			return clsArray::countNonEmptyValues($aCsvstring, $aEmptyValues);
 		}
 
-		public static function getFirst($sCsvstring, $iCount = 1)
+		public static function getFirst(string $sCsvstring, int $iCount = 1)
 		{
 			return clsArray::getFirst(self::toArray($sCsvstring), $iCount);
 		}
 
-		public static function getLast($sCsvstring, $iCount = 1)
+		public static function getLast(string $sCsvstring, int $iCount = 1)
 		{
 			return clsArray::getLast(self::toArray($sCsvstring), $iCount);
 		}
@@ -77,7 +77,7 @@
 		// Find , or ; as seperator
 		// If not found, return , as default
 		// If found, return the first one found
-		public static function getSeperator($sCsvstring)
+		public static function getSeperator(mixed $sCsvstring)
 		{
 			$sSeperator = '';
 
@@ -129,38 +129,38 @@
 			return $sSeperator ?: ',';
 		}
 
-		public static function hasEmptyValues($sCsvstring, $aEmptyValues = [''])
+		public static function hasEmptyValues(string $sCsvstring, array $aEmptyValues = [''])
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			return clsArray::hasEmptyValues($aCsvstring, $aEmptyValues);
 		}
 
-		public static function hasNonEmptyValues($sCsvstring, $aEmptyValues = [''])
+		public static function hasNonEmptyValues(string $sCsvstring, array $aEmptyValues = [''])
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			return clsArray::hasNonEmptyValues($aCsvstring, $aEmptyValues);
 		}
 
-		public static function optimize($sCsvstring)
+		public static function optimize(string $sCsvstring)
 		{
 			return clsArray::toCsvstring(self::toArray($sCsvstring), ',', true);
 		}
 
-		public static function preserve($sCsvstring, $aValues = [], $bPreserveKeys = false)
+		public static function preserve(string $sCsvstring, array $aValues = [], bool $bPreserveKeys = false)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::preserve($aCsvstring, $aValues, $bPreserveKeys);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function remove($sCsvstring, $aValues = [], $bPreserveKeys = false)
+		public static function remove(string $sCsvstring, array|string $aValues = [], bool $bPreserveKeys = false)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::remove($aCsvstring, $aValues, $bPreserveKeys);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function sortAsc($sCsvstring)
+		public static function sortAsc(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 
@@ -172,7 +172,7 @@
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function sortDesc($sCsvstring)
+		public static function sortDesc(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 
@@ -185,7 +185,7 @@
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function toArray($sData, $sSeperator = ',')
+		public static function toArray(mixed $sData, string|false $sSeperator = ',')
 		{
 			if(is_array($sData))
 			{
@@ -243,7 +243,7 @@
 			return [];
 		}
 
-		public static function toInterval($sCsvstring, $aIntervals = [], $iDecimals = false)
+		public static function toInterval(string $sCsvstring, array $aIntervals = [], int|false $iDecimals = false)
 		{
 			$sInterval = '';
 
@@ -306,66 +306,66 @@
 			return $sInterval;
 		}
 
-		public static function parseToDates($sCsvstring)
+		public static function parseToDates(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToDates($aCsvstring);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function parseToDateTimes($sCsvstring)
+		public static function parseToDateTimes(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToDateTimes($aCsvstring);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function parseToEmails($sCsvstring)
+		public static function parseToEmails(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToEmails($aCsvstring);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function parseToFloats($sCsvstring, $iDecimals = false)
+		public static function parseToFloats(string $sCsvstring, int|false $iDecimals = false)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToFloats($aCsvstring, $iDecimals);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function parseToIntegers($sCsvstring)
+		public static function parseToIntegers(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToIntegers($aCsvstring);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function parseToPhones($sCsvstring)
+		public static function parseToPhones(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToPhones($aCsvstring);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function parseToTimes($sCsvstring)
+		public static function parseToTimes(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::parseToTimes($aCsvstring);
 			return clsArray::toCsvstring($aCsvstring);
 		}
 
-		public static function toString($sCsvstring)
+		public static function toString(array|string|null $sCsvstring)
 		{
 			return clsArray::toCsvstring(self::toArray($sCsvstring), ',', true);
 		}
 
-		public static function toText($sCsvstring, $sSeperator = ', ', $bQuotes = false)
+		public static function toText(array|string|null $sCsvstring, string $sSeperator = ', ', bool $bQuotes = false)
 		{
 			return clsArray::toCsvstring(self::toArray($sCsvstring), $sSeperator, $bQuotes);
 		}
 
-		public static function unique($sCsvstring)
+		public static function unique(string $sCsvstring)
 		{
 			$aCsvstring = self::toArray($sCsvstring);
 			$aCsvstring = clsArray::unique($aCsvstring);

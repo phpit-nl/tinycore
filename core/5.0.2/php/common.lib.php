@@ -25,17 +25,17 @@
 		}
 	}
 
-	function is_eight($sValue, $bStrict = true)
+	function is_eight(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 8);
 	}
 
-	function is_eleven($sValue, $bStrict = true)
+	function is_eleven(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 11);
 	}
 
-	function is_empty($sValue, $bStrict = false)
+	function is_empty(mixed $sValue, bool $bStrict = false)
 	{
 		if(is_array($sValue))
 		{
@@ -63,12 +63,12 @@
 		return ((!$bStrict && is_null($sValue)) || (is_string($sValue) && (strlen($sValue) == 0)));
 	}
 
-	function is_falnul($xValue, $bStrict = true)
+	function is_falnul($xValue, bool $bStrict = true)
 	{
 		return is_null($xValue) || is_false($xValue, $bStrict);
 	}
 
-	function is_false($sValue, $bStrict = true)
+	function is_false(string|false|null $sValue, bool $bStrict = true)
 	{
 		if($bStrict)
 		{
@@ -87,27 +87,27 @@
 		return in_array(strtolower(strval($sValue)), ['', '0', 'false', 'no', 'off']);
 	}
 
-	function is_fifteen($sValue, $bStrict = true)
+	function is_fifteen(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 15);
 	}
 
-	function is_five($sValue, $bStrict = true)
+	function is_five(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 5);
 	}
 
-	function is_four($sValue, $bStrict = true)
+	function is_four(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 4);
 	}
 
-	function is_fourteen($sValue, $bStrict = true)
+	function is_fourteen(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 14);
 	}
 
-	function is_function($sFunctionName, $bStrict = true)
+	function is_function(string $sFunctionName, bool $bStrict = true)
 	{
 		if(strpos($sFunctionName, '::') === false)
 		{
@@ -121,12 +121,12 @@
 		return false;
 	}
 
-	function is_nine($sValue, $bStrict = true)
+	function is_nine(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 9);
 	}
 
-	function is_nulfal($xValue, $bStrict = true)
+	function is_nulfal($xValue, bool $bStrict = true)
 	{
 		return is_null($xValue) || is_false($xValue, $bStrict);
 	}
@@ -136,22 +136,22 @@
 		return is_string($xValue) || is_numeric($xValue);
 	}
 
-	function is_one($sValue, $bStrict = true)
+	function is_one(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 1);
 	}
 
-	function is_seven($sValue, $bStrict = true)
+	function is_seven(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 7);
 	}
 
-	function is_six($sValue, $bStrict = true)
+	function is_six(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 6);
 	}
 
-	function is_status($sValue, $sStatus, $bCaseSensitive = false)
+	function is_status(mixed $sValue, mixed $sStatus, bool $bCaseSensitive = false)
 	{
 		if(is_numeric($sValue))
 		{
@@ -185,27 +185,27 @@
 		return is_string($xValue) || is_numeric($xValue);
 	}
 
-	function is_thirteen($sValue, $bStrict = true)
+	function is_thirteen(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 13);
 	}
 
-	function is_three($sValue, $bStrict = true)
+	function is_three(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 3);
 	}
 
-	function is_trashed($sValue)
+	function is_trashed(string $sValue)
 	{
 		return (intval($sValue) == 99);
 	}
 
-	function is_ten($sValue, $bStrict = true)
+	function is_ten(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 10);
 	}
 
-	function is_true($sValue, $bStrict = true)
+	function is_true(string|true $sValue, bool $bStrict = true)
 	{
 		if($bStrict)
 		{
@@ -220,17 +220,17 @@
 		return in_array(strtolower(strval($sValue)), ['1', 'on', 'true', 'yes']);
 	}
 
-	function is_twelve($sValue, $bStrict = true)
+	function is_twelve(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 12);
 	}
 
-	function is_two($sValue, $bStrict = true)
+	function is_two(string $sValue, bool $bStrict = true)
 	{
 		return is_status($sValue, 2);
 	}
 
-	function is_zero($sValue, $bStrict = true)
+	function is_zero(string $sValue, bool $bStrict = true)
 	{
 		if(!$bStrict && is_empty($sValue))
 		{
@@ -296,7 +296,7 @@
 		}
 	}
 
-	function min_max($fValue, $fMin = -2147483648, $fMax = 2147483647)
+	function min_max(float $fValue, float $fMin = -2147483648, float $fMax = 2147483647)
 	{
 		if($fValue < $fMin)
 		{
@@ -311,7 +311,7 @@
 		return $fValue;
 	}
 
-	function not_empty($sValue, $bStrict = false)
+	function not_empty(string $sValue, bool $bStrict = false)
 	{
 		return !is_empty($sValue, $bStrict);
 	}

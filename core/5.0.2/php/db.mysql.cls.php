@@ -32,7 +32,7 @@
 			return true;
 		}
 
-		public function checkPrefix($sTableName)
+		public function checkPrefix(string $sTableName)
 		{
 			if($sPrefix = $this->getPrefix())
 			{
@@ -42,7 +42,7 @@
 			return true;
 		}
 
-		public function connect($sUser, $sPass, $sName = false, $sHost = 'localhost', $sPrefix = false, $sCharset = false)
+		public function connect(string $sUser, string $sPass, string|false $sName = false, string $sHost = 'localhost', string|false $sPrefix = false, string|false $sCharset = false)
 		{
 			mysqli_report(MYSQLI_REPORT_OFF);
 
@@ -76,7 +76,7 @@
 			}
 		}
 
-		public function createNumberColumn($sTable, $sColumn, $iLength = 11, $iDecimals = 0, $bUnsigned = true, $sAfter = null)
+		public function createNumberColumn(string $sTable, string $sColumn, int $iLength = 11, int $iDecimals = 0, bool $bUnsigned = true, ?string $sAfter = null)
 		{
 			if(!clsDatabase::isColumn($sTable, $sColumn))
 			{
@@ -104,7 +104,7 @@
 			return false;
 		}
 
-		public function createTextColumn($sTable, $sColumn, $iLength = null, $sAfter = null)
+		public function createTextColumn(string $sTable, string $sColumn, string|int|null $iLength = null, ?string $sAfter = null)
 		{
 			if(!clsDatabase::isColumn($sTable, $sColumn))
 			{
@@ -132,13 +132,13 @@
 			return false;
 		}
 
-		public function createVARCHAR($sTable, $sColumn, $iLength = 255, $sAfter = null)
+		public function createVARCHAR(string $sTable, string $sColumn, int $iLength = 255, ?string $sAfter = null)
 		{
 			$sql = "ALTER TABLE `" . clsDatabase::escapeName($sTable) . "` ADD COLUMN `" . clsDatabase::escapeName($sColumn) . "` VARCHAR(" . $iLength . ") DEFAULT NULL" . ($sAfter ? " AFTER `" . $sAfter . "`" : "") . ";";
 			clsDatabase::execute($sql);
 		}
 
-		public function delete($sQuery, $bIgnoreError = false)
+		public function delete(string $sQuery, bool $bIgnoreError = false)
 		{
 			if($this->execute($sQuery, $bIgnoreError))
 			{
@@ -148,7 +148,7 @@
 			return false;
 		}
 
-		public function duplicateTable($sOldTableName, $sNewTableName, $bCopyRecords = true, $iAutoIncrement = false)
+		public function duplicateTable(string $sOldTableName, string $sNewTableName, bool $bCopyRecords = true, int|false $iAutoIncrement = false)
 		{
 			$aRecordset1 = $this->oDatabase->query('SHOW TABLE STATUS');
 
@@ -202,7 +202,7 @@
 		}
 
 		// Escape database/table/column name (only a-z, A-Z, 0-9, - and _ are allowed)
-		public function escapeName($sName, $bLookForTable = false)
+		public function escapeName(mixed $sName, bool $bLookForTable = false)
 		{
 			$sPrefix = '';
 
@@ -236,13 +236,13 @@
 			clsDebug::quit('Illigal database/table/column name: ' . clsJson::encode($sName), __FILE__, __LINE__);
 		}
 
-		public function escapeSql($sSqlValue, $bLikeValue = false)
+		public function escapeSql(string $sSqlValue, bool $bLikeValue = false)
 		{
 			return clsString::escapeSql($sSqlValue, $bLikeValue);
 		}
 
 		// Function to execute a SQL statement (eg. DELETE/INSERT/UPDATE).
-		public function execute($sQuery, $bIgnoreError = false)
+		public function execute(string $sQuery, bool $bIgnoreError = false)
 		{
 			if($this->isConnected())
 			{
@@ -275,7 +275,7 @@
 			return false;
 		}
 
-		public static function findRecord($sTable, $aRecordData, $bEmptyToNull = true)
+		public static function findRecord(string $sTable, mixed $aRecordData, bool $bEmptyToNull = true)
 		{
 			$sql = "SELECT `record_id` FROM `" . clsDatabase::escapeName($sTable) . "` WHERE ";
 			$sQuery = "";
@@ -340,12 +340,12 @@
 			return $this->oDatabase->affected_rows;
 		}
 
-		public function getAutoIncrementId($sTable)
+		public function getAutoIncrementId(string $sTable)
 		{
 			return $this->getAutoIncrementValue($sTable);
 		}
 
-		public function getAutoIncrementValue($sTable)
+		public function getAutoIncrementValue(string $sTable)
 		{
 			$this->isConnected();
 			$sTable = str_replace('#_', $this->aSettings['prefix'] . '_', $sTable);
@@ -354,7 +354,7 @@
 			return $this->getValue($sql, 'auto_increment');
 		}
 
-		public function getCheckboxOptions($sQuery, $sLabelColumn, $sValueColumn = 'record_id', $iParentId = 0, $iLayer = 0, $sPrefix = '')
+		public function getCheckboxOptions(string $sQuery, string $sLabelColumn, string $sValueColumn = 'record_id', int $iParentId = 0, int $iLayer = 0, string $sPrefix = '')
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -366,7 +366,7 @@
 			return [];
 		}
 
-		public function getChildrenIds($sQuery, $iRecordId)
+		public function getChildrenIds(string $sQuery, array|int $iRecordId)
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -391,7 +391,7 @@
 			return $aChildrenIds;
 		}
 
-		public function getColumnDefinitions($sTable, $bNameAsKey = false)
+		public function getColumnDefinitions(string $sTable, bool $bNameAsKey = false)
 		{
 			$this->isConnected();
 			$aColumns = [];
@@ -497,7 +497,7 @@
 			return $aColumns;
 		}
 
-		public function getColumnsErrors($sTableName, $aColumnDefinitions, $bStrict = true)
+		public function getColumnsErrors(string $sTableName, array $aColumnDefinitions, bool $bStrict = true)
 		{
 			$aColumnsWithErrors = [];
 			$aCompare = clsDatabase::getColumnDefinitions($sTableName, true);
@@ -538,7 +538,7 @@
 		}
 
 		// Returns the list of fieldnames within a table.
-		public function getColumns($sTable, $bSort = true, $bReload = false)
+		public function getColumns(string $sTable, bool $bSort = true, bool $bReload = false)
 		{
 			if(!$this->isConnected())
 			{
@@ -573,7 +573,7 @@
 
 		// Returns the number of records found after running a SQL-statement.
 		// No results will return 0.
-		public function getCount($sQuery, $bIgnoreError = true)
+		public function getCount(string $sQuery, bool $bIgnoreError = true)
 		{
 			$aResults = $this->getRecords($sQuery, $bIgnoreError, false);
 			return sizeof($aResults);
@@ -598,7 +598,7 @@
 			return $this->getInsertId();
 		}
 
-		public function getIndentOptions($sQuery, $sLabelColumn, $sValueColumn = 'record_id', $iParentId = 0, $iLayer = 0, $sPrefix = '')
+		public function getIndentOptions(string $sQuery, string $sLabelColumn, string $sValueColumn = 'record_id', int $iParentId = 0, int $iLayer = 0, string $sPrefix = '')
 		{
 			return $this->getTreeOptions($sQuery, $sLabelColumn, $sValueColumn, $iParentId, $iLayer, $sPrefix);
 		}
@@ -609,7 +609,7 @@
 			return $this->oDatabase->insert_id;
 		}
 
-		public function getKeyRecords($sQuery, $sKeyColumn = 'record_id')
+		public function getKeyRecords(string $sQuery, string|false|null $sKeyColumn = 'record_id')
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -645,7 +645,7 @@
 			return [];
 		}
 
-		public function getKeyValues($sQuery, $sKeyColumn = false, $sValueColumn = false)
+		public function getKeyValues(string $sQuery, string|false $sKeyColumn = false, string|false $sValueColumn = false)
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -704,7 +704,7 @@
 			return $this->aSettings['name'];
 		}
 
-		public function getNextId($sTable, $sColumn = 'record_id', $sPrefix = '', $iLength = 20, $iOffset = 1)
+		public function getNextId(string $sTable, string $sColumn = 'record_id', string $sPrefix = '', int $iLength = 20, int $iOffset = 1)
 		{
 			if(clsString::getOffset($sPrefix, '{') !== false)
 			{
@@ -725,18 +725,18 @@
 			}
 		}
 
-		public function getNextRecordId($sQuery, $iRecordId, $bLoop = false)
+		public function getNextRecordId(string $sQuery, int $iRecordId, bool $bLoop = false)
 		{
 			$a = $this->getPrevNextRecordId($sQuery, $iRecordId, $bLoop);
 			return $a[1];
 		}
 
-		public function getResource($sQuery, $sClassName)
+		public function getResource(string $sQuery, string $sClassName)
 		{
 			return static::getObject($sQuery, $sClassName);
 		}
 
-		public function getObject($sQuery, $sClassName)
+		public function getObject(string $sQuery, string $sClassName)
 		{
 			$oObject = null;
 
@@ -755,12 +755,12 @@
 			return $oObject;
 		}
 
-		public function getResources($sQuery, $sClassName, $sSortFunction = null)
+		public function getResources(string $sQuery, string $sClassName, ?string $sSortFunction = null)
 		{
 			return static::getObjects($sQuery, $sClassName, $sSortFunction = null);
 		}
 
-		public function getObjects($sQuery, $sClassName, $sSortFunction = null)
+		public function getObjects(string $sQuery, string $sClassName, callable|string|null $sSortFunction = null)
 		{
 			$aObjects = [];
 
@@ -787,12 +787,12 @@
 			return $aObjects;
 		}
 
-		public function getKeyResources($sQuery, $sClassName, $sKeyColumn = 'record_id')
+		public function getKeyResources(string $sQuery, string $sClassName, string $sKeyColumn = 'record_id')
 		{
 			return static::getKeyObjects($sQuery, $sClassName, $sKeyColumn);
 		}
 
-		public function getKeyObjects($sQuery, $sClassName, $sKeyColumn = 'record_id')
+		public function getKeyObjects(string $sQuery, string $sClassName, string $sKeyColumn = 'record_id')
 		{
 			$aObjects = [];
 
@@ -819,7 +819,7 @@
 			return $aObjects;
 		}
 
-		public function getParentId($sQuery, $iRecordId)
+		public function getParentId(string $sQuery, array|int $iRecordId)
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -848,7 +848,7 @@
 			return (empty($this->aSettings['prefix']) ? '' : $this->aSettings['prefix']);
 		}
 
-		public function getPrevNextRecordId($sQuery, $iRecordId, $bLoop = false)
+		public function getPrevNextRecordId(array|string $sQuery, int $iRecordId, bool $bLoop = false)
 		{
 			if(is_array($sQuery))
 			{
@@ -915,13 +915,13 @@
 			return [$iPrevId, $iNextId];
 		}
 
-		public function getPrevRecordId($sQuery, $iRecordId, $bLoop = false)
+		public function getPrevRecordId(string $sQuery, int $iRecordId, bool $bLoop = false)
 		{
 			$a = $this->getPrevNextRecordId($sQuery, $iRecordId, $bLoop);
 			return $a[0];
 		}
 
-		public function getQueryCopy($sTable, $aRecord, $aCustomColumns = [], $aIgnoreColums = [], $bIgnoreRecordColumns = false, $bIgnoreHiddenColumns = false)
+		public function getQueryCopy(string $sTable, array $aRecord, array $aCustomColumns = [], array $aIgnoreColums = [], bool $bIgnoreRecordColumns = false, bool $bIgnoreHiddenColumns = false)
 		{
 			$aQueryValues = [];
 
@@ -976,7 +976,7 @@
 		}
 
 		// Find value in CSV field
-		public function getQueryForCsv($sColumn = '', $xValue = [], $bAllowEmpty = false)
+		public function getQueryForCsv(string $sColumn = '', $xValue = [], bool $bAllowEmpty = false)
 		{
 			$sQuery = '';
 
@@ -1007,7 +1007,7 @@
 			return $sQuery;
 		}
 
-		public function getQueryForSearch($aColumns = [], $aValues = [], $bAddCsvQuotes = false, $bLowerCase = false)
+		public function getQueryForSearch(mixed $aColumns = [], mixed $aValues = [], bool $bAddCsvQuotes = false, bool $bLowerCase = false)
 		{
 			if(((is_array($aColumns) && sizeof($aColumns)) || (!is_array($aColumns) && clsString::getLength($aColumns))) && ((is_array($aValues) && sizeof($aValues)) || (!is_array($aValues) && clsString::getLength($aValues))))
 			{
@@ -1126,7 +1126,7 @@
 			return $sQuery;
 		}
 
-		public function getQueryIn($aValues, $sColumn = false, $bEscapeSql = true, $bEscapeInt = false)
+		public function getQueryIn(array $aValues, string|false $sColumn = false, bool $bEscapeSql = true, bool $bEscapeInt = false)
 		{
 			$sQuery = "";
 
@@ -1176,7 +1176,7 @@
 			return "(" . ($sQuery ?: $sDefault) . ")";
 		}
 
-		public function getQueryInCsv($aValues, $sColumn = false, $bEscapeSql = true, $bEscapeInt = false)
+		public function getQueryInCsv(mixed $aValues, string|false $sColumn = false, bool $bEscapeSql = true, bool $bEscapeInt = false)
 		{
 			if(!is_array($aValues))
 			{
@@ -1201,7 +1201,7 @@
 			return static::getQueryForCsv($sColumn, $aValues, false);
 		}
 
-		public function getQueryValue($xValue, $bEmptyToNull = true)
+		public function getQueryValue($xValue, bool $bEmptyToNull = true)
 		{
 			if(is_numeric($xValue))
 			{
@@ -1256,7 +1256,7 @@
 			return $sQueryValue;
 		}
 
-		public function getQueryValues($aArray, $bEmptyToNull = true)
+		public function getQueryValues(array $aArray, bool $bEmptyToNull = true)
 		{
 			$sQueryValues = "";
 
@@ -1270,7 +1270,7 @@
 
 		// Returns upto 1 record after running a SQL-statement.
 		// No results will return FALSE.
-		public function getRecord($sQuery, $bIgnoreError = false)
+		public function getRecord(string $sQuery, bool $bIgnoreError = false)
 		{
 			$aResults = $this->getRecords($sQuery, $bIgnoreError, false);
 
@@ -1284,7 +1284,7 @@
 
 		// Get first matching record from a recordset
 		// method: 0=IS|1=HAS|2=START|3=END
-		public function getRecordByColumn($sQuery, $sColumn, $xValue, $iOffset = 0, $bCaseSensitive = false, $sMethod = 'equal')
+		public function getRecordByColumn(string $sQuery, string $sColumn, $xValue, int $iOffset = 0, bool $bCaseSensitive = false, callable|string $sMethod = 'equal')
 		{
 			$aRecords = $this->getRecords($sQuery, true, false);
 			$aResult = false;
@@ -1344,7 +1344,7 @@
 			return $aResult;
 		}
 
-		public function getRecordById($sQuery, $iRecordId)
+		public function getRecordById(string $sQuery, int $iRecordId)
 		{
 			$aRecords = $this->getRecords($sQuery, true, false);
 
@@ -1362,7 +1362,7 @@
 			return false;
 		}
 
-		public function getRecordByKey($sQuery, $sRecordKey, $bCaseSensitive = false)
+		public function getRecordByKey(string $sQuery, string $sRecordKey, bool $bCaseSensitive = false)
 		{
 			$aRecords = $this->getRecords($sQuery, true, false);
 
@@ -1381,7 +1381,7 @@
 		}
 
 		// Get first index of a matching record from a recordset
-		public function getRecordIndexByColumn($sQuery, $sColumn, $sValue, $iOffset = 0)
+		public function getRecordIndexByColumn(string $sQuery, string $sColumn, string $sValue, int $iOffset = 0)
 		{
 			$aRecords = $this->getRecords($sQuery, true, false);
 			$aResult = false;
@@ -1399,7 +1399,7 @@
 		}
 
 		// Returns all records as a 2D array after running a SQL-statement.
-		public function getRecords($sQuery, $bIgnoreError = false, $bAddHeader = false, $sIndexColumn = false)
+		public function getRecords(mixed $sQuery, bool $bIgnoreError = false, bool $bAddHeader = false, string|false $sIndexColumn = false)
 		{
 			if(!is_string($sQuery))
 			{
@@ -1488,7 +1488,7 @@
 
 		// Get first matching record from a recordset
 		// method: 0=IS|1=HAS|2=START|3=END
-		public function getRecordsByColumn($sQuery, $sColumn, $xValue, $iOffset = 0, $bCaseSensitive = false, $sMethod = 'equal')
+		public function getRecordsByColumn(string $sQuery, string $sColumn, $xValue, int $iOffset = 0, bool $bCaseSensitive = false, callable|string $sMethod = 'equal')
 		{
 			$aRecords = $this->getRecords($sQuery, true, false);
 			$aResults = [];
@@ -1543,7 +1543,7 @@
 			return $aResults;
 		}
 
-		public function getRecordsById($sQuery, $aRecordIds)
+		public function getRecordsById(string $sQuery, mixed $aRecordIds)
 		{
 			if(!is_array($aRecordIds))
 			{
@@ -1573,7 +1573,7 @@
 			return $aResults;
 		}
 
-		public function getRecordsByKey($sQuery, $aRecordKeys, $bCaseSensitive = false)
+		public function getRecordsByKey(string $sQuery, mixed $aRecordKeys, bool $bCaseSensitive = false)
 		{
 			if(!is_array($aRecordKeys))
 			{
@@ -1603,13 +1603,13 @@
 			return $aResults;
 		}
 
-		public function getResult($sQuery, $bIgnoreError = false)
+		public function getResult(string $sQuery, bool $bIgnoreError = false)
 		{
 			return $this->getResults($sQuery, $bIgnoreError);
 		}
 
 		// Returns all records as a 2D array after running a SQL-statement.
-		public function getResults($sQuery, $bIgnoreError = false)
+		public function getResults(mixed $sQuery, bool $bIgnoreError = false)
 		{
 			if(!is_string($sQuery))
 			{
@@ -1640,7 +1640,7 @@
 			return null;
 		}
 
-		public function getSelectOptions($sQuery, $sLabelColumn, $sValueColumn = 'record_id', $sEmptyLabel = false)
+		public function getSelectOptions(array|string $sQuery, string $sLabelColumn, string $sValueColumn = 'record_id', string|false $sEmptyLabel = false)
 		{
 			$aRecords = $this->getRecords($sQuery);
 			$aSelectOptions = [];
@@ -1661,7 +1661,7 @@
 			return $aSelectOptions;
 		}
 
-		public static function getStatusOptions($aStatusses = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], $bRequired = true, $bBackgroundColors = false)
+		public static function getStatusOptions(array $aStatusses = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], bool $bRequired = true, bool $bBackgroundColors = false)
 		{
 			$aOptions = [];
 
@@ -1681,7 +1681,7 @@
 			return $aOptions;
 		}
 
-		public function getTableCreate($sTableName)
+		public function getTableCreate(string $sTableName)
 		{
 			$sql = "SHOW CREATE TABLE `" . clsDatabase::escapeName($sTableName) . "`";
 			if($sQuery = clsDatabase::getValue($sql, 'Create Table'))
@@ -1708,7 +1708,7 @@
 		// Returns the list of tables within the current database.
 		// $bPrefix comments:	Doesn't properly work when there are prefixes like: #gmu_ & #gmu_test and you only want #gmu_
 		// 						Also do we want to replace the prefix with '#'?
-		public function getTables($bSort = true, $bReload = false, $bPrefix = true)
+		public function getTables(bool $bSort = true, bool $bReload = false, bool $bPrefix = true)
 		{
 			if(!$this->isConnected())
 			{
@@ -1762,7 +1762,7 @@
 			return $this->aTables;
 		}
 
-		public function getTreeOptions($sQuery, $sLabelColumn, $sValueColumn = 'record_id', $iParentId = 0, $iLayer = 0, $sPrefix = '----')
+		public function getTreeOptions(string $sQuery, string $sLabelColumn, string $sValueColumn = 'record_id', int $iParentId = 0, int $iLayer = 0, string $sPrefix = '----')
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -1774,7 +1774,7 @@
 			return [];
 		}
 
-		protected function _getTreeOptions(&$aRecords, $sLabelColumn, $sValueColumn, $iParentId = 0, $iLayer = 0, $sPrefix = '')
+		protected function _getTreeOptions(array &$aRecords, string $sLabelColumn, string $sValueColumn, int $iParentId = 0, int $iLayer = 0, string $sPrefix = '')
 		{
 			$aTreeOptions = [];
 
@@ -1792,7 +1792,7 @@
 			return $aTreeOptions;
 		}
 
-		public function getUniqueValues($sQuery, $sColumn = false, $bSortByValue = false, $bRemoveEmpty = false)
+		public function getUniqueValues(string $sQuery, string|false $sColumn = false, bool $bSortByValue = false, bool $bRemoveEmpty = false)
 		{
 			$aValues = $this->getValues($sQuery, $sColumn, false);
 			$aValues = array_unique($aValues);
@@ -1811,7 +1811,7 @@
 			return $aValues;
 		}
 
-		public function getValue($sQuery, $sColumn = false, $bIgnoreError = false)
+		public function getValue(string $sQuery, string|bool $sColumn = false, bool $bIgnoreError = false)
 		{
 			if($sColumn === true)
 			{
@@ -1839,7 +1839,7 @@
 		}
 
 		// Get first matching record from a recordset
-		public function getValueByColumn($sQuery, $sColumn, $xValue, $sReturnColumn = 'record_id', $iOffset = 0, $bCaseSensitive = false, $sMethod = 'equal')
+		public function getValueByColumn(string $sQuery, string $sColumn, $xValue, string $sReturnColumn = 'record_id', int $iOffset = 0, bool $bCaseSensitive = false, string $sMethod = 'equal')
 		{
 			$aRecord = $this->getRecordByColumn($sQuery, $sColumn, $xValue, $iOffset, $bCaseSensitive, $sMethod);
 
@@ -1851,7 +1851,7 @@
 			return false;
 		}
 
-		public function getValues($sQuery, $sColumn = false, $bIgnoreError = false)
+		public function getValues(string $sQuery, string|bool $sColumn = false, bool $bIgnoreError = false)
 		{
 			if($sColumn === true)
 			{
@@ -1890,7 +1890,7 @@
 
 		// Get all matching records from a recordset
 		// method: 0=IS|1=HAS|2=START|3=END
-		public function getValuesByColumn($sQuery, $sColumn, $xValue = 0, $sReturnColumn = 'record_id', $iOffset = 0, $bCaseSensitive = false, $sMethod = 'equal')
+		public function getValuesByColumn(string $sQuery, string $sColumn, $xValue = 0, string $sReturnColumn = 'record_id', int $iOffset = 0, bool $bCaseSensitive = false, string $sMethod = 'equal')
 		{
 			$aRecords = $this->getRecordsByColumn($sQuery, $sColumn, $xValue, $iOffset, $bCaseSensitive, $sMethod);
 
@@ -1907,7 +1907,7 @@
 			return $aValues;
 		}
 
-		public function hasChildren($sQuery, $iRecordId)
+		public function hasChildren(string $sQuery, array|int $iRecordId)
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -1930,7 +1930,7 @@
 			return false;
 		}
 
-		public function hasParent($sQuery, $iRecordId)
+		public function hasParent(string $sQuery, array|int $iRecordId)
 		{
 			$aRecords = $this->getRecords($sQuery);
 
@@ -1953,7 +1953,7 @@
 			return false;
 		}
 
-		public function insert($sQuery, $bIgnoreError = false)
+		public function insert(string $sQuery, bool $bIgnoreError = false)
 		{
 			if($this->execute($sQuery, $bIgnoreError))
 			{
@@ -1965,14 +1965,14 @@
 
 		// Returns true if a column exists, false otherwise.
 		// Note: Columnnames are CASE SENSITIVE in MySQL!!
-		public function isColumn($sTable, $sColumn, $bReload = false)
+		public function isColumn(array|string $sTable, string $sColumn, bool $bReload = false)
 		{
 			// Get all columns withing table
 			$aColumns = $this->getColumns($sTable, true, $bReload);
 			return in_array($sColumn, $aColumns);
 		}
 
-		public function isConnected($bAutoConnect = true)
+		public function isConnected(bool $bAutoConnect = true)
 		{
 			if($bAutoConnect && empty($this->oDatabase))
 			{
@@ -1983,7 +1983,7 @@
 		}
 
 		// Returns TRUE when record found, FALSE otherwise
-		public function isRecord($sQuery, $bIgnoreError = true)
+		public function isRecord(string $sQuery, bool $bIgnoreError = true)
 		{
 			$aResults = $this->getRecords($sQuery, $bIgnoreError, false);
 
@@ -1996,7 +1996,7 @@
 		}
 
 		// See if $record is equal to $compare
-		public function isRecordEqual($aRecord, $aCompare, $aValidateColumns = null, $aIgnoreColumns = null, $bIgnoreRecordColumns = true)
+		public function isRecordEqual(array $aRecord, array $aCompare, ?array $aValidateColumns = null, ?array $aIgnoreColumns = null, bool $bIgnoreRecordColumns = true)
 		{
 			foreach($aCompare as $k => $v)
 			{
@@ -2037,7 +2037,7 @@
 
 		// Returns true if table exists, false otherwise.
 		// Note: Tablenames are CASE SENSITIVE in MySQL!!
-		public function isTable($sTable)
+		public function isTable(string $sTable)
 		{
 			if(!$this->isConnected())
 			{
@@ -2059,7 +2059,7 @@
 
 		// Returns true if a column contains a translation (columname ends with _xx-xx), false otherwise.
 		// Note: Column names are CASE SENSITIVE in MySQL!!
-		public function isTranslation($sColumn)
+		public function isTranslation(string $sColumn)
 		{
 			$sColumn = substr($sColumn, -6, 6);
 
@@ -2076,7 +2076,7 @@
 			$this->getTables(true, true);
 		}
 
-		public function removeDuplicateRecords($aRecords, $aColumns = false)
+		public function removeDuplicateRecords(array $aRecords, array|false $aColumns = false)
 		{
 			$aResults = [];
 
@@ -2125,7 +2125,7 @@
 			return $aResults;
 		}
 
-		public function _reportError($sQuery)
+		public function _reportError(string $sQuery)
 		{
 			$sReport = '
 <h1>Error in query:</h1>
@@ -2167,13 +2167,13 @@
 			}
 		}
 
-		public function setPrefix($sTablePrefix)
+		public function setPrefix(string $sTablePrefix)
 		{
 			$this->aSettings['prefix'] = $sTablePrefix;
 		}
 
 		// Replace tablenames with # for the given prefix
-		public function _setPrefix($sQuery)
+		public function _setPrefix(string $sQuery)
 		{
 			if(!$this->isConnected())
 			{
@@ -2188,7 +2188,7 @@
 			return $sQuery;
 		}
 
-		public function toCsv($aValues)
+		public function toCsv(mixed $aValues)
 		{
 			if(is_array($aValues) && sizeof($aValues))
 			{
@@ -2199,7 +2199,7 @@
 		}
 
 		// Build a JSON-string from an array
-		public function toJson($aValues)
+		public function toJson(mixed $aValues)
 		{
 			if(is_array($aValues) && sizeof($aValues))
 			{
@@ -2210,12 +2210,12 @@
 		}
 
 		// Build a JSONCSV-string from an array
-		public function toJsonCsv($aArray, $bStrict = true)
+		public function toJsonCsv(array $aArray, bool $bStrict = true)
 		{
 			return clsArray::toJsonCsv($aArray, $bStrict);
 		}
 
-		public function update($sQuery, $bIgnoreError = false)
+		public function update(string $sQuery, bool $bIgnoreError = false)
 		{
 			if($this->execute($sQuery, $bIgnoreError))
 			{

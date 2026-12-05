@@ -28,7 +28,7 @@
 		}
 
 		// Validate a plain password against the stored hash without logging in.
-		public static function checkPassword($oResource, $sPassword)
+		public static function checkPassword(object $oResource, string $sPassword)
 		{
 			if($oResource && $sPassword)
 			{
@@ -39,7 +39,7 @@
 		}
 
 		// Has the user configured MFA?
-		public static function hasSecret($oResource)
+		public static function hasSecret(object $oResource)
 		{
 			return ($oResource && !empty($oResource->s('mfa_secret')));
 		}
@@ -52,7 +52,7 @@
 		}
 
 		// Decrypt and return the user's Base32 secret (null when missing/corrupt).
-		public static function getSecret($oResource)
+		public static function getSecret(object $oResource)
 		{
 			if($oResource && ($sEncrypted = $oResource->s('mfa_secret')))
 			{
@@ -68,7 +68,7 @@
 		}
 
 		// Encrypt and store a Base32 secret on the user record.
-		public static function saveSecret($oResource, $sSecret)
+		public static function saveSecret(object $oResource, string $sSecret)
 		{
 			if($oResource && $sSecret)
 			{
@@ -83,7 +83,7 @@
 		}
 
 		// Remove the user's MFA configuration.
-		public static function clearSecret($oResource)
+		public static function clearSecret(object $oResource)
 		{
 			if($oResource)
 			{
@@ -95,7 +95,7 @@
 		}
 
 		// Verify a user-provided code against the stored secret.
-		public static function verify($oResource, $sCode)
+		public static function verify(object $oResource, string $sCode)
 		{
 			if($sSecret = static::getSecret($oResource))
 			{
@@ -106,7 +106,7 @@
 		}
 
 		// HTML block: enter the authenticator code (mandatory step, not yet logged in).
-		public static function getCodeFormPage($sWarning = '')
+		public static function getCodeFormPage(string $sWarning = '')
 		{
 			$sButtons = '<button class="web-button background-theme" type="submit">' . h('Verify') . '</button>';
 			$sButtons .= '<button class="web-button" onclick="window.location.href=\'' . clsString::escapeJavascript(SELF_URL) . '\'; return false;" type="button">' . h('Cancel') . '</button>';
@@ -144,7 +144,7 @@
 
 		// HTML block: optional MFA setup (QR + manual key + verify), with a skip button.
 		// "Skip" submits the same form with a skip flag; both paths complete the login.
-		public static function getSetupFormPage($oResource, $sSecret, $sWarning = '')
+		public static function getSetupFormPage(object $oResource, string $sSecret, string $sWarning = '')
 		{
 			$sQrDataUrl = clsAuthenticator::getQrCodeDataUrl($sSecret, $oResource->s('email'), static::getIssuer());
 

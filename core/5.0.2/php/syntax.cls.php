@@ -2,7 +2,7 @@
 
 	class clsSyntax
 	{
-		public static function getRegex($sType)
+		public static function getRegex(?string $sType)
 		{
 			$aPostalCodes = ['EU' => '([0-9]{4,})', 'NL' => '([0-9]{4,4}[ ]?[a-zA-Z]{2,2})', 'UK' => '([a-zA-Z][a-zA-Z0-9 ]{4,12})'];
 			$aDocumentExtensions = explode('|', FILE_EXTENSIONS_DOCUMENT);
@@ -104,7 +104,7 @@
 			return null;
 		}
 
-		public static function hasChars($sValue, $aChars = [])
+		public static function hasChars(string $sValue, mixed $aChars = [])
 		{
 			if(!is_array($aChars))
 			{
@@ -123,7 +123,7 @@
 		}
 
 		// 0123, 0123.4567
-		public static function hasLeadingZero($sValue)
+		public static function hasLeadingZero(mixed $sValue)
 		{
 			if(is_string($sValue) && (strlen($sValue) > 1) && (substr($sValue, 0, 1) === '0') && clsSyntax::isInt(substr($sValue, 1, 1)))
 			{
@@ -133,17 +133,17 @@
 			return false;
 		}
 
-		public static function hasPipes($sValue)
+		public static function hasPipes(string $sValue)
 		{
 			return self::hasChars($sValue, array('|'));
 		}
 
-		public static function hasQuotes($sValue, $aQuotes = array('"', '\'', '`'))
+		public static function hasQuotes(string $sValue, array $aQuotes = array('"', '\'', '`'))
 		{
 			return self::hasChars($sValue, $aQuotes);
 		}
 
-		public static function hasSlashes($sValue, $aSlashes = array('/', '\\'))
+		public static function hasSlashes(string $sValue, array $aSlashes = array('/', '\\'))
 		{
 			return self::hasChars($sValue, $aSlashes);
 		}
@@ -409,7 +409,7 @@
 			return false;
 		}
 
-		public static function isDecimal($xValue, $bStrict = false)
+		public static function isDecimal($xValue, bool $bStrict = false)
 		{
 			return self::isFloat($xValue, $bStrict);
 		}
@@ -447,7 +447,7 @@
 		}
 
 		// Is variable NULL, '', FALSE or an empty array
-		public static function isEmpty($xValue, $bTreatFalseAsEmpty = false, $bTreatEmptyArrayAsEmpty = true)
+		public static function isEmpty($xValue, bool $bTreatFalseAsEmpty = false, bool $bTreatEmptyArrayAsEmpty = true)
 		{
 			if(is_null($xValue))
 			{
@@ -487,7 +487,7 @@
 		}
 
 		// Validate false
-		public static function isFalse($xValue, $bStrict = false)
+		public static function isFalse($xValue, bool $bStrict = false)
 		{
 			if($bStrict)
 			{
@@ -498,7 +498,7 @@
 		}
 
 		// Is string a valid file name (valid file extention)
-		public static function isFile($xValue, $aExtentions = false, $bPathValidation = false)
+		public static function isFile($xValue, array|false $aExtentions = false, bool $bPathValidation = false)
 		{
 			if($aExtentions === false)
 			{
@@ -554,7 +554,7 @@
 		// Validate float
 		// When strict=false, a COMMA and DECIMAL-POINT are allowed as decimal-seperator
 		// When strict=true, only DECIMAL-POINT is allowed as decimal-seperator
-		public static function isFloat($xValue, $bStrict = false)
+		public static function isFloat($xValue, bool $bStrict = false)
 		{
 			if((is_string($xValue) || is_numeric($xValue)) && (strcmp($xValue, '') !== 0))
 			{
@@ -645,7 +645,7 @@
 			return is_string($xValue);
 		}
 
-		public static function isIban($sValue)
+		public static function isIban(string $sValue)
 		{
 			if(clsString::getLength($sValue) > 10)
 			{
@@ -860,7 +860,7 @@
 		}
 
 		// Validate ISO-8859-??
-		public static function isLatin($xValue, $bStrict = false)
+		public static function isLatin($xValue, bool $bStrict = false)
 		{
 			if(is_string($xValue))
 			{
@@ -912,7 +912,7 @@
 		}
 
 		// Validate password
-		public static function isPassword($xValue, $bStrict = false)
+		public static function isPassword($xValue, string|int|float|bool $bStrict = false)
 		{
 			if($bStrict)
 			{
@@ -939,7 +939,7 @@
 			return false;
 		}
 
-		public static function isPercentage($sValue)
+		public static function isPercentage(string $sValue)
 		{
 			$sFirstPart = clsString::getSubstring($sValue, 0, -1);
 			$sLastPart = clsString::getSubstring($sValue, -1, 1);
@@ -953,7 +953,7 @@
 		}
 
 		// Validate telephonenumber
-		public static function isPhone($xValue, $iMinDigits = 10)
+		public static function isPhone($xValue, int $iMinDigits = 10)
 		{
 			if((is_string($xValue) || is_numeric($xValue)) && (strcmp($xValue, '') !== 0))
 			{
@@ -988,7 +988,7 @@
 			return false;
 		}
 
-		public static function isPhp($xValue, $bStrict = false)
+		public static function isPhp($xValue, bool $bStrict = false)
 		{
 			if(!$bStrict)
 			{
@@ -1010,7 +1010,7 @@
 		}
 
 		// Validate postalcode
-		public static function isPostalCode($sPostalCode, $sCountryCode = false)
+		public static function isPostalCode(?string $sPostalCode, string|false $sCountryCode = false)
 		{
 			$aChecks = array(
 				'BE' => '/^([Bb][\-])?[0-9]{4,4}$/',
@@ -1043,7 +1043,7 @@
 			return false;
 		}
 
-		public static function isPixels($sValue)
+		public static function isPixels(string $sValue)
 		{
 			$sFirstPart = clsString::getSubstring($sValue, 0, -2);
 			$sLastPart = clsString::getSubstring($sValue, -2, 2);
@@ -1056,7 +1056,7 @@
 			return false;
 		}
 
-		public static function isQuoted($sValue, $aQuotes = array('"', '\'', '`'))
+		public static function isQuoted(string $sValue, array $aQuotes = array('"', '\'', '`'))
 		{
 			$sFirstChar = clsString::getSubstring($sValue, 0, 1);
 			$sLastChar = clsString::getSubstring($sValue, -1, 1);
@@ -1069,7 +1069,7 @@
 			return false;
 		}
 
-		public static function isRatio($sValue)
+		public static function isRatio(mixed $sValue)
 		{
 			if(!empty($sValue) && is_string($sValue))
 			{
@@ -1109,13 +1109,13 @@
 		}
 
 		// Validate CSS size
-		public static function isSize($xValue, $bFloat = true)
+		public static function isSize($xValue, bool $bFloat = true)
 		{
 			return (self::isPixels($xValue) || self::isPercentage($xValue) || clsString::startsWith($xValue, 'calc(') || clsString::isEqual($xValue, 'auto') || ($bFloat && self::isFloat($xValue)));
 		}
 
 		// Validate slug
-		public static function isSlug($xValue, $bStrict = true)
+		public static function isSlug($xValue, bool $bStrict = true)
 		{
 			if((is_string($xValue) || is_numeric($xValue)) && (strcmp($xValue, '') !== 0))
 			{
@@ -1189,7 +1189,7 @@
 		}
 
 		// Validate timestamp (Max. 2038-01-19, 04:14:07)
-		public static function isTimestamp($xValue, $bStrict = true)
+		public static function isTimestamp($xValue, bool $bStrict = true)
 		{
 			if(!empty($xValue))
 			{
@@ -1213,7 +1213,7 @@
 			return false;
 		}
 
-		public static function isTranslation($sColumnName)
+		public static function isTranslation(mixed $sColumnName)
 		{
 			if(is_string($sColumnName) && (clsString::getLength($sColumnName) > 6))
 			{
@@ -1230,7 +1230,7 @@
 
 
 		// Validate TRUE
-		public static function isTrue($xValue, $bStrict = false)
+		public static function isTrue($xValue, bool $bStrict = false)
 		{
 			if($bStrict)
 			{
@@ -1263,7 +1263,7 @@
 		}
 
 		// Validate UTF-8
-		public static function isUnicode($xValue, $bStrict = false)
+		public static function isUnicode($xValue, bool $bStrict = false)
 		{
 			if(is_string($xValue))
 			{
@@ -1305,7 +1305,7 @@
 		}
 
 		// Validate URL
-		public static function isUrl($xValue, $bStrict = false)
+		public static function isUrl($xValue, bool $bStrict = false)
 		{
 			if(is_string($xValue) && (strcmp($xValue, '') !== 0))
 			{
@@ -1357,7 +1357,7 @@
 		}
 
 		// Validate string length
-		public static function isTextLength($xValue, $iMinLength = false, $iMaxLength = false)
+		public static function isTextLength($xValue, int|false $iMinLength = false, int|false $iMaxLength = false)
 		{
 			if($iMinLength === false)
 			{
@@ -1382,22 +1382,22 @@
 			return false;
 		}
 
-		public static function isAlpha($sString)
+		public static function isAlpha(string $sString)
 		{
 			return (preg_match('/^[a-zA-Z]+$/', $sString) == true);
 		}
 
-		public static function isAlphaNum($sString)
+		public static function isAlphaNum(string $sString)
 		{
 			return (preg_match('/^[a-zA-Z0-9]+$/', $sString) == true);
 		}
 
-		public static function isNum($sString)
+		public static function isNum(string $sString)
 		{
 			return (preg_match('/^[0-9]+$/', $sString) == true);
 		}
 
-		public static function isWord($sString, $aAdditionalChars = false)
+		public static function isWord(string $sString, array|string|false $aAdditionalChars = false)
 		{
 			$sRegex = '';
 

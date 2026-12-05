@@ -23,7 +23,7 @@
 			}
 		}
 
-		public static function getHtml($sSourceText, $aParams = [])
+		public static function getHtml(string $sSourceText, array|string $aParams = [])
 		{
 			$sql = "SELECT `target_text` FROM `#_translations` WHERE (`target_language` = '" . clsString::escapeSql(self::$sTargetLanguage) . "') AND (`source_language` = '" . clsString::escapeSql(self::$sSourceLanguage) . "') AND (`source_text` = '" . clsString::escapeSql($sSourceText) . "') LIMIT 1;";
 			$sText = clsDatabase::getValue($sql);
@@ -37,7 +37,7 @@
 			}
 		}
 
-		public static function setSourceLanguage($sSourceLanguage)
+		public static function setSourceLanguage(string $sSourceLanguage)
 		{
 			if(!in_array($sSourceLanguage, self::$aSourceLanguages))
 			{
@@ -47,7 +47,7 @@
 			self::$sSourceLanguage = $sSourceLanguage;
 		}
 
-		public static function setTargetLanguage($sTargetLanguage)
+		public static function setTargetLanguage(string $sTargetLanguage)
 		{
 			if(!in_array($sTargetLanguage, self::$aTargetLanguages))
 			{
@@ -57,7 +57,7 @@
 			self::$sTargetLanguage = $sTargetLanguage;
 		}
 
-		public static function getText($sSourceText, $aParams = [])
+		public static function getText(array|string $sSourceText, array|string $aParams = [])
 		{
 			if(empty(self::$sSourceLanguage))
 			{

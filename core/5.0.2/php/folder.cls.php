@@ -2,7 +2,7 @@
 
 	class clsFolder
 	{
-		public static function addSlash($sPath)
+		public static function addSlash(string $sPath)
 		{
 			if(!in_array(substr($sPath, -1, 1), ['\\', '/', '']))
 			{
@@ -13,7 +13,7 @@
 		}
 
 		// Remove files in a folder that are older then the specified date/time
-		public static function clean($sFolderPath, $iTimestamp = false, $bRemoveHiddenFiles = true)
+		public static function clean(string $sFolderPath, int|false $iTimestamp = false, bool $bRemoveHiddenFiles = true)
 		{
 			$aFiles = self::getFiles($sFolderPath);
 
@@ -41,7 +41,7 @@
 		}
 
 		// Create given folder-path
-		public static function create($sName, $sRootFolder = '')
+		public static function create(string $sName, string $sRootFolder = '')
 		{
 			if((strcmp($sRootFolder, '') === 0))
 			{
@@ -93,7 +93,7 @@
 			return true;
 		}
 
-		public static function createGithubFolder($sFolderPath, $bIgnoreSubfolders = false)
+		public static function createGithubFolder(string $sFolderPath, bool $bIgnoreSubfolders = false)
 		{
 			self::create($sFolderPath);
 			$sGitFile = $sFolderPath . '/.gitignore';
@@ -111,7 +111,7 @@
 		}
 
 		// Duplicate an entire folder
-		public static function copy($sSourceFolder, $sDestinationFolder, $sRootFolder = '')
+		public static function copy(string $sSourceFolder, string $sDestinationFolder, string $sRootFolder = '')
 		{
 			@set_time_limit(600);
 
@@ -143,7 +143,7 @@
 		}
 
 		// Remove folder and all its inner folders/files
-		public static function delete($sFolderPath, $bDeleteSelf = true)
+		public static function delete(string $sFolderPath, bool $bDeleteSelf = true)
 		{
 			if(is_dir($sFolderPath))
 			{
@@ -169,13 +169,13 @@
 			return true;
 		}
 
-		public static function deleteSlash($sPath)
+		public static function deleteSlash(string $sPath)
 		{
 			return self::removeSlash($sPath);
 		}
 
 		// Translate relative path to absolute path (autodetect local/app/core/root)
-		public static function getAbsolutePath($sRelativePath, $bVerifyPath = false)
+		public static function getAbsolutePath(mixed $sRelativePath, bool $bVerifyPath = false)
 		{
 			$sAbsolutePath = false;
 
@@ -274,7 +274,7 @@
 		}
 
 		// Get file count
-		public static function getFileCount($sFolderPath, $bRecursive = false)
+		public static function getFileCount(string $sFolderPath, bool $bRecursive = false)
 		{
 			$iCount = 0;
 
@@ -299,7 +299,7 @@
 		}
 
 		// Retrieve the file list of a folder
-		public static function getFiles($sFolderPath, $aExtensions = false, $bRecursive = false, $bHiddenFiles = true, $sSort = 'strcasecmp', $bSortReverse = false)
+		public static function getFiles(string $sFolderPath, array|false $aExtensions = false, bool $bRecursive = false, bool $bHiddenFiles = true, string|false $sSort = 'strcasecmp', bool $bSortReverse = false)
 		{
 			$bTimestamp = (strcasecmp($sSort, 'filemtime') === 0);
 
@@ -412,7 +412,7 @@
 		}
 
 		// Retrieve the file list of a folder
-		public static function getFilesAndFolders($sFolderPath, $aExtensions = false, $bRecursive = false, $bHiddenFiles = true, $sSort = 'strcasecmp', $bSortReverse = false)
+		public static function getFilesAndFolders(string $sFolderPath, array|false $aExtensions = false, bool $bRecursive = false, bool $bHiddenFiles = true, string $sSort = 'strcasecmp', bool $bSortReverse = false)
 		{
 			$aFiles = self::getFiles($sFolderPath, $aExtensions, $bRecursive, $bHiddenFiles, $sSort, $bSortReverse);
 			$aFolders = self::getFolders($sFolderPath, $bHiddenFiles);
@@ -420,13 +420,13 @@
 			return [$aFiles, $aFolders];
 		}
 
-		public static function getFolder($sFolderPath)
+		public static function getFolder(string $sFolderPath)
 		{
 			return substr($sFolderPath, 0, strlen($sFolderPath) - strlen(self::getName($sFolderPath)) - 1);
 		}
 
 		// Get folder count
-		public static function getFolderCount($sFolderPath)
+		public static function getFolderCount(string $sFolderPath)
 		{
 			$iCount = 0;
 
@@ -439,7 +439,7 @@
 		}
 
 		// Retrieve the inner folder list of a folder.
-		public static function getFolders($sFolderPath, $bHiddenFiles = true)
+		public static function getFolders(string $sFolderPath, bool $bHiddenFiles = true)
 		{
 			$aFolders = [];
 
@@ -478,7 +478,7 @@
 			return $aFolders;
 		}
 
-		public static function getFolderOptions($sFolderPath, $aParams = [])
+		public static function getFolderOptions(string $sFolderPath, array $aParams = [])
 		{
 			$aOptions = [];
 
@@ -493,14 +493,14 @@
 			return clsArray::toOptions($aOptions, $aParams);
 		}
 
-		public static function getName($sFolderPath)
+		public static function getName(array|string $sFolderPath)
 		{
 			$a = explode('/', $sFolderPath);
 			return $a[sizeof($a) - 1];
 		}
 
 		// Translate absolute path to relative path (autodetect core/local)
-		public static function getRelativePath($sAbsolutePath, $bVerifyPath = false)
+		public static function getRelativePath(mixed $sAbsolutePath, bool $bVerifyPath = false)
 		{
 			$sRelativePath = false;
 
@@ -556,7 +556,7 @@
 		}
 
 		// Get folder size
-		public static function getSize($sFolderPath, $bRecursive = true)
+		public static function getSize(string $sFolderPath, bool $bRecursive = true)
 		{
 			$iBytes = 0;
 
@@ -586,7 +586,7 @@
 		}
 
 		// Include PHP files from folder
-		public static function includeFiles($sRelativePath, $bHiddenFiles = false)
+		public static function includeFiles(string $sRelativePath, bool $bHiddenFiles = false)
 		{
 			if(!defined('CORE_PATH') || !defined('LOCAL_PATH') || !defined('APPLICATION_PATH'))
 			{
@@ -635,7 +635,7 @@
 			}
 		}
 
-		public static function isHardware($sFolderPath, $sHardware = false, $bStrict = true)
+		public static function isHardware(string $sFolderPath, string|false $sHardware = false, bool $bStrict = true)
 		{
 			$aAllHardware = ['computer', 'phone', 'tablet'];
 
@@ -667,7 +667,7 @@
 			return true;
 		}
 
-		public static function isHidden($sFolderPath)
+		public static function isHidden(string $sFolderPath)
 		{
 			$sFolderName = self::getName($sFolderPath);
 			$sFirstChar = clsString::getSubstring($sFolderName, 0, 1);
@@ -676,18 +676,18 @@
 		}
 
 		// See if given folder-path exists on local server
-		public static function isReadable($sFolderPath)
+		public static function isReadable(string $sFolderPath)
 		{
 			return (is_dir($sFolderPath) ? true : false);
 		}
 
 		// See if given folder-path is a writable folder
-		public static function isWritable($sFolderPath)
+		public static function isWritable(string $sFolderPath)
 		{
 			return ((is_dir($sFolderPath) && is_writable($sFolderPath)) ? true : false);
 		}
 
-		public static function merge($sSourcePath, $sTargetPath, $aExtensions = false, $bRecursive = false, $bHiddenFiles = true)
+		public static function merge(string $sSourcePath, string $sTargetPath, array|false $aExtensions = false, bool $bRecursive = false, bool $bHiddenFiles = true)
 		{
 			if(is_dir($sSourcePath) && is_dir($sTargetPath))
 			{
@@ -727,7 +727,7 @@
 			}
 		}
 
-		public static function removeSlash($sPath)
+		public static function removeSlash(string $sPath)
 		{
 			if(in_array(substr($sPath, -1, 1), ['\\', '/']))
 			{
@@ -737,7 +737,7 @@
 			return $sPath;
 		}
 
-		public static function toZip($sSourcePath, $sDestinationPath, $sZipPath = '')
+		public static function toZip(string $sSourcePath, string $sDestinationPath, string $sZipPath = '')
 		{
 			$bOutput = false;
 
@@ -803,7 +803,7 @@
 			return true;
 		}
 
-		private static function __toZip($sSourcePath, &$oZipArchive, $iLength, $sZipPath = '')
+		private static function __toZip(string $sSourcePath, object &$oZipArchive, int $iLength, string $sZipPath = '')
 		{
 			$oHandle = opendir($sSourcePath);
 			$sZipPath = self::addSlash($sZipPath);

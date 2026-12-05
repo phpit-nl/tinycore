@@ -2,7 +2,7 @@
 
 	class clsCsv
 	{
-		public static function getColumnIndexByLabel(&$aCsvData, $sLabel)
+		public static function getColumnIndexByLabel(array &$aCsvData, mixed $sLabel)
 		{
 			if(!empty($aCsvData[0]) && is_array($aCsvData[0]))
 			{
@@ -31,7 +31,7 @@
 			return null;
 		}
 
-		public static function getLabels(&$aCsvData)
+		public static function getLabels(array &$aCsvData)
 		{
 			$aLabels = [];
 
@@ -53,7 +53,7 @@
 			return $aLabels;
 		}
 
-		public static function getLabelSelectOptions(&$aCsvData)
+		public static function getLabelSelectOptions(array &$aCsvData)
 		{
 			$aOptions = [];
 
@@ -75,12 +75,12 @@
 			return $aOptions;
 		}
 
-		public static function getMaxRowLength(&$aCsvData)
+		public static function getMaxRowLength(array &$aCsvData)
 		{
 			return clsCollection::getMaxRowLength($aCsvData);
 		}
 
-		public static function getPreviewHtml(&$aCsvData, $iMaxRows = false, $bLabels = true)
+		public static function getPreviewHtml(mixed &$aCsvData, string|int|false $iMaxRows = false, bool $bLabels = true)
 		{
 			if(!is_array($aCsvData) || empty($aCsvData[0]) || !is_array($aCsvData[0]))
 			{
@@ -136,7 +136,7 @@
 			return $sHtml;
 		}
 
-		public static function getSeperator(&$sCsvData)
+		public static function getSeperator(mixed &$sCsvData)
 		{
 			if(is_string($sCsvData))
 			{
@@ -193,7 +193,7 @@
 			return ',';
 		}
 
-		public static function isEmptyRow($aRow)
+		public static function isEmptyRow(array $aRow)
 		{
 			foreach($aRow as $v)
 			{
@@ -206,7 +206,7 @@
 			return true;
 		}
 
-		public static function toArray($sData, $sSeperator = ',', $aCallback = null)
+		public static function toArray(mixed $sData, mixed $sSeperator = ',', array|string|null $aCallback = null)
 		{
 			if(is_array($sData))
 			{
@@ -368,7 +368,7 @@
 			return $aCsv;
 		}
 
-		public static function toTable($sCsvData, $bHeaders = false, $bTrim = true, $bUbb = false)
+		public static function toTable(array|string $sCsvData, bool $bHeaders = false, bool $bTrim = true, bool $bUbb = false)
 		{
 			if($bTrim)
 			{
@@ -460,7 +460,7 @@
 			return $sHtml;
 		}
 
-		public static function trim($sCsvData, $bTrimBefore = true, $bTrimAfter = true, $bTrimBetween = false, $bTrimLines = false)
+		public static function trim(string $sCsvData, bool $bTrimBefore = true, bool $bTrimAfter = true, bool $bTrimBetween = false, bool $bTrimLines = false)
 		{
 			$aCsvData = self::toArray($sCsvData);
 			$aRows = false;

@@ -7,7 +7,7 @@
 
 	class clsImage
 	{
-		public static function doCaptcha($sCaptchaKey = 'captcha', $iCaptchaLength = 3)
+		public static function doCaptcha(string $sCaptchaKey = 'captcha', int $iCaptchaLength = 3)
 		{
 			// Load Captcha library
 			require_once('php/external/captcha/captcha.cls.php');
@@ -17,7 +17,7 @@
 			exit;
 		}
 
-		public static function doQrcode($sData = null, $sFileMask = false, $sQuality = 'L')
+		public static function doQrcode(?string $sData = null, string|false $sFileMask = false, string $sQuality = 'L')
 		{
 			$sData = ($sData ?: clsGet::get('data'));
 
@@ -39,13 +39,13 @@
 			}
 		}
 
-		public static function getAbsolutePath($sImagePath)
+		public static function getAbsolutePath(string $sImagePath)
 		{
 			return clsUrl::getAbsolutePath($sImagePath);
 		}
 
 		// Creates an image that fully covers the given ratio
-		public static function getCoverByRatio($sSourcePath, $sTargetPath, $sTargetRatio = '4x3', $iTargetQuality = 90)
+		public static function getCoverByRatio(string $sSourcePath, string $sTargetPath, string $sTargetRatio = '4x3', int $iTargetQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -146,7 +146,7 @@
 		}
 
 		// Creates an image that fully covers the given size
-		public static function getCoverBySize($sSourcePath, $sTargetPath, $iTargetWidth = 0, $iTargetHeight = 0, $iTargetQuality = 90)
+		public static function getCoverBySize(string $sSourcePath, string $sTargetPath, int $iTargetWidth = 0, int $iTargetHeight = 0, int $iTargetQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -246,7 +246,7 @@
 		}
 
 		// Creates an image that contains the given ratio
-		public static function getContainByRatio($sSourcePath, $sTargetPath, $sTargetRatio = '4x3', $sTargetBackgroundColor = false, $iTargetQuality = 90)
+		public static function getContainByRatio(string $sSourcePath, string $sTargetPath, string $sTargetRatio = '4x3', string|false $sTargetBackgroundColor = false, int $iTargetQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -347,7 +347,7 @@
 		}
 
 		// Creates an image that contains the given size
-		public static function getContainBySize($sSourcePath, $sTargetPath, $iTargetWidth = 0, $iTargetHeight = 0, $sTargetBackgroundColor = false, $iTargetQuality = 90)
+		public static function getContainBySize(string $sSourcePath, string $sTargetPath, int $iTargetWidth = 0, int $iTargetHeight = 0, string|false $sTargetBackgroundColor = false, int $iTargetQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -446,14 +446,14 @@
 			return self::getResize($iImageWidth, $iImageHeight, $sImageBackground, $sSourcePath, $iSourceTop, $iSourceLeft, $iSourceWidth, $iSourceHeight, $sTargetPath, $iTargetTop, $iTargetLeft, $iTargetWidth, $iTargetHeight, $iImageQuality);
 		}
 
-		public static function getHeight($sImagePath, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getHeight(string $sImagePath, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			list($iWidth, $iHeight) = self::getWidthAndHeight($sImagePath, $iMaxWidth, $iMaxHeight);
 			return $iHeight;
 		}
 
 		// Calculate max width an height for given dimensions
-		public static function getMaxWidthAndHeight($iOriginalWidth, $iOriginalHeight, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getMaxWidthAndHeight(int $iOriginalWidth, int $iOriginalHeight, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			$iOriginalWidth = intval($iOriginalWidth);
 			$iOriginalHeight = intval($iOriginalHeight);
@@ -499,7 +499,7 @@
 			return array($iSuggestedWidth, $iSuggestedHeight);
 		}
 
-		public static function getRatio($sRatio)
+		public static function getRatio(string $sRatio)
 		{
 			$sRatio = str_replace(':', 'x', $sRatio);
 
@@ -513,7 +513,7 @@
 		}
 
 		// Creates a resized image
-		public static function getResize($iImageWidth, $iImageHeight, $sImageBackground, $sSourcePath, $iSourceTop, $iSourceLeft, $iSourceWidth, $iSourceHeight, $sTargetPath, $iTargetTop, $iTargetLeft, $iTargetWidth, $iTargetHeight, $iImageQuality = 90)
+		public static function getResize(int $iImageWidth, int $iImageHeight, mixed $sImageBackground, string $sSourcePath, int $iSourceTop, int $iSourceLeft, int $iSourceWidth, int $iSourceHeight, string $sTargetPath, int $iTargetTop, int $iTargetLeft, int $iTargetWidth, int $iTargetHeight, int $iImageQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -686,7 +686,7 @@
 		}
 
 		// Resizes an image to fit iMaxWidth and iMaxHeight, but preserve original image ratio
-		public static function getResizeByMax($sSourcePath, $sTargetPath, $iMaxTargetWidth, $iMaxTargetHeight = false, $iTargetQuality = 90)
+		public static function getResizeByMax(string $sSourcePath, string $sTargetPath, int $iMaxTargetWidth, int|false $iMaxTargetHeight = false, int $iTargetQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -765,7 +765,7 @@
 			}
 		}
 
-		public static function getResizeUrl($sImagePath, $iWidth = 0, $iHeight = 0, $sMethod = 'max', $sExtension = false)
+		public static function getResizeUrl(string $sImagePath, int $iWidth = 0, int $iHeight = 0, string $sMethod = 'max', string|false $sExtension = false)
 		{
 			$iMethod = 3;
 
@@ -806,7 +806,7 @@
 			return str_replace('/data/', '/' .  $iWidth . 'x' . $iHeight . 'x' . $iMethod . '/', $sImagePath);
 		}
 
-		public static function getRGB($sColor)
+		public static function getRGB(string $sColor)
 		{
 			if(preg_match('/^[#]{1,1}([0-9a-fA-F]){6,6}$/', $sColor))
 			{
@@ -817,7 +817,7 @@
 		}
 
 		// Resizes an image to fit iMaxWidth and iMaxHeight, ignores original image ratio
-		public static function getThumb($sSourcePath, $sTargetPath, $iTargetWidth, $iTargetHeight = false, $iTargetQuality = 90)
+		public static function getThumb(string $sSourcePath, string $sTargetPath, int $iTargetWidth, int|false $iTargetHeight = false, int $iTargetQuality = 90)
 		{
 			clsDebug::notice('Generating a new image', __FILE__, __LINE__);
 			clsDebug::notice('Source: ' . $sSourcePath);
@@ -885,13 +885,13 @@
 		{
 		}
 
-		public static function getWidth($sImagePath, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getWidth(string $sImagePath, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			list($iWidth, $iHeight) = self::getWidthAndHeight($sImagePath, $iMaxWidth, $iMaxHeight);
 			return $iWidth;
 		}
 
-		public static function getWidthAndHeight($sImagePath, $iMaxWidth = 0, $iMaxHeight = 0)
+		public static function getWidthAndHeight(string $sImagePath, int $iMaxWidth = 0, int $iMaxHeight = 0)
 		{
 			if(is_file($sImagePath) && is_readable($sImagePath) && filesize($sImagePath))
 			{

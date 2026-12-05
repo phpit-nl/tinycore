@@ -6,7 +6,7 @@
 
 	class clsMedia
 	{
-		public static function getDataInfo($sFile, $bValidate = true)
+		public static function getDataInfo(mixed $sFile, bool $bValidate = true)
 		{
 			$aInfo = null;
 
@@ -31,7 +31,7 @@
 			return $aInfo;
 		}
 
-		public static function getDataPath($sFile, $bValidate = true, $bAbsolutePath = true)
+		public static function getDataPath(mixed $sFile, bool $bValidate = true, bool $bAbsolutePath = true)
 		{
 			$sAbsolutePath = null;
 			$sRelativePath = null;
@@ -58,7 +58,7 @@
 			return null;
 		}
 
-		public static function getDataUrl($sFile, $bValidate = true)
+		public static function getDataUrl(mixed $sFile, bool $bValidate = true)
 		{
 			if(is_string($sFile))
 			{
@@ -86,7 +86,7 @@
 			return null;
 		}
 
-		public static function getFileInfo($sFile, $bValidate = true)
+		public static function getFileInfo(mixed $sFile, bool $bValidate = true)
 		{
 			$aInfo = null;
 
@@ -109,7 +109,7 @@
 			return $aInfo;
 		}
 
-		public static function getFilePath($sFile, $bValidate = true, $bAbsolutePath = true)
+		public static function getFilePath(mixed $sFile, bool $bValidate = true, bool $bAbsolutePath = true)
 		{
 			$sAbsolutePath = null;
 			$sRelativePath = null;
@@ -133,7 +133,7 @@
 			return null;
 		}
 
-		public static function getFileUrl($sFile, $bValidate = true)
+		public static function getFileUrl(mixed $sFile, bool $bValidate = true)
 		{
 			if(is_string($sFile))
 			{
@@ -161,7 +161,7 @@
 			return null;
 		}
 
-		public static function getTempInfo($sFile, $bValidate = true)
+		public static function getTempInfo(mixed $sFile, bool $bValidate = true)
 		{
 			$aInfo = null;
 
@@ -186,7 +186,7 @@
 			return $aInfo;
 		}
 
-		public static function getTempPath($sFile, $bValidate = true, $bAbsolutePath = true)
+		public static function getTempPath(mixed $sFile, bool $bValidate = true, bool $bAbsolutePath = true)
 		{
 			$sAbsolutePath = null;
 			$sRelativePath = null;
@@ -213,13 +213,13 @@
 			return null;
 		}
 
-		public static function getTempUrl($sFile, $bValidate = true)
+		public static function getTempUrl(string $sFile, bool $bValidate = true)
 		{
 			// Temp files are NEVER allowed to be viewed
 			return null;
 		}
 
-		public static function getUploadInfo($sFile)
+		public static function getUploadInfo(mixed $sFile)
 		{
 			$aInfo = null;
 
@@ -244,7 +244,7 @@
 			return $aInfo;
 		}
 
-		public static function getUploadPath($sFile, $bValidate = true, $bAbsolutePath = true)
+		public static function getUploadPath(mixed $sFile, bool $bValidate = true, bool $bAbsolutePath = true)
 		{
 			$sAbsolutePath = null;
 			$sRelativePath = null;
@@ -266,7 +266,7 @@
 			return null;
 		}
 
-		public static function getUploadUrl($sFile, $bValidate = true)
+		public static function getUploadUrl(string $sFile, bool $bValidate = true)
 		{
 			// Files in upload directory are NEVER allowed to be viewed
 			return null;
@@ -274,22 +274,22 @@
 
 
 
-		public static function isData($sFile, $bValidate = true)
+		public static function isData(string $sFile, bool $bValidate = true)
 		{
 			return (self::getDataPath($sFile, $bValidate) ? true : false);
 		}
 
-		public static function isFile($sFile, $bValidate = true)
+		public static function isFile(string $sFile, array|bool $bValidate = true)
 		{
 			return (self::getFilePath($sFile, $bValidate) ? true : false);
 		}
 
-		public static function isTemp($sFile, $bValidate = true)
+		public static function isTemp(string $sFile, bool $bValidate = true)
 		{
 			return (self::getTempPath($sFile, $bValidate) ? true : false);
 		}
 
-		public static function isUpload($sFile, $bValidate = true)
+		public static function isUpload(mixed $sFile, bool $bValidate = true)
 		{
 			if(is_string($sFile) && clsSyntax::isAlphaNum($sFile))
 			{
